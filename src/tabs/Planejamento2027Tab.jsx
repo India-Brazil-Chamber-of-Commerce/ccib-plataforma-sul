@@ -98,7 +98,6 @@ function MetasAno({ metas }) {
                 <div style={{ fontSize: 12, color: CINZA, marginTop: 4, lineHeight: 1.45 }}>{m.demanda}</div>
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8, fontFamily: mono, fontSize: 10.5, color: "#8992A6" }}>
                   <span>Prazo: {m.prazo}</span>
-                  <span>Responsável: {m.responsavel}</span>
                 </div>
               </div>
               <div style={{ minWidth: 0 }}>
