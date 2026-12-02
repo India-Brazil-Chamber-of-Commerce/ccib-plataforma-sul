@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef, Suspense, lazy } from "react";
-import { Loader2, Building2, CalendarDays, LayoutGrid, Users, Contact, TrendingUp, Plane, CalendarCheck, Ship, ClipboardList } from "lucide-react";
+import { Loader2, Building2, CalendarDays, LayoutGrid, Users, Contact, TrendingUp, Plane, CalendarCheck, Ship, ClipboardList, Target } from "lucide-react";
 import { STORAGE_MEMBERS, STORAGE_EVENTS, STORAGE_MEETINGS, STORAGE_PARTNERS, STORAGE_CONTACTS, STORAGE_PROJECTS, ESTADOS, STATUS_MEMBER } from "./constants";
 import { SEED_CONTACTS, REMOVED_CONTACTS, CORRIGIR_CONTATOS, SEED_EVENTS, REMOVED_EVENTS, FORCE_EVENT_UPDATES, FORCE_MEMBER_UPDATES, APPEND_MEMBER_NOTES, MERGE_MEMBERS, NEGOCIOS_HUBSPOT, SEED_MEMBERS, ENSURE_MEMBERS } from "./data/seeds";
 import { SEED_MEETINGS, REMOVED_MEETINGS } from "./data/seedMeetings";
@@ -19,6 +19,7 @@ import ContatosTab from "./tabs/ContatosTab";
 import ReunioesTab from "./tabs/ReunioesTab";
 import EventosTab from "./tabs/EventosTab";
 import AtasTab from "./tabs/AtasTab";
+import Planejamento2027Tab from "./tabs/Planejamento2027Tab";
 import "./styles.css";
 
 export default function App() {
@@ -702,6 +703,7 @@ export default function App() {
     { id: "projetos", label: "Eventos Regional Sul", icon: CalendarCheck },
     { id: "missoes", label: "Missões", icon: Plane },
     { id: "comercio", label: "Comércio Sul e Índia", icon: Ship },
+    { id: "planejamento", label: "Planejamento 2027", icon: Target },
   ];
 
   return (
@@ -816,6 +818,7 @@ export default function App() {
         )}
 
         {tab === "projetos" && <EventosRegionalTab />}
+        {tab === "planejamento" && <Planejamento2027Tab />}
 
         {tab === "atas" && (
           <AtasTab members={members || []} meetings={meetings || []} abrirEmpresa={abrirEmpresa} novaDe={ataDe} limparNovaDe={() => setAtaDe(null)} />
