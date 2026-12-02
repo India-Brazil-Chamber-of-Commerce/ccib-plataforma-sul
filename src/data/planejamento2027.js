@@ -8,6 +8,7 @@ export const AREAS_2026 = [
   "Institucional",
   "Financeiro",
   "Novos Negócios e Projetos Estratégicos",
+  "Marketing",
 ];
 
 // Fontes de receita de 2026 (valores a definir)

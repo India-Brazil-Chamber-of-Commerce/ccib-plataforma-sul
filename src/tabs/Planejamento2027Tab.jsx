@@ -1,7 +1,7 @@
 import React from "react";
 import {
   CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
-  Video, Sparkles, TrendingUp, Users, MapPin, Flag,
+  Video, Sparkles, TrendingUp, Users, MapPin, Flag, Megaphone,
 } from "lucide-react";
 import {
   AREAS_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
@@ -23,7 +23,7 @@ const serif = "'Fraunces', serif";
 
 const normalizar = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-const ICONES_AREA = [Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb];
+const ICONES_AREA = [Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb, Megaphone];
 const ICONE_TIPO = { "Missão": Plane, Evento: CalendarDays, Webinar: Video };
 const COR_TIPO = { "Missão": VERDE, Evento: LARANJA, Webinar: NAVY_2 };
 
