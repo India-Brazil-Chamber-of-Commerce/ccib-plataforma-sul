@@ -30,38 +30,51 @@ export const POSSIVEIS_ASSOCIADOS = [
 ];
 
 export const EVENTOS_ORGANIZADOS_2026 = [
-  { nome: "FNI RS (Fazendo Negócios com a Índia)", detalhe: "" },
-  { nome: "FNI SC (Fazendo Negócios com a Índia)", detalhe: "" },
-  { nome: "Anoushka Shankar", detalhe: "PR, RS e SP, via Lei Rouanet" },
-  { nome: "Webinar com Martha Becker", detalhe: "" },
-  { nome: "Jornada do Compliance", detalhe: "" },
-  { nome: "Happy Hour C-DAC", detalhe: "" },
+  { nome: "Anoushka Shankar", detalhe: "PR, RS e SP, via Lei Rouanet", data: "21/03" },
+  { nome: "FNI RS (Fazendo Negócios com a Índia)", detalhe: "", data: "20/05" },
+  { nome: "Happy Hour C-DAC", detalhe: "", data: "16/06" },
+  { nome: "Webinar com Martha Becker", detalhe: "Gestão de Crises: Crise não tem Hora", data: "01/09" },
+  { nome: "Jornada do Compliance", detalhe: "", data: "28/10" },
+  { nome: "FNI SC (Fazendo Negócios com a Índia)", detalhe: "", data: "12/11" },
 ];
 
 export const EVENTOS_PARTICIPACAO_2026 = [
   { nome: "Roadshow FIEP", data: "23/02 a 27/02" },
+  { nome: "Smart Cities", data: "25/03" },
+  { nome: "Simulação da ONU, Instituto de Relações Internacionais do Paraná (IRIP)", data: "09/05" },
   { nome: "Expo Ingá, Maringá", data: "12/05" },
   { nome: "Expo + Indústria FIEP", data: "26/08" },
   { nome: "Café das Nações (mensal)", data: "21/10" },
   { nome: "Café das Nações, Maringá (Inova Week)", data: "21/10" },
-  { nome: "Simulação da ONU, Instituto de Relações Internacionais do Paraná (IRIP)", data: "" },
-  { nome: "Smart Cities", data: "" },
+  { nome: "São José das Nações", data: "26/10" },
 ];
 
 export const MISSOES_2026 = [
-  { nome: "Missão Presidencial", detalhe: "Anderson (SICOS)" },
-  { nome: "Missão Prospectiva AVA", detalhe: "" },
-  { nome: "India Tech", detalhe: "1 delegado (sócio do Alexander Advogados)" },
-  { nome: "India Health", detalhe: "" },
+  { nome: "Missão Presidencial", detalhe: "Anderson (SICOS)", data: "" },
+  { nome: "Missão Prospectiva AVA", detalhe: "", data: "" },
+  { nome: "India Tech", detalhe: "1 delegado (sócio do Alexander Advogados)", data: "" },
+  { nome: "India Health", detalhe: "", data: "07/10 a 11/10" },
 ];
 
 // Projetos 2027-2028. responsavel: "bianca" | "gustavo" | "ambos" | "" (a definir)
 export const PROJETOS_2027_2028 = [
-  { nome: "India Tech", tipo: "Missão", periodo: "", responsavel: "" },
+  { nome: "Webinar ApexBrasil Índia e FIEP", tipo: "Webinar", periodo: "Fev/2027", responsavel: "" },
+  { nome: "India Tech", tipo: "Missão", periodo: "20 a 27/03/2027", responsavel: "" },
+  { nome: "South Summit RS", tipo: "Evento", periodo: "14 a 16/04/2027 e 2028", responsavel: "" },
+  { nome: "Evento em Chapecó com Andersen Ballão", tipo: "Evento", periodo: "Mai/2027", responsavel: "" },
+  { nome: "Webinar WEG", tipo: "Webinar", periodo: "Jun/2027", responsavel: "" },
   { nome: "India Health 2", tipo: "Missão", periodo: "", responsavel: "" },
-  { nome: "South Summit RS", tipo: "Evento", periodo: "2027 e 2028", responsavel: "" },
   { nome: "Missão de SC para a Índia", tipo: "Missão", periodo: "", responsavel: "" },
-  { nome: "Webinar ApexBrasil Índia e FIEP", tipo: "Webinar", periodo: "", responsavel: "" },
-  { nome: "Evento em Chapecó com Andersen Ballão", tipo: "Evento", periodo: "", responsavel: "" },
-  { nome: "Webinar WEG", tipo: "Webinar", periodo: "", responsavel: "" },
+];
+
+// Calendário 2027 (mês 1 a 12). tipo: "missao" | "evento" | "webinar" | "participacao"
+export const CALENDARIO_2027 = [
+  { mes: 2, nome: "Webinar ApexBrasil Índia e FIEP", tipo: "webinar", dias: "" },
+  { mes: 3, nome: "Smart Cities Curitiba", tipo: "participacao", dias: "17 a 19" },
+  { mes: 3, nome: "India Tech", tipo: "missao", dias: "20 a 27" },
+  { mes: 4, nome: "South Summit Porto Alegre", tipo: "evento", dias: "14 a 16" },
+  { mes: 4, nome: "Inauguração da planta da Nidec", tipo: "participacao", dias: "" },
+  { mes: 5, nome: "Evento em Chapecó com Andersen Ballão", tipo: "evento", dias: "" },
+  { mes: 6, nome: "Webinar WEG", tipo: "webinar", dias: "" },
+  { mes: 8, nome: "IPHEX", tipo: "participacao", dias: "19 a 21" },
 ];

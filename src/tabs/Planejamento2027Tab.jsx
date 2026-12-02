@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import {
   AREAS_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
-  EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028,
+  EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028, CALENDARIO_2027,
 } from "../data/planejamento2027";
 import { NEGOCIOS_HUBSPOT } from "../data/seeds";
 import { EXCLUIDAS_DO_INDICADOR, HISTORICO_REUNIOES_2026, PADRAO_REUNIAO_INTERNA } from "../data/historicoReunioes2026";
@@ -26,6 +26,13 @@ const normalizar = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 const ICONES_AREA = [Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb, Megaphone];
 const ICONE_TIPO = { "Missão": Plane, Evento: CalendarDays, Webinar: Video };
 const COR_TIPO = { "Missão": VERDE, Evento: LARANJA, Webinar: NAVY_2 };
+const MESES_2027 = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+const TIPO_CAL = {
+  missao: { label: "Missão", cor: VERDE },
+  evento: { label: "Evento da Câmara", cor: LARANJA },
+  webinar: { label: "Webinar", cor: NAVY_2 },
+  participacao: { label: "Evento externo", cor: "#7A5AA6" },
+};
 
 function CabecalhoParte({ numero, rotulo, titulo }) {
   return (
@@ -161,7 +168,10 @@ export default function Planejamento2027Tab() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8 }}>
             {EVENTOS_ORGANIZADOS_2026.map((e) => (
               <div key={e.nome} style={{ background: "linear-gradient(180deg, #F7F9FC 0%, #FFFFFF 100%)", border: "1px solid #E9ECF2", borderRadius: 10, padding: "10px 12px" }}>
-                <div style={{ width: 22, height: 3, background: SAFFRON, borderRadius: 2, marginBottom: 7 }} />
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 7 }}>
+                  <div style={{ width: 22, height: 3, background: SAFFRON, borderRadius: 2 }} />
+                  {e.data && <span style={{ fontFamily: mono, fontSize: 10.5, color: NAVY, background: "#EEF1F5", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
+                </div>
                 <div style={{ fontSize: 13.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{e.nome}</div>
                 {e.detalhe && <div style={{ fontSize: 11.5, color: CINZA, marginTop: 3 }}>{e.detalhe}</div>}
               </div>
@@ -191,7 +201,8 @@ export default function Planejamento2027Tab() {
             <div key={m.nome} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #E3E6EC" }}>
               <div style={{ background: `linear-gradient(120deg, ${VERDE} 0%, #13A04E 100%)`, padding: "12px 14px", color: "#FFFFFF", display: "flex", alignItems: "center", gap: 8 }}>
                 <Flag size={15} />
-                <span style={{ fontWeight: 600, fontSize: 14 }}>{m.nome}</span>
+                <span style={{ fontWeight: 600, fontSize: 14, flex: 1 }}>{m.nome}</span>
+                {m.data && <span style={{ fontFamily: mono, fontSize: 10.5, background: "rgba(255,255,255,0.18)", borderRadius: 6, padding: "1px 7px", whiteSpace: "nowrap" }}>{m.data}</span>}
               </div>
               <div style={{ padding: "10px 14px", fontSize: 12.5, color: m.detalhe ? CINZA : "#A3ABBB", minHeight: 20 }}>
                 {m.detalhe || "Destaques a incluir"}
@@ -230,6 +241,41 @@ export default function Planejamento2027Tab() {
           );
         })}
       </div>
+
+      <Cartao icone={CalendarDays} titulo="Calendário 2027" subtitulo="O que já está previsto mês a mês. Meses em branco estão livres para novos projetos." cor={NAVY} style={{ marginBottom: 18 }}>
+        <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 12, fontSize: 11.5, color: CINZA }}>
+          {Object.entries(TIPO_CAL).map(([id, t]) => (
+            <span key={id} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <span style={{ width: 10, height: 10, borderRadius: 3, background: t.cor }} /> {t.label}
+            </span>
+          ))}
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 8 }}>
+          {MESES_2027.map((mes, i) => {
+            const itens = CALENDARIO_2027.filter((c) => c.mes === i + 1);
+            return (
+              <div key={mes} style={{ borderRadius: 10, border: `1px solid ${itens.length ? "#D6DAE2" : "#EEF1F5"}`, background: itens.length ? "#FFFFFF" : "#FAFBFC", padding: "10px 10px 12px", minHeight: 96 }}>
+                <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 8 }}>
+                  <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 15, color: itens.length ? NAVY : "#A3ABBB" }}>{mes}</span>
+                  {itens.length > 0 && <span style={{ fontFamily: mono, fontSize: 10, color: CINZA }}>{itens.length}</span>}
+                </div>
+                {itens.length === 0 && <span style={{ fontSize: 11.5, color: "#B8BFCC", fontStyle: "italic" }}>a planejar</span>}
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  {itens.map((c) => {
+                    const t = TIPO_CAL[c.tipo] || TIPO_CAL.evento;
+                    return (
+                      <div key={c.nome} style={{ background: `${t.cor}12`, borderLeft: `3px solid ${t.cor}`, borderRadius: "0 6px 6px 0", padding: "5px 8px" }}>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{c.nome}</div>
+                        {c.dias && <div style={{ fontFamily: mono, fontSize: 10, color: t.cor, marginTop: 2 }}>{c.dias}</div>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Cartao>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 18 }}>
         <Cartao icone={Building2} titulo="Possíveis associados" subtitulo="Negociações em andamento no HubSpot." cor={NAVY_2}>
