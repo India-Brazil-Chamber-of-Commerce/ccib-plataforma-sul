@@ -1,6 +1,6 @@
 import React from "react";
 import { BarChart3, ChevronDown, ChevronUp } from "lucide-react";
-import { HISTORICO_ATE, HISTORICO_REUNIOES_2026 } from "../data/historicoReunioes2026";
+import { EXCLUIDAS_DO_INDICADOR, HISTORICO_ATE, HISTORICO_REUNIOES_2026, PADRAO_REUNIAO_INTERNA } from "../data/historicoReunioes2026";
 
 const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 const MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -12,10 +12,19 @@ const normalizar = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 
 // Reunião da plataforma (depois do histórico) conta como comercial quando tem participante externo,
 // identificado pela empresa entre parênteses, e não é interna nem pessoal.
+const EXCLUIDAS = new Set(EXCLUIDAS_DO_INDICADOR.map(normalizar));
+
+// Reuniões internas (equipe, marketing, DIM, Escritório Índia, Compliance, HubSpot, alinhamentos internos etc.)
+// e as retiradas a pedido não entram no indicador.
+function ehInterna(nome) {
+  const n = normalizar(nome);
+  return EXCLUIDAS.has(n) || PADRAO_REUNIAO_INTERNA.test(n);
+}
+
 function ehComercial(m) {
   const nome = normalizar(m.nome);
   if (!m.data || m.status === "cancelada") return false;
-  if (/^\[?interno/.test(nome) || nome.includes("aula bianca") || nome.includes("infusao")) return false;
+  if (ehInterna(m.nome) || nome.includes("aula bianca") || nome.includes("infusao")) return false;
   if (nome.includes("treinamento cultura indiana")) return false;
   return /\(.+\)/.test(m.participantes || "");
 }
@@ -31,7 +40,7 @@ export default function IndicadorComercial({ meetings, ano = 2026 }) {
 
   const lista = React.useMemo(() => {
     const vistas = new Set();
-    const itens = HISTORICO_REUNIOES_2026.map((h) => ({ ...h, origem: "agenda" }));
+    const itens = HISTORICO_REUNIOES_2026.filter((h) => !ehInterna(h.nome)).map((h) => ({ ...h, origem: "agenda" }));
     itens.forEach((h) => vistas.add(`${h.data}|${normalizar(h.nome)}`));
     (meetings || []).forEach((m) => {
       if (!m.data || m.data <= HISTORICO_ATE || !m.data.startsWith(String(ano))) return;

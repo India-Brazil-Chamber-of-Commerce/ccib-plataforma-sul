@@ -156,3 +156,16 @@ export const HISTORICO_REUNIOES_2026 = [
   {"data": "2026-11-30", "horario": "16:00", "nome": "Reunião: CCIB + NEXXERA", "tipo": "reuniao", "gustavo": true},
   {"data": "2026-12-02", "horario": "14:00", "nome": "Reunião CCIB & MINOA", "tipo": "reuniao", "gustavo": true},
 ];
+
+// Reuniões retiradas do indicador a pedido da Bianca (02/12/2026), mesmo tendo participante externo.
+export const EXCLUIDAS_DO_INDICADOR = [
+  "Alinhamento Mercados Globais - FIEP",
+  "Reunião: CCIB + Martha Becker",
+  "Reunião: CCIB + MB Comunicação",
+  "Annual Meeting of the IBCC Advisory Board",
+  "CCIB - JORNADA DO COMPLIANCE / IBCC - COMPLIANCE JOURNEY",
+];
+
+// Assuntos que indicam reunião interna (equipe, outros departamentos, alinhamentos internos).
+// Valem para o histórico e para as reuniões novas que a rotina diária traz.
+export const PADRAO_REUNIAO_INTERNA = /^\s*\[?\s*int(erno|erna)?\b|reuniao de equipe|\bequipe\b|marketing|\bmkt\b|\bdim\b|escritorio (india|sul)|india office|delhi office|departamento|compliance|hubspot|onboarding|treinamento regionais|planejamento|alinhamento interno|alinhamento claude|regional centro|mulheres ccib|ccib mulheres|\blembrete\b|feriado/;
