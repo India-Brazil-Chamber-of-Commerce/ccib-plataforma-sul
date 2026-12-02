@@ -13,7 +13,6 @@ export const AREAS_2026 = [
 
 // Fontes de receita de 2026 (valores a definir)
 export const RECEITAS_2026 = [
-  { grupo: "Missões", itens: ["India Tech", "India Health", "Missão AVA", "Missão Presidencial"] },
   { grupo: "Patrocínios", itens: ["Alexander Advogados", "Bioceltics"] },
 ];
 

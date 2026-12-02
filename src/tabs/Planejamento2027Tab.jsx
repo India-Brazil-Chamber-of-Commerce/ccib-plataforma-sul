@@ -144,7 +144,7 @@ export default function Planejamento2027Tab() {
       <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="De onde veio a receita do ano. Valores em preparação." cor={LARANJA} style={{ marginBottom: 18 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
           {RECEITAS_2026.map((g, gi) => {
-            const cor = gi === 0 ? VERDE : LARANJA;
+            const cor = g.grupo === "Missões" ? VERDE : LARANJA;
             return (
               <div key={g.grupo} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #EEF1F5" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: `${cor}12`, borderBottom: `2px solid ${cor}`, padding: "10px 14px" }}>
