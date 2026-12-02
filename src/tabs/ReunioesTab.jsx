@@ -1,6 +1,7 @@
 import React from "react";
 import { Plus, Trash2, ClipboardList, RefreshCw, ChevronLeft, ChevronRight, Clock, MapPin, Video, Users, Bell } from "lucide-react";
 import Lembretes, { useLembretes } from "../components/Lembretes";
+import IndicadorComercial from "../components/IndicadorComercial";
 import { RESPONSAVEIS, STATUS_MEETING } from "../constants";
 import { inputStyle } from "../styles";
 import { Field } from "../components/ui";
@@ -272,6 +273,8 @@ export default function ReunioesTab({
           {syncError}
         </div>
       )}
+
+      <IndicadorComercial meetings={meetings} />
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 18 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
