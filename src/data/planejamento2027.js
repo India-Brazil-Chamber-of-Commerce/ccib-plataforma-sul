@@ -77,3 +77,48 @@ export const CALENDARIO_2027 = [
   { mes: 6, nome: "Webinar WEG", tipo: "webinar", dias: "" },
   { mes: 8, nome: "IPHEX", tipo: "participacao", dias: "19 a 21" },
 ];
+
+// Metas Gerais 2026 (slide enviado pela Bianca em 02/12/2026).
+// resultado: texto exibido; situacao: "atingida" | "andamento" | "nao" | "confirmar".
+// A meta de associados é calculada na hora, a partir das empresas com status "Ativo" na plataforma.
+export const METAS_2026 = [
+  {
+    id: "faturamento",
+    meta: "Faturamento total",
+    kpi: "R$ 437.473 (realista) · R$ 628.246 (otimista)",
+    demanda: "Suporte à DIM na manutenção de associados e a Novos Negócios nas negociações de tabela de valores para novos associados; apoio à construção de missões.",
+    prazo: "Dez/26",
+    responsavel: "Gustavo / Silvia",
+    resultado: "Aguardando o fechamento financeiro",
+    situacao: "confirmar",
+  },
+  {
+    id: "associados",
+    meta: "Nº de associados",
+    kpi: "24 associados",
+    alvo: 24,
+    demanda: "Suporte nas conexões Índia e Brasil para aproximação de empresas (Escritório Índia, Novos Negócios, CEO), gerando maior valor agregado.",
+    prazo: "Dez/26",
+    responsavel: "Gustavo",
+  },
+  {
+    id: "eventos",
+    meta: "Eventos para associados e prospects (presenciais e virtuais)",
+    kpi: "4 eventos: 2 FNIs, 1 Road Show e 1 evento conjunto",
+    demanda: "Presença de associados com conexões com a Índia e de parceiros institucionais nos eventos, para atrair prospects e captar recursos. Webinars setoriais organizados com a DIM.",
+    prazo: "Nov/26",
+    responsavel: "Gustavo / Silvia",
+    resultado: "2 FNIs (RS e SC), Roadshow FIEP e mais 4 eventos organizados (Anoushka Shankar, Happy Hour C-DAC, Webinar Martha Becker e Jornada do Compliance)",
+    situacao: "atingida",
+  },
+  {
+    id: "missoes",
+    meta: "Missões",
+    kpi: "3 missões",
+    demanda: "Suporte do setor de Novos Negócios na organização das missões e na validação dos custos a serem cobrados.",
+    prazo: "Nov/26",
+    responsavel: "Gustavo / Silvia",
+    resultado: "4 missões: Missão Presidencial, Missão Prospectiva AVA, India Tech e India Health",
+    situacao: "atingida",
+  },
+];

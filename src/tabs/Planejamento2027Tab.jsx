@@ -1,11 +1,11 @@
 import React from "react";
 import {
   CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
-  Video, Sparkles, TrendingUp, Users, MapPin, Flag, Megaphone,
+  Video, Sparkles, TrendingUp, Users, MapPin, Flag, Megaphone, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
 } from "lucide-react";
 import {
   AREAS_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
-  EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028, CALENDARIO_2027,
+  EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028, CALENDARIO_2027, METAS_2026,
 } from "../data/planejamento2027";
 import { NEGOCIOS_HUBSPOT } from "../data/seeds";
 import { EXCLUIDAS_DO_INDICADOR, HISTORICO_REUNIOES_2026, PADRAO_REUNIAO_INTERNA } from "../data/historicoReunioes2026";
@@ -76,7 +76,49 @@ function ADefinir({ texto = "a definir", claro }) {
   );
 }
 
-export default function Planejamento2027Tab() {
+const SITUACAO = {
+  atingida: { label: "Atingida", cor: VERDE, fundo: "#EAF5EE", icone: CheckCircle2 },
+  andamento: { label: "Em andamento", cor: "#2F6FB0", fundo: "#EBF2FA", icone: Clock },
+  nao: { label: "Não atingida", cor: "#C1502E", fundo: "#FDF2F0", icone: XCircle },
+  confirmar: { label: "A confirmar", cor: "#8992A6", fundo: "#F1F3F7", icone: HelpCircle },
+};
+
+function MetasAno({ metas }) {
+  const atingidas = metas.filter((m) => m.situacao === "atingida").length;
+  return (
+    <Cartao icone={Goal} titulo="Metas Gerais 2026" subtitulo={`${atingidas} de ${metas.length} metas atingidas até agora.`} cor={VERDE} style={{ marginBottom: 18 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {metas.map((m) => {
+          const st = SITUACAO[m.situacao] || SITUACAO.confirmar;
+          const Icone = st.icone;
+          return (
+            <div key={m.id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr) auto", gap: 16, alignItems: "center", border: "1px solid #E9ECF2", borderLeft: `4px solid ${st.cor}`, borderRadius: 12, padding: "14px 16px" }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 16, color: NAVY }}>{m.meta}</div>
+                <div style={{ fontSize: 12, color: CINZA, marginTop: 4, lineHeight: 1.45 }}>{m.demanda}</div>
+                <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8, fontFamily: mono, fontSize: 10.5, color: "#8992A6" }}>
+                  <span>Prazo: {m.prazo}</span>
+                  <span>Responsável: {m.responsavel}</span>
+                </div>
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>Meta</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: TINTA, marginBottom: 8 }}>{m.kpi}</div>
+                <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>Resultado</div>
+                <div style={{ fontSize: 13, color: TINTA, lineHeight: 1.4 }}>{m.resultado}</div>
+              </div>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: st.fundo, color: st.cor, borderRadius: 20, padding: "6px 12px", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap" }}>
+                <Icone size={15} /> {st.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </Cartao>
+  );
+}
+
+export default function Planejamento2027Tab({ members = [] }) {
   const excluidas = EXCLUIDAS_DO_INDICADOR.map(normalizar);
   const reunioes2026 = HISTORICO_REUNIOES_2026.filter((h) => {
     const n = normalizar(h.nome);
@@ -89,6 +131,17 @@ export default function Planejamento2027Tab() {
     { valor: EVENTOS_PARTICIPACAO_2026.length, label: "eventos com participação ativa", icone: Mic2 },
     { valor: MISSOES_2026.length, label: "missões organizadas", icone: Plane },
   ];
+
+  const ativos = (members || []).filter((m) => m.status === "ativo").length;
+  const metas = METAS_2026.map((m) => {
+    if (m.id !== "associados") return m;
+    const fimPrazo = new Date() > new Date(2026, 11, 31, 23, 59);
+    return {
+      ...m,
+      resultado: `${ativos} associados ativos na plataforma${ativos < m.alvo ? ` (faltam ${m.alvo - ativos})` : ""}`,
+      situacao: ativos >= m.alvo ? "atingida" : fimPrazo ? "nao" : "andamento",
+    };
+  });
 
   const negocio = (empresa) => NEGOCIOS_HUBSPOT.find((n) => normalizar(n.empresa) === normalizar(empresa));
   const resp = (id) => RESPONSAVEIS.find((r) => r.id === id);
@@ -140,6 +193,8 @@ export default function Planejamento2027Tab() {
           );
         })}
       </div>
+
+      <MetasAno metas={metas} />
 
       <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="De onde veio a receita do ano. Valores em preparação." cor={LARANJA} style={{ marginBottom: 18 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
