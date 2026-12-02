@@ -246,6 +246,18 @@ export const SEED_EVENTS = [
     registro: imgInvestRs2Anos,
     createdAt: Date.now(),
   },
+  {
+    id: "seed-e-amcham-pr-bate-papo-com-conselheiro",
+    nome: "AmCham Paraná | Bate-papo com o Conselheiro",
+    data: "2026-09-25",
+    horario: "08:30 – 11:00",
+    local: "AmCham Brasil | Paraná, Curitiba/PR (presencial)",
+    tipo: "Webinar/Seminário",
+    status: "realizado",
+    descricao: "Participantes da Regional Sul: Bianca Guimarães e Gustavo Bastos. Encontro da AmCham Paraná em parceria com a Kriterium Governança e Sucessão, conduzido por Marcos Leandro Pereira, com participação de Leonardo Meira Reis (especialista em análise de risco político e políticas públicas). Tema: cenário geopolítico para 2027. Desdobramento oferecido: a Eurasia Group está à disposição para reuniões individuais por setor.",
+    registro: "",
+    createdAt: Date.now(),
+  },
 ];
 
 // Eventos removidos a pedido. São apagados também dos dados já salvos nos navegadores.
