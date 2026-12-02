@@ -13,12 +13,19 @@ import AgentesPublicosTab from "./tabs/AgentesPublicosTab";
 import PactoGlobalTab from "./tabs/PactoGlobalTab";
 import EventosTab from "./tabs/EventosTab";
 import ProjetosTab from "./tabs/ProjetosTab";
+import PlanejamentoTab from "./tabs/PlanejamentoTab";
 import DuvidasTab from "./tabs/DuvidasTab";
 import DenunciasTab from "./tabs/DenunciasTab";
 import "./styles.css";
 
 const MENU = [
-  { grupo: "Visão geral", itens: [{ id: "visao", label: "Compliance", Tab: VisaoGeralTab }] },
+  {
+    grupo: "Visão geral",
+    itens: [
+      { id: "visao", label: "Compliance", Tab: VisaoGeralTab },
+      { id: "planejamento", label: "Planejamento 2027", Tab: PlanejamentoTab },
+    ],
+  },
   {
     grupo: "Governança",
     itens: [

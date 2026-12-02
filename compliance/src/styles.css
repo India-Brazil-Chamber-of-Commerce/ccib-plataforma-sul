@@ -598,6 +598,7 @@ ul.tasklist li:hover .icon-btn{ opacity:1; }
   .nav-item.active::before{ display:none; }
   .sidebar-footer{ display:none; }
   .topbar{ padding:14px 16px; }
+  .topbar h2{ font-size:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .content{ padding:20px 16px 48px 16px; }
   .platform-grid{ grid-template-columns:repeat(2,1fr); }
   .two-col.even{ grid-template-columns:1fr; }
