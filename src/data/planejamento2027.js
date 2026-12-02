@@ -1,12 +1,13 @@
 // Conteúdo da aba "Planejamento 2027" (esboço enviado pela Bianca em 02/12/2026).
 // Valores financeiros ainda não informados: ficam como "a definir" até a Bianca enviar.
 
-export const AVALIACAO_2026 = [
-  { area: "Alinhamento com a DIM", avaliacao: "bom" },
-  { area: "Compliance", avaliacao: "bom" },
-  { area: "Institucional", avaliacao: "atencao" },
-  { area: "Financeiro", avaliacao: "atencao" },
-  { area: "Novos Negócios e Projetos Estratégicos", avaliacao: "" },
+// Áreas acompanhadas em 2026 (exibidas só pelo nome, a pedido da Bianca)
+export const AREAS_2026 = [
+  "Alinhamento com a DIM",
+  "Compliance",
+  "Institucional",
+  "Financeiro",
+  "Novos Negócios e Projetos Estratégicos",
 ];
 
 // Fontes de receita de 2026 (valores a definir)
@@ -30,7 +31,7 @@ export const POSSIVEIS_ASSOCIADOS = [
 export const EVENTOS_ORGANIZADOS_2026 = [
   { nome: "FNI RS (Fazendo Negócios com a Índia)", detalhe: "" },
   { nome: "FNI SC (Fazendo Negócios com a Índia)", detalhe: "" },
-  { nome: "Anuska Shankar", detalhe: "PR, RS e SP, via Lei Rouanet" },
+  { nome: "Anoushka Shankar", detalhe: "PR, RS e SP, via Lei Rouanet" },
   { nome: "Webinar com Martha Becker", detalhe: "" },
   { nome: "Jornada do Compliance", detalhe: "" },
   { nome: "Happy Hour C-DAC", detalhe: "" },

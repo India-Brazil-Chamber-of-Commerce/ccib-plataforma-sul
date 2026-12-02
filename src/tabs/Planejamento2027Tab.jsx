@@ -1,7 +1,10 @@
 import React from "react";
-import { CheckCircle2, AlertTriangle, CircleDashed, CalendarDays, Plane, Mic2, Target, Wallet, Building2 } from "lucide-react";
 import {
-  AVALIACAO_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
+  CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
+  Video, Sparkles, TrendingUp, Users, MapPin, Flag,
+} from "lucide-react";
+import {
+  AREAS_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
   EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028,
 } from "../data/planejamento2027";
 import { NEGOCIOS_HUBSPOT } from "../data/seeds";
@@ -9,64 +12,75 @@ import { EXCLUIDAS_DO_INDICADOR, HISTORICO_REUNIOES_2026, PADRAO_REUNIAO_INTERNA
 import { RESPONSAVEIS } from "../constants";
 
 const NAVY = "#0B2545";
+const NAVY_2 = "#13315C";
+const SAFFRON = "#FF9933";
 const LARANJA = "#B8752E";
 const VERDE = "#0E7C3A";
+const TINTA = "#1B2438";
+const CINZA = "#566175";
 const mono = "'IBM Plex Mono', monospace";
 const serif = "'Fraunces', serif";
 
 const normalizar = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-function Secao({ icone: Icone, titulo, subtitulo, children }) {
+const ICONES_AREA = [Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb];
+const ICONE_TIPO = { "Missão": Plane, Evento: CalendarDays, Webinar: Video };
+const COR_TIPO = { "Missão": VERDE, Evento: LARANJA, Webinar: NAVY_2 };
+
+function CabecalhoParte({ numero, rotulo, titulo }) {
   return (
-    <section style={{ background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 12, padding: "18px 20px", marginBottom: 20 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: subtitulo ? 4 : 14 }}>
-        {Icone && <Icone size={18} color={NAVY} />}
-        <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 18, color: NAVY, margin: 0 }}>{titulo}</h3>
+    <div style={{ display: "flex", alignItems: "flex-end", gap: 14, margin: "34px 0 16px" }}>
+      <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 44, lineHeight: 0.9, color: "transparent", WebkitTextStroke: `1.5px ${SAFFRON}` }}>{numero}</span>
+      <div style={{ flex: 1, borderBottom: `2px solid ${NAVY}`, paddingBottom: 6 }}>
+        <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: "0.1em", textTransform: "uppercase", color: LARANJA }}>{rotulo}</div>
+        <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 23, color: NAVY, margin: "2px 0 0" }}>{titulo}</h3>
       </div>
-      {subtitulo && <p style={{ fontSize: 12.5, color: "#566175", margin: "0 0 14px" }}>{subtitulo}</p>}
+    </div>
+  );
+}
+
+function Cartao({ icone: Icone, titulo, subtitulo, cor = NAVY, children, style }) {
+  return (
+    <section style={{ background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 14, padding: "18px 20px", boxShadow: "0 1px 2px rgba(11,37,69,0.04), 0 8px 24px -16px rgba(11,37,69,0.18)", ...style }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: subtitulo ? 2 : 14 }}>
+        {Icone && (
+          <span style={{ width: 32, height: 32, borderRadius: 9, background: `${cor}14`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <Icone size={17} color={cor} />
+          </span>
+        )}
+        <h4 style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: NAVY, margin: 0 }}>{titulo}</h4>
+      </div>
+      {subtitulo && <p style={{ fontSize: 12.5, color: CINZA, margin: "4px 0 14px 42px" }}>{subtitulo}</p>}
       {children}
     </section>
   );
 }
 
-function ADefinir({ texto = "a definir" }) {
+function ADefinir({ texto = "a definir", claro }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 11, color: "#8992A6", background: "#F1F3F7", border: "1px dashed #D6DAE2", borderRadius: 6, padding: "2px 8px" }}>
+    <span style={{
+      fontFamily: mono, fontSize: 10.5, whiteSpace: "nowrap", borderRadius: 20, padding: "2px 9px",
+      color: claro ? "rgba(255,255,255,0.75)" : "#8992A6",
+      background: claro ? "rgba(255,255,255,0.08)" : "#F5F6F9",
+      border: `1px dashed ${claro ? "rgba(255,255,255,0.3)" : "#D6DAE2"}`,
+    }}>
       {texto}
     </span>
   );
 }
 
-function Lista({ itens, render }) {
-  return (
-    <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-      {itens.map((item, i) => (
-        <li key={i} style={{ display: "flex", gap: 10, alignItems: "baseline", fontSize: 13.5, color: "#1B2438", padding: "6px 0", borderBottom: "1px solid #F1F3F7" }}>
-          <span style={{ width: 6, height: 6, borderRadius: 3, background: LARANJA, flexShrink: 0, transform: "translateY(-2px)" }} />
-          {render(item)}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-const AVAL = {
-  bom: { label: "Bom", cor: VERDE, fundo: "#EAF5EE", icone: CheckCircle2 },
-  atencao: { label: "Ponto de atenção", cor: "#C1502E", fundo: "#FDF2F0", icone: AlertTriangle },
-  "": { label: "A avaliar", cor: "#8992A6", fundo: "#F1F3F7", icone: CircleDashed },
-};
-
 export default function Planejamento2027Tab() {
+  const excluidas = EXCLUIDAS_DO_INDICADOR.map(normalizar);
   const reunioes2026 = HISTORICO_REUNIOES_2026.filter((h) => {
     const n = normalizar(h.nome);
-    return h.tipo === "reuniao" && !PADRAO_REUNIAO_INTERNA.test(n) && !EXCLUIDAS_DO_INDICADOR.map(normalizar).includes(n);
+    return h.tipo === "reuniao" && !PADRAO_REUNIAO_INTERNA.test(n) && !excluidas.includes(n);
   }).length;
 
   const kpis = [
-    { valor: EVENTOS_ORGANIZADOS_2026.length, label: "eventos organizados", cor: NAVY },
-    { valor: EVENTOS_PARTICIPACAO_2026.length, label: "eventos com participação ativa", cor: LARANJA },
-    { valor: MISSOES_2026.length, label: "missões organizadas", cor: VERDE },
-    { valor: reunioes2026, label: "reuniões comerciais (agenda, até 02/12)", cor: "#566175" },
+    { valor: reunioes2026, label: "reuniões comerciais", icone: Users },
+    { valor: EVENTOS_ORGANIZADOS_2026.length, label: "eventos organizados", icone: Sparkles },
+    { valor: EVENTOS_PARTICIPACAO_2026.length, label: "eventos com participação ativa", icone: Mic2 },
+    { valor: MISSOES_2026.length, label: "missões organizadas", icone: Plane },
   ];
 
   const negocio = (empresa) => NEGOCIOS_HUBSPOT.find((n) => normalizar(n.empresa) === normalizar(empresa));
@@ -74,148 +88,189 @@ export default function Planejamento2027Tab() {
 
   return (
     <div>
-      <div style={{ marginBottom: 22 }}>
-        <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: LARANJA }}>Regional Sul</div>
-        <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: 28, color: NAVY, margin: "4px 0 6px" }}>Planejamento 2027</h2>
-        <p style={{ fontSize: 13.5, color: "#566175", margin: 0, maxWidth: 680 }}>
-          Balanço de 2026 e projetos para 2027 e 2028 da Câmara de Comércio Índia Brasil (CCIB) na Regional Sul.
-          Esboço em construção: os valores financeiros ainda serão incluídos.
-        </p>
-      </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 10, marginBottom: 22 }}>
-        {kpis.map((k) => (
-          <div key={k.label} style={{ background: "#FFFFFF", border: "1px solid #E3E6EC", borderTop: `3px solid ${k.cor}`, borderRadius: 10, padding: "12px 14px" }}>
-            <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 28, color: "#1B2438", lineHeight: 1.1 }}>{k.valor}</div>
-            <div style={{ fontSize: 12, color: "#566175", marginTop: 4 }}>{k.label}</div>
-          </div>
-        ))}
-      </div>
-
-      <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 21, color: NAVY, margin: "8px 0 14px", paddingBottom: 8, borderBottom: `2px solid ${NAVY}` }}>
-        O que fizemos em 2026
-      </h3>
-
-      <Secao icone={Target} titulo="Avaliação por área">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
-          {AVALIACAO_2026.map((a) => {
-            const st = AVAL[a.avaliacao] || AVAL[""];
-            const Icone = st.icone;
-            return (
-              <div key={a.area} style={{ display: "flex", gap: 10, alignItems: "center", background: st.fundo, borderRadius: 8, padding: "10px 12px" }}>
-                <Icone size={18} color={st.cor} style={{ flexShrink: 0 }} />
-                <div>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "#1B2438" }}>{a.area}</div>
-                  <div style={{ fontFamily: mono, fontSize: 11, color: st.cor }}>{st.label}</div>
+      {/* Capa */}
+      <div style={{ position: "relative", overflow: "hidden", borderRadius: 18, background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_2} 60%, #1D4A7A 100%)`, color: "#FFFFFF", padding: "30px 30px 24px", marginBottom: 8 }}>
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 5, background: `linear-gradient(90deg, ${SAFFRON} 0 33.3%, #FFFFFF 33.3% 66.6%, #138808 66.6% 100%)` }} />
+        <div style={{ position: "absolute", right: -60, top: -60, width: 260, height: 260, borderRadius: "50%", border: "36px solid rgba(255,153,51,0.10)" }} />
+        <div style={{ position: "absolute", right: 90, bottom: -90, width: 180, height: 180, borderRadius: "50%", border: "26px solid rgba(255,255,255,0.05)" }} />
+        <div style={{ position: "relative" }}>
+          <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: SAFFRON }}>Câmara de Comércio Índia Brasil · Regional Sul</div>
+          <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: 38, margin: "8px 0 6px", lineHeight: 1.05 }}>Planejamento 2027</h2>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.78)", margin: 0, maxWidth: 620, lineHeight: 1.55 }}>
+            O balanço do que a Regional Sul entregou em 2026 e os projetos que vão orientar 2027 e 2028.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginTop: 22 }}>
+            {kpis.map((k) => {
+              const Icone = k.icone;
+              return (
+                <div key={k.label} style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 12, padding: "12px 14px" }}>
+                  <Icone size={16} color={SAFFRON} />
+                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 32, lineHeight: 1.1, marginTop: 6 }}>{k.valor}</div>
+                  <div style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", marginTop: 2 }}>{k.label}</div>
                 </div>
+              );
+            })}
+          </div>
+          <div style={{ fontFamily: mono, fontSize: 10.5, color: "rgba(255,255,255,0.5)", marginTop: 12 }}>
+            Reuniões comerciais: agenda do Outlook até 02/12/2026. Valores financeiros em preparação.
+          </div>
+        </div>
+      </div>
+
+      {/* Parte 1 */}
+      <CabecalhoParte numero="01" rotulo="Balanço" titulo="O que fizemos em 2026" />
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 10, marginBottom: 18 }}>
+        {AREAS_2026.map((area, i) => {
+          const Icone = ICONES_AREA[i % ICONES_AREA.length];
+          return (
+            <div key={area} style={{ display: "flex", alignItems: "center", gap: 10, background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 12, padding: "12px 14px" }}>
+              <span style={{ width: 34, height: 34, borderRadius: "50%", background: "#EEF1F5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Icone size={17} color={NAVY} />
+              </span>
+              <span style={{ fontSize: 13.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{area}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="De onde veio a receita do ano. Valores em preparação." cor={LARANJA} style={{ marginBottom: 18 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
+          {RECEITAS_2026.map((g, gi) => {
+            const cor = gi === 0 ? VERDE : LARANJA;
+            return (
+              <div key={g.grupo} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #EEF1F5" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: `${cor}12`, borderBottom: `2px solid ${cor}`, padding: "10px 14px" }}>
+                  <span style={{ fontWeight: 600, fontSize: 14, color: cor }}>{g.grupo}</span>
+                  <ADefinir texto="total a definir" />
+                </div>
+                {g.itens.map((it) => (
+                  <div key={it} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "9px 14px", borderBottom: "1px solid #F5F6F9", fontSize: 13.5, color: TINTA }}>
+                    {it}
+                    <ADefinir texto="R$ a definir" />
+                  </div>
+                ))}
               </div>
             );
           })}
         </div>
-      </Secao>
+      </Cartao>
 
-      <Secao icone={Wallet} titulo="Financeiro 2026" subtitulo="Fontes de receita do ano. Valores serão incluídos quando disponíveis.">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
-          {RECEITAS_2026.map((g) => (
-            <div key={g.grupo}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                <span style={{ fontWeight: 600, fontSize: 14, color: NAVY }}>{g.grupo}</span>
-                <ADefinir texto="total a definir" />
-              </div>
-              <Lista itens={g.itens} render={(it) => (<><span style={{ flex: 1 }}>{it}</span><ADefinir texto="R$ a definir" /></>)} />
-            </div>
-          ))}
-        </div>
-      </Secao>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
-        <Secao icone={CalendarDays} titulo="Eventos organizados">
-          <Lista itens={EVENTOS_ORGANIZADOS_2026} render={(e) => (
-            <span style={{ flex: 1 }}>{e.nome}{e.detalhe && <span style={{ color: "#566175" }}> ({e.detalhe})</span>}</span>
-          )} />
-        </Secao>
-        <Secao icone={Mic2} titulo="Eventos com participação ativa">
-          <Lista itens={EVENTOS_PARTICIPACAO_2026} render={(e) => (
-            <>
-              <span style={{ flex: 1 }}>{e.nome}</span>
-              {e.data && <span style={{ fontFamily: mono, fontSize: 11, color: "#566175", whiteSpace: "nowrap" }}>{e.data}</span>}
-            </>
-          )} />
-        </Secao>
-      </div>
-
-      <Secao icone={Plane} titulo="Missões organizadas">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
-          {MISSOES_2026.map((m) => (
-            <div key={m.nome} style={{ border: "1px solid #EEF1F5", borderLeft: `4px solid ${VERDE}`, borderRadius: 8, padding: "10px 12px" }}>
-              <div style={{ fontWeight: 600, fontSize: 14, color: "#1B2438" }}>{m.nome}</div>
-              {m.detalhe && <div style={{ fontSize: 12, color: "#566175", marginTop: 3 }}>{m.detalhe}</div>}
-            </div>
-          ))}
-        </div>
-      </Secao>
-
-      <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 21, color: NAVY, margin: "28px 0 14px", paddingBottom: 8, borderBottom: `2px solid ${NAVY}` }}>
-        2027 e 2028
-      </h3>
-
-      <Secao icone={Target} titulo="Projetos 2027 e 2028">
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13.5 }}>
-            <thead>
-              <tr style={{ textAlign: "left", fontFamily: mono, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>
-                <th style={{ padding: "6px 8px", borderBottom: "1px solid #E3E6EC" }}>Projeto</th>
-                <th style={{ padding: "6px 8px", borderBottom: "1px solid #E3E6EC" }}>Tipo</th>
-                <th style={{ padding: "6px 8px", borderBottom: "1px solid #E3E6EC" }}>Quando</th>
-                <th style={{ padding: "6px 8px", borderBottom: "1px solid #E3E6EC" }}>Liderança</th>
-                <th style={{ padding: "6px 8px", borderBottom: "1px solid #E3E6EC" }}>Receita prevista</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PROJETOS_2027_2028.map((p) => {
-                const r = resp(p.responsavel);
-                return (
-                  <tr key={p.nome}>
-                    <td style={{ padding: "9px 8px", borderBottom: "1px solid #F1F3F7", fontWeight: 600, color: "#1B2438" }}>{p.nome}</td>
-                    <td style={{ padding: "9px 8px", borderBottom: "1px solid #F1F3F7", color: "#566175" }}>{p.tipo}</td>
-                    <td style={{ padding: "9px 8px", borderBottom: "1px solid #F1F3F7", fontFamily: mono, fontSize: 12, color: "#566175" }}>{p.periodo || <ADefinir />}</td>
-                    <td style={{ padding: "9px 8px", borderBottom: "1px solid #F1F3F7" }}>{r ? <span style={{ color: r.accent, fontWeight: 600, fontSize: 12.5 }}>{r.label}</span> : <ADefinir />}</td>
-                    <td style={{ padding: "9px 8px", borderBottom: "1px solid #F1F3F7" }}><ADefinir /></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </Secao>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
-        <Secao icone={Building2} titulo="Possíveis associados" subtitulo="Negociações em andamento no HubSpot.">
-          <Lista itens={POSSIVEIS_ASSOCIADOS} render={(a) => {
-            const n = negocio(a.empresaPlataforma);
-            return (
-              <>
-                <span style={{ flex: 1, fontWeight: 600 }}>{a.nome}</span>
-                {n ? (
-                  <span style={{ fontFamily: mono, fontSize: 11, color: "#566175", textAlign: "right" }}>
-                    {n.valor || "sem valor"}{n.data ? ` · previsão ${n.data.split("-").reverse().join("/")}` : ""}
-                  </span>
-                ) : <ADefinir texto="sem negócio no HubSpot" />}
-              </>
-            );
-          }} />
-        </Secao>
-
-        <Secao icone={Wallet} titulo="Cenários financeiros 2027" subtitulo="Receita prevista por cenário. Valores serão incluídos quando disponíveis.">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
-            {CENARIOS_2027.map((c, i) => (
-              <div key={c.id} style={{ border: "1px solid #EEF1F5", borderTop: `3px solid ${[ "#566175", NAVY, VERDE ][i]}`, borderRadius: 8, padding: "10px", textAlign: "center" }}>
-                <div style={{ fontWeight: 600, fontSize: 13, color: "#1B2438", marginBottom: 8 }}>{c.nome}</div>
-                <ADefinir />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 18, marginBottom: 18 }}>
+        <Cartao icone={Sparkles} titulo="Eventos organizados" cor={NAVY}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8 }}>
+            {EVENTOS_ORGANIZADOS_2026.map((e) => (
+              <div key={e.nome} style={{ background: "linear-gradient(180deg, #F7F9FC 0%, #FFFFFF 100%)", border: "1px solid #E9ECF2", borderRadius: 10, padding: "10px 12px" }}>
+                <div style={{ width: 22, height: 3, background: SAFFRON, borderRadius: 2, marginBottom: 7 }} />
+                <div style={{ fontSize: 13.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{e.nome}</div>
+                {e.detalhe && <div style={{ fontSize: 11.5, color: CINZA, marginTop: 3 }}>{e.detalhe}</div>}
               </div>
             ))}
           </div>
-        </Secao>
+        </Cartao>
+
+        <Cartao icone={Mic2} titulo="Eventos com participação ativa" cor={LARANJA}>
+          <div style={{ position: "relative", paddingLeft: 18 }}>
+            <div style={{ position: "absolute", left: 5, top: 6, bottom: 6, width: 2, background: "#EEF1F5" }} />
+            {EVENTOS_PARTICIPACAO_2026.map((e) => (
+              <div key={e.nome} style={{ position: "relative", padding: "6px 0 10px" }}>
+                <span style={{ position: "absolute", left: -18, top: 10, width: 12, height: 12, borderRadius: "50%", background: "#FFFFFF", border: `3px solid ${e.data ? LARANJA : "#C9CFDA"}` }} />
+                <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
+                  {e.data && <span style={{ fontFamily: mono, fontSize: 10.5, color: LARANJA, background: "#FBF3EA", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
+                  <span style={{ fontSize: 13.5, color: TINTA }}>{e.nome}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Cartao>
+      </div>
+
+      <Cartao icone={Plane} titulo="Missões organizadas" cor={VERDE}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 10 }}>
+          {MISSOES_2026.map((m) => (
+            <div key={m.nome} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #E3E6EC" }}>
+              <div style={{ background: `linear-gradient(120deg, ${VERDE} 0%, #13A04E 100%)`, padding: "12px 14px", color: "#FFFFFF", display: "flex", alignItems: "center", gap: 8 }}>
+                <Flag size={15} />
+                <span style={{ fontWeight: 600, fontSize: 14 }}>{m.nome}</span>
+              </div>
+              <div style={{ padding: "10px 14px", fontSize: 12.5, color: m.detalhe ? CINZA : "#A3ABBB", minHeight: 20 }}>
+                {m.detalhe || "Destaques a incluir"}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Cartao>
+
+      {/* Parte 2 */}
+      <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Projetos 2027 e 2028" />
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, marginBottom: 18 }}>
+        {PROJETOS_2027_2028.map((p) => {
+          const Icone = ICONE_TIPO[p.tipo] || Sparkles;
+          const cor = COR_TIPO[p.tipo] || NAVY;
+          const r = resp(p.responsavel);
+          return (
+            <div key={p.nome} style={{ background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 14, padding: 16, display: "flex", flexDirection: "column", gap: 10, boxShadow: "0 8px 24px -18px rgba(11,37,69,0.25)" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ width: 36, height: 36, borderRadius: 10, background: `${cor}14`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Icone size={18} color={cor} />
+                </span>
+                <span style={{ fontFamily: mono, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.06em", color: cor }}>{p.tipo}</span>
+              </div>
+              <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 16.5, color: NAVY, lineHeight: 1.25 }}>{p.nome}</div>
+              <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 10px", alignItems: "center", fontSize: 11.5, color: CINZA, marginTop: "auto", paddingTop: 10, borderTop: "1px solid #F1F3F7" }}>
+                <span>Quando</span>
+                <span style={{ justifySelf: "end" }}>{p.periodo ? <span style={{ fontFamily: mono, fontSize: 11, color: TINTA }}>{p.periodo}</span> : <ADefinir />}</span>
+                <span>Liderança</span>
+                <span style={{ justifySelf: "end" }}>{r ? <span style={{ fontWeight: 600, color: r.accent }}>{r.label}</span> : <ADefinir />}</span>
+                <span>Receita prevista</span>
+                <span style={{ justifySelf: "end" }}><ADefinir /></span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 18 }}>
+        <Cartao icone={Building2} titulo="Possíveis associados" subtitulo="Negociações em andamento no HubSpot." cor={NAVY_2}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {POSSIVEIS_ASSOCIADOS.map((a) => {
+              const n = negocio(a.empresaPlataforma);
+              return (
+                <div key={a.nome} style={{ display: "flex", alignItems: "center", gap: 12, border: "1px solid #E9ECF2", borderRadius: 12, padding: "10px 14px" }}>
+                  <span style={{ width: 36, height: 36, borderRadius: "50%", background: NAVY, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: serif, fontWeight: 600, fontSize: 16 }}>
+                    {a.nome[0]}
+                  </span>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontWeight: 600, fontSize: 14, color: TINTA }}>{a.nome}</div>
+                    {n?.data && <div style={{ fontFamily: mono, fontSize: 10.5, color: CINZA }}>previsão {n.data.split("-").reverse().join("/")}</div>}
+                  </div>
+                  {n ? <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: VERDE }}>{n.valor || "sem valor"}</span> : <ADefinir texto="sem negócio no HubSpot" />}
+                </div>
+              );
+            })}
+          </div>
+        </Cartao>
+
+        <Cartao icone={TrendingUp} titulo="Cenários financeiros 2027" subtitulo="Receita prevista por cenário. Valores em preparação." cor={VERDE}>
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 150 }}>
+            {CENARIOS_2027.map((c, i) => {
+              const altura = [55, 80, 110][i];
+              const cor = ["#8992A6", NAVY_2, VERDE][i];
+              return (
+                <div key={c.id} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                  <ADefinir />
+                  <div style={{ width: "100%", height: altura, borderRadius: "10px 10px 4px 4px", background: `repeating-linear-gradient(135deg, ${cor}26 0 8px, ${cor}14 8px 16px)`, border: `1.5px dashed ${cor}` }} />
+                  <span style={{ fontWeight: 600, fontSize: 13, color: TINTA }}>{c.nome}</span>
+                </div>
+              );
+            })}
+          </div>
+        </Cartao>
+      </div>
+
+      <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center", marginTop: 26, fontFamily: mono, fontSize: 10.5, color: "#A3ABBB" }}>
+        <MapPin size={12} /> Regional Sul · PR, SC e RS · documento em construção
       </div>
     </div>
   );
