@@ -151,9 +151,13 @@ export default function App() {
       const mudarByName = Object.fromEntries(Object.entries(MUDAR_STATUS_EMPRESAS).map(([k, v]) => [normalizeName(k), v]));
       const withStatus = withForcedMembers.map((m) => {
         const regra = mudarByName[normalizeName(m.nome)];
-        if (!regra || !regra.de.includes(m.status) || m.status === regra.para) return m;
+        if (!regra) return m;
+        const patch = {};
+        if (regra.de.includes(m.status) && m.status !== regra.para) patch.status = regra.para;
+        Object.entries(regra.completar || {}).forEach(([k, v]) => { if (!m[k]) patch[k] = v; });
+        if (Object.keys(patch).length === 0) return m;
         forcedChangedMembers = true;
-        return { ...m, status: regra.para };
+        return { ...m, ...patch };
       });
       let appendedNotes = false;
       const withNotes = withStatus.map((m) => {

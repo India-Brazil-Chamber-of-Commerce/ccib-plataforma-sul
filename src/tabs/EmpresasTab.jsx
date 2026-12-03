@@ -80,6 +80,13 @@ function MemberEditor({ m, patchMember, removeMember, modalidadeSuggestions, tip
           </select>
         </Field>
       </div>
+      {m.status === "ex_associado" && (
+        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 14 }}>
+          <Field label="Ano de saída">
+            <input className="ccib-input" style={inputStyle} value={m.anoSaida || ""} placeholder="Ex: 2026" onChange={(e) => patchMember(m.id, { anoSaida: e.target.value })} />
+          </Field>
+        </div>
+      )}
       {negocio && (
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 14 }}>
           <Field label="Etapa do negócio">
@@ -340,7 +347,7 @@ export default function EmpresasTab({
         </div>
         <div style={card}>
           <BlockTitle icon={<UserMinus size={18} />} accent="#7A8699" kicker="Não renovaram a associação · alvo de reativação" count={exAssociados.length}>Ex-associados</BlockTitle>
-          <ListaSegmento itens={exAssociados} vazio="Nenhum ex-associado com esses filtros." info={(m) => [m.modalidade, m.valor].filter(Boolean).join(" · ") || "Associação não renovada"} data={() => ""} expandedMembers={expandedMembers} toggleMemberExpand={toggleMemberExpand} editorPara={editorPara} />
+          <ListaSegmento itens={exAssociados} vazio="Nenhum ex-associado com esses filtros." info={(m) => [m.anoSaida ? `Saiu em ${m.anoSaida}` : "Ano de saída a definir", m.modalidade, m.valor].filter(Boolean).join(" · ")} data={() => ""} expandedMembers={expandedMembers} toggleMemberExpand={toggleMemberExpand} editorPara={editorPara} />
         </div>
       </div>
 
