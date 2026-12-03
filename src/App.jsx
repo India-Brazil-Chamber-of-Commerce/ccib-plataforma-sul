@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef, Suspense, lazy } from "react";
 import { Loader2, Building2, CalendarDays, LayoutGrid, Users, Contact, TrendingUp, Plane, CalendarCheck, Ship, ClipboardList, Target } from "lucide-react";
 import { STORAGE_MEMBERS, STORAGE_EVENTS, STORAGE_MEETINGS, STORAGE_PARTNERS, STORAGE_CONTACTS, STORAGE_PROJECTS, ESTADOS, STATUS_MEMBER } from "./constants";
-import { SEED_CONTACTS, REMOVED_CONTACTS, CORRIGIR_CONTATOS, SEED_EVENTS, REMOVED_EVENTS, FORCE_EVENT_UPDATES, FORCE_MEMBER_UPDATES, APPEND_MEMBER_NOTES, MERGE_MEMBERS, NEGOCIOS_HUBSPOT, SEED_MEMBERS, ENSURE_MEMBERS } from "./data/seeds";
+import { SEED_CONTACTS, REMOVED_CONTACTS, CORRIGIR_CONTATOS, SEED_EVENTS, REMOVED_EVENTS, FORCE_EVENT_UPDATES, FORCE_MEMBER_UPDATES, MUDAR_STATUS_EMPRESAS, APPEND_MEMBER_NOTES, MERGE_MEMBERS, NEGOCIOS_HUBSPOT, SEED_MEMBERS, ENSURE_MEMBERS } from "./data/seeds";
 import { SEED_MEETINGS, REMOVED_MEETINGS } from "./data/seedMeetings";
 import { blankContact, blankMeeting, blankPartner, blankMember, blankEvent } from "./lib/factories";
 import { useGoogleFonts } from "./lib/useGoogleFonts";
@@ -147,8 +147,16 @@ export default function App() {
         forcedChangedMembers = true;
         return { ...m, ...patch };
       });
+      // Mudanças de status pontuais (ex.: cliente de serviço, ex-associado), só se ainda estiver no status antigo
+      const mudarByName = Object.fromEntries(Object.entries(MUDAR_STATUS_EMPRESAS).map(([k, v]) => [normalizeName(k), v]));
+      const withStatus = withForcedMembers.map((m) => {
+        const regra = mudarByName[normalizeName(m.nome)];
+        if (!regra || !regra.de.includes(m.status) || m.status === regra.para) return m;
+        forcedChangedMembers = true;
+        return { ...m, status: regra.para };
+      });
       let appendedNotes = false;
-      const withNotes = withForcedMembers.map((m) => {
+      const withNotes = withStatus.map((m) => {
         const extra = APPEND_MEMBER_NOTES[m.nome];
         if (!extra || (m.notas || "").includes(extra)) return m;
         appendedNotes = true;
@@ -418,7 +426,7 @@ export default function App() {
     const chave = nome.trim().toLowerCase();
     const existente = (members || []).find((m) => (m.nome || "").trim().toLowerCase() === chave);
     if (existente) {
-      if (existente.status === "perdido" || existente.status === "inativo") {
+      if (["perdido", "inativo", "ex_associado", "cliente_servico"].includes(existente.status)) {
         if (window.confirm(`${existente.nome} já está no histórico. Voltar para o pipeline como Prospecção?`)) patchMember(existente.id, { status: "prospeccao" });
       } else {
         window.alert(`${existente.nome} já está cadastrada na plataforma.`);

@@ -173,7 +173,9 @@ export default function PipelineTab({ members, patchMember, addPipelineItem, adi
 
   const mover = (m, destino) => {
     if (destino === "ganho") {
-      if (window.confirm(`Marcar ${m.nome} como ganho? A empresa passa para Associados ativos.`)) patchMember(m.id, { status: "ativo", etapaNegocio: "Negócio fechado" });
+      // Negócio do pipeline de serviços não vira associado: vai para "Clientes de serviços"
+      const servico = (m.etapaNegocio || "").includes("(serviços)");
+      if (window.confirm(`Marcar ${m.nome} como ganho? A empresa passa para ${servico ? "Clientes de serviços" : "Associados ativos"}.`)) patchMember(m.id, { status: servico ? "cliente_servico" : "ativo", etapaNegocio: servico ? "Negócio fechado (serviços)" : "Negócio fechado" });
       return;
     }
     if (destino === "perdido") {

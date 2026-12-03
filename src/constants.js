@@ -36,6 +36,8 @@ export const STATUS_MEMBER = {
   ativo: { label: "Ativo", color: "#0E7C3A" },
   perdido: { label: "Negócio perdido", color: "#C1502E" },
   inativo: { label: "Inativo", color: "#8992A6" },
+  cliente_servico: { label: "Cliente de serviço", color: "#6B4FA0" },
+  ex_associado: { label: "Ex-associado", color: "#7A8699" },
 };
 
 export const TIPOS_EVENTO = [

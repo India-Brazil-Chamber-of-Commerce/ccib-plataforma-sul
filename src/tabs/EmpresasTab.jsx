@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Plus, Trash2, Building2, ChevronDown, ChevronRight, Handshake, History } from "lucide-react";
+import { Plus, Trash2, Building2, ChevronDown, ChevronRight, Handshake, History, Briefcase, UserMinus } from "lucide-react";
 import { ESTADOS, RESPONSAVEIS, STATUS_MEMBER, PERIODICIDADES } from "../constants";
 import { inputStyle, labelStyle, filterInputStyle } from "../styles";
 import { Field, HubspotSyncBar, ChakraIcon } from "../components/ui";
@@ -210,6 +210,33 @@ function NegociacaoRow({ m, isOpen, onToggle, editor, patchMember, last }) {
   );
 }
 
+function ListaSegmento({ itens, vazio, info, data, expandedMembers, toggleMemberExpand, editorPara }) {
+  if (itens.length === 0) return <Vazio texto={vazio} />;
+  return (
+    <div style={{ border: "1px solid #E6E9EF", borderRadius: 12, overflow: "hidden" }}>
+      {itens.map((m, i) => {
+        const isOpen = expandedMembers.has(m.id);
+        const d = data(m);
+        return (
+          <div key={m.id} style={{ borderBottom: i === itens.length - 1 ? "none" : "1px solid #EEF1F5" }}>
+            <div onClick={() => toggleMemberExpand(m.id)} className="ccib-row" style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", cursor: "pointer" }}>
+              <span style={{ width: 32, height: 32, borderRadius: "50%", background: "#EEF1F5", color: "#566175", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: serif, fontWeight: 600, fontSize: 12.5, flexShrink: 0 }}>{iniciais(m.nome)}</span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 600, color: "#1B2438", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.nome || "(sem nome)"}</div>
+                <div style={{ fontFamily: mono, fontSize: 10.5, color: "#8992A6", marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{info(m)}</div>
+              </div>
+              {d && <span style={{ fontFamily: mono, fontSize: 11, color: "#8992A6" }}>{formatDate(d)}</span>}
+              <span style={{ width: 30, textAlign: "center", fontFamily: mono, fontSize: 11, color: "#8992A6" }}>{m.estado || "—"}</span>
+              <ChevronDown size={15} style={{ color: "#8992A6", flexShrink: 0, transform: isOpen ? "rotate(180deg)" : "none" }} />
+            </div>
+            {isOpen && editorPara(m)}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function situacaoHistorico(m) {
   if (m.status === "perdido") return { label: "Perdido", color: "#C1502E" };
   if (m.status === "inativo") return { label: "Inativo", color: "#8992A6" };
@@ -247,7 +274,9 @@ export default function EmpresasTab({
   const negociacao = filtrados
     .filter((m) => m.status === "negociacao")
     .sort((a, b) => (a.dataNegocio || "9999").localeCompare(b.dataNegocio || "9999"));
-  const historicoTodos = filtrados.filter((m) => m.status !== "ativo" && m.status !== "negociacao");
+  const clientesServico = filtrados.filter((m) => m.status === "cliente_servico");
+  const exAssociados = filtrados.filter((m) => m.status === "ex_associado");
+  const historicoTodos = filtrados.filter((m) => !["ativo", "negociacao", "cliente_servico", "ex_associado"].includes(m.status));
   const anos = [...new Set(historicoTodos.map((m) => (m.dataNegocio || "").slice(0, 4)).filter(Boolean))].sort().reverse();
   const historico = historicoTodos
     .filter((m) => anoHistorico === "todos" || (anoHistorico === "sem" ? !m.dataNegocio : (m.dataNegocio || "").startsWith(anoHistorico)))
@@ -303,7 +332,19 @@ export default function EmpresasTab({
         )}
       </div>
 
-      {/* 3. Histórico de prospecção */}
+      {/* 3. Clientes de serviços e ex-associados (não contam como associados) */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 18 }}>
+        <div style={card}>
+          <BlockTitle icon={<Briefcase size={18} />} accent="#6B4FA0" kicker="Compraram serviço avulso · não são associados" count={clientesServico.length}>Clientes de serviços</BlockTitle>
+          <ListaSegmento itens={clientesServico} vazio="Nenhum cliente de serviço com esses filtros." info={(m) => [m.valorNegocio, m.etapaNegocio].filter(Boolean).join(" · ") || "Serviço contratado"} data={(m) => m.dataNegocio} expandedMembers={expandedMembers} toggleMemberExpand={toggleMemberExpand} editorPara={editorPara} />
+        </div>
+        <div style={card}>
+          <BlockTitle icon={<UserMinus size={18} />} accent="#7A8699" kicker="Não renovaram a associação · alvo de reativação" count={exAssociados.length}>Ex-associados</BlockTitle>
+          <ListaSegmento itens={exAssociados} vazio="Nenhum ex-associado com esses filtros." info={(m) => [m.modalidade, m.valor].filter(Boolean).join(" · ") || "Associação não renovada"} data={() => ""} expandedMembers={expandedMembers} toggleMemberExpand={toggleMemberExpand} editorPara={editorPara} />
+        </div>
+      </div>
+
+      {/* 4. Histórico de prospecção */}
       <div style={{ ...card, padding: historicoAberto ? "22px 24px" : "16px 24px" }}>
         <div onClick={() => setHistoricoAberto((v) => !v)} style={{ cursor: "pointer" }}>
           <BlockTitle
