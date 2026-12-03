@@ -692,12 +692,13 @@ export default function App() {
     .sort((a, b) => (a.data || "9999").localeCompare(b.data || "9999"))
     .slice(0, 5);
 
-  // Associados ativos por estado (mesma base do mapa); "Outro" reúne outros estados e quem está sem estado
-  const membrosAtivos = members.filter((m) => m.status === "ativo");
+  // Associados por estado (mesma base do mapa): ativos da Regional Sul + associados por outras regionais com presença no Sul.
+  // "Outro" reúne outros estados e quem está sem estado
+  const membrosAtivos = members.filter((m) => m.status === "ativo" || m.status === "outra_regional");
   const ufsSul = ESTADOS.filter((uf) => uf !== "Outro");
   const byEstado = ESTADOS.map((uf) => {
     const daUf = (m) => (uf === "Outro" ? !ufsSul.includes(m.estado) : m.estado === uf);
-    return { uf, count: membrosAtivos.filter(daUf).length, prospects: members.filter((m) => m.status === "negociacao" && daUf(m)).length };
+    return { uf, count: membrosAtivos.filter(daUf).length, outras: membrosAtivos.filter((m) => m.status === "outra_regional" && daUf(m)).length, prospects: members.filter((m) => m.status === "negociacao" && daUf(m)).length };
   });
 
   const ativos = members.filter((m) => m.status === "ativo").length;

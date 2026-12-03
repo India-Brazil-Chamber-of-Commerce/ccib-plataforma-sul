@@ -42,12 +42,16 @@ function CardTitle({ children, kicker, accent = "#0E7C3A" }) {
 }
 
 function MapaAssociados({ members }) {
-  const ativos = members.filter((m) => m.status === "ativo");
+  // Conta os associados da Regional Sul e também os associados por outras regionais com presença no Sul
+  const ativos = members.filter((m) => m.status === "ativo" || m.status === "outra_regional");
+  const daSul = ativos.filter((m) => m.status === "ativo").length;
+  const deOutras = ativos.length - daSul;
   const porUf = Object.fromEntries(MAPA_UFS.map((e) => [e.uf, ativos.filter((m) => m.estado === e.uf).length]));
+  const outrasPorUf = Object.fromEntries(MAPA_UFS.map((e) => [e.uf, ativos.filter((m) => m.estado === e.uf && m.status === "outra_regional").length]));
   const semUf = ativos.filter((m) => !MAPA_UFS.some((e) => e.uf === m.estado)).length;
   return (
     <div style={{ ...card, marginBottom: 28 }}>
-      <CardTitle kicker="Distribuição por estado">Associados ativos na Região Sul</CardTitle>
+      <CardTitle kicker="Distribuição por estado">Associados na Região Sul</CardTitle>
       <div style={{ display: "flex", gap: 32, alignItems: "center", flexWrap: "wrap" }}>
         <div style={{ width: 260, maxWidth: "100%", flexShrink: 0, margin: "0 auto" }}>
           <img
@@ -59,12 +63,17 @@ function MapaAssociados({ members }) {
         <div style={{ flex: "1 1 240px", minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 10, marginBottom: 18 }}>
             <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 60, color: "#0E7C3A", lineHeight: 1 }}>{ativos.length}</span>
-            <span style={{ fontSize: 15, color: "#566175" }}>associado{ativos.length === 1 ? "" : "s"} ativo{ativos.length === 1 ? "" : "s"}</span>
+            <span style={{ fontSize: 15, color: "#566175" }}>associado{ativos.length === 1 ? "" : "s"} com presença no Sul</span>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "-8px 0 16px" }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: "#0E7C3A", background: "#EAF5EE", borderRadius: 20, padding: "3px 10px" }}>{daSul} da Regional Sul</span>
+            <span style={{ fontFamily: mono, fontSize: 11, color: "#2E7D8C", background: "#E8F3F5", borderRadius: 20, padding: "3px 10px" }}>{deOutras} de outras regionais</span>
           </div>
           {MAPA_UFS.map((e) => (
             <div key={e.uf} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: "1px solid #EEF1F5" }}>
               <span style={{ width: 10, height: 10, borderRadius: 3, background: e.cor, flexShrink: 0 }} />
               <span style={{ flex: 1, fontSize: 13.5, color: "#1B2438" }}>{e.nome}</span>
+              {outrasPorUf[e.uf] > 0 && <span style={{ fontFamily: mono, fontSize: 10.5, color: "#2E7D8C" }}>{outrasPorUf[e.uf]} de outras regionais</span>}
               <span style={{ fontFamily: mono, fontSize: 14, color: "#0B2545", fontWeight: 600 }}>{porUf[e.uf]}</span>
             </div>
           ))}
@@ -81,11 +90,12 @@ function MapaAssociados({ members }) {
   );
 }
 
-function EmpresasPorEstado({ byEstado, ativos }) {
+function EmpresasPorEstado({ byEstado }) {
   const cores = Object.fromEntries(MAPA_UFS.map((e) => [e.uf, e.cor]));
+  const ativos = byEstado.reduce((s, e) => s + e.count, 0);
   return (
     <div style={card}>
-      <CardTitle kicker="Associados ativos">Empresas por estado</CardTitle>
+      <CardTitle kicker="Associados da Regional Sul e de outras regionais">Empresas por estado</CardTitle>
       {byEstado.filter((e) => e.uf !== "Outro").map((e) => (
         <div key={e.uf} style={{ marginBottom: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -95,6 +105,9 @@ function EmpresasPorEstado({ byEstado, ativos }) {
             </div>
             <span style={{ fontFamily: mono, fontSize: 14, color: "#0B2545", fontWeight: 600, width: 24, textAlign: "right" }}>{e.count}</span>
           </div>
+          {e.outras > 0 && (
+            <div style={{ marginLeft: 50, marginTop: 4, fontSize: 11, color: "#2E7D8C" }}>{e.outras} associado{e.outras === 1 ? "" : "s"} por outras regionais</div>
+          )}
           {e.prospects > 0 && (
             <div style={{ marginLeft: 50, marginTop: 4, fontSize: 11, color: "#8992A6" }}>+ {e.prospects} em negociação</div>
           )}
