@@ -34,11 +34,8 @@ function chaveHora(h) {
   return m ? Number(m[1]) * 60 + Number(m[2]) : -1;
 }
 
-export default function IndicadorComercial({ meetings, ano = 2026 }) {
-  const [aberto, setAberto] = React.useState(true);
-  const [mesSel, setMesSel] = React.useState(null);
-
-  const lista = React.useMemo(() => {
+// Lista única de reuniões comerciais do ano (histórico + reuniões da plataforma), usada no indicador e no Planejamento
+export function listaComercial(meetings, ano = 2026) {
     const vistas = new Set();
     const itens = HISTORICO_REUNIOES_2026.filter((h) => !ehInterna(h.nome)).map((h) => ({ ...h, origem: "agenda" }));
     itens.forEach((h) => vistas.add(`${h.data}|${normalizar(h.nome)}`));
@@ -52,7 +49,18 @@ export default function IndicadorComercial({ meetings, ano = 2026 }) {
       itens.push({ data: m.data, horario: m.horario || "", nome: m.nome, tipo: "reuniao", gustavo, origem: "plataforma" });
     });
     return itens.filter((i) => i.data.startsWith(String(ano)));
-  }, [meetings, ano]);
+}
+
+export function hojeIso() {
+  const hoje = new Date();
+  return `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;
+}
+
+export default function IndicadorComercial({ meetings, ano = 2026 }) {
+  const [aberto, setAberto] = React.useState(true);
+  const [mesSel, setMesSel] = React.useState(null);
+
+  const lista = React.useMemo(() => listaComercial(meetings, ano), [meetings, ano]);
 
   const hoje = new Date();
   const hojeStr = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;

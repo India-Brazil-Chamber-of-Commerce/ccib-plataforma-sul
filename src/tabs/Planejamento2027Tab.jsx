@@ -8,8 +8,8 @@ import {
   EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028, CALENDARIO_2027, METAS_2026,
 } from "../data/planejamento2027";
 import { NEGOCIOS_HUBSPOT } from "../data/seeds";
-import { EXCLUIDAS_DO_INDICADOR, HISTORICO_REUNIOES_2026, PADRAO_REUNIAO_INTERNA } from "../data/historicoReunioes2026";
 import { RESPONSAVEIS } from "../constants";
+import IndicadorComercial, { listaComercial, hojeIso } from "../components/IndicadorComercial";
 
 const NAVY = "#0B2545";
 const NAVY_2 = "#13315C";
@@ -117,12 +117,10 @@ function MetasAno({ metas }) {
   );
 }
 
-export default function Planejamento2027Tab({ members = [] }) {
-  const excluidas = EXCLUIDAS_DO_INDICADOR.map(normalizar);
-  const reunioes2026 = HISTORICO_REUNIOES_2026.filter((h) => {
-    const n = normalizar(h.nome);
-    return h.tipo === "reuniao" && !PADRAO_REUNIAO_INTERNA.test(n) && !excluidas.includes(n);
-  }).length;
+export default function Planejamento2027Tab({ members = [], meetings = [] }) {
+  // Mesmo número do Indicador comercial: reuniões com empresas e instituições já realizadas no ano
+  const hojeStr = hojeIso();
+  const reunioes2026 = listaComercial(meetings).filter((r) => r.tipo === "reuniao" && r.data <= hojeStr).length;
 
   const kpis = [
     { valor: reunioes2026, label: "reuniões comerciais", icone: Users },
@@ -194,6 +192,8 @@ export default function Planejamento2027Tab({ members = [] }) {
       </div>
 
       <MetasAno metas={metas} />
+
+      <IndicadorComercial meetings={meetings} />
 
       <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="De onde veio a receita do ano. Valores em preparação." cor={LARANJA} style={{ marginBottom: 18 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>

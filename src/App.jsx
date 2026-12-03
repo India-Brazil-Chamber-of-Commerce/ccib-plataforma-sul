@@ -831,7 +831,7 @@ export default function App() {
         )}
 
         {tab === "projetos" && <EventosRegionalTab />}
-        {tab === "planejamento" && <Planejamento2027Tab members={members || []} />}
+        {tab === "planejamento" && <Planejamento2027Tab members={members || []} meetings={meetings || []} />}
 
         {tab === "atas" && (
           <AtasTab members={members || []} meetings={meetings || []} abrirEmpresa={abrirEmpresa} novaDe={ataDe} limparNovaDe={() => setAtaDe(null)} />
