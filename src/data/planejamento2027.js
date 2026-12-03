@@ -1,3 +1,10 @@
+import fotoAnoushka from "../assets/planejamento/anoushka-shankar.webp";
+import fotoFniRs from "../assets/planejamento/fni-rs.webp";
+import fotoHappyHourCdac from "../assets/planejamento/happy-hour-cdac.webp";
+import fotoMarthaBecker from "../assets/planejamento/webinar-martha-becker.webp";
+import fotoJornadaCompliance from "../assets/planejamento/jornada-compliance.png";
+import fotoFniSc from "../assets/planejamento/fni-sc.webp";
+
 // Conteúdo da aba "Planejamento 2027" (esboço enviado pela Bianca em 02/12/2026).
 // Valores financeiros ainda não informados: ficam como "a definir" até a Bianca enviar.
 
@@ -29,12 +36,13 @@ export const POSSIVEIS_ASSOCIADOS = [
 ];
 
 export const EVENTOS_ORGANIZADOS_2026 = [
-  { nome: "Anoushka Shankar", detalhe: "PR, RS e SP, via Lei Rouanet", data: "21/03" },
-  { nome: "FNI RS (Fazendo Negócios com a Índia)", detalhe: "", data: "20/05" },
-  { nome: "Happy Hour C-DAC", detalhe: "", data: "16/06" },
-  { nome: "Webinar com Martha Becker", detalhe: "Gestão de Crises: Crise não tem Hora", data: "01/09" },
-  { nome: "Jornada do Compliance", detalhe: "", data: "28/10" },
-  { nome: "FNI SC (Fazendo Negócios com a Índia)", detalhe: "", data: "12/11" },
+  // foto: registro do evento; ajuste "contain" mostra a arte inteira (cartazes), "cover" preenche o espaço (fotos)
+  { nome: "Anoushka Shankar", detalhe: "PR, RS e SP, via Lei Rouanet", data: "21/03", foto: fotoAnoushka, ajuste: "cover", posicao: "center 60%" },
+  { nome: "FNI RS (Fazendo Negócios com a Índia)", detalhe: "", data: "20/05", foto: fotoFniRs, ajuste: "cover", posicao: "center 45%" },
+  { nome: "Happy Hour C-DAC", detalhe: "Curitiba", data: "16/06", foto: fotoHappyHourCdac, ajuste: "cover", posicao: "center 35%" },
+  { nome: "Webinar com Martha Becker", detalhe: "Gestão de Crises: Crise não tem Hora", data: "01/09", foto: fotoMarthaBecker, ajuste: "contain" },
+  { nome: "Jornada do Compliance", detalhe: "Ética na Era da Inteligência Artificial", data: "28/10", foto: fotoJornadaCompliance, ajuste: "contain" },
+  { nome: "FNI SC (Fazendo Negócios com a Índia)", detalhe: "", data: "12/11", foto: fotoFniSc, ajuste: "cover", posicao: "center 50%" },
 ];
 
 export const EVENTOS_PARTICIPACAO_2026 = [
