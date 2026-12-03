@@ -371,6 +371,7 @@ export const NOMES_HUBSPOT_PROSPECCAO = [
   "TsuruTrading",
   "Ss Inov",
   "Nano Feed",
+  "2K Cosmetics",
 ];
 
 export const ESTADOS_CONHECIDOS = {
@@ -609,8 +610,9 @@ export const NEGOCIOS_HUBSPOT = [
   { empresa: "Vada Agro", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação", valor: "US$ 2.100", data: "2026-10-31" },
   { empresa: "Ss Inov", situacao: "perdido", etapa: "Negócio perdido", valor: "US$ 2.100", data: "2026-11-24", anterior: { data: ["2026-11-30"], situacao: ["negociacao"], etapa: ["Proposta Enviada / Em negociação"] } },
   { empresa: "Zoho", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 2.500", data: "2026-12-11" },
-  { empresa: "Blue Forest", situacao: "negociacao", etapa: "Proposta Enviada (serviços)", valor: "US$ 800", data: "2026-12-11" },
+  { empresa: "Blue Forest", situacao: "negociacao", etapa: "Proposta Aceita (serviços)", valor: "US$ 800", data: "2026-12-11", anterior: { etapa: ["Proposta Enviada (serviços)"] } },
   { empresa: "Nano Feed", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 4.205", data: "2026-12-18" },
+  { empresa: "2K Cosmetics", situacao: "negociacao", etapa: "Próximas Renovações", valor: "US$ 2.100", data: "2026-12-31" },
 ];
 
 // Lembretes da aba Reuniões. Entram uma vez (por id); depois podem ser editados ou apagados na plataforma.
