@@ -214,6 +214,8 @@ export const ACRESCENTAR_ATAS = [
   { chave: "nanofeed-20261119-oportunidades-2", reuniaoId: "teams-auto-20261119-ccib-sul-nanofeed", campo: "oportunidades", linhas: ["Associação da Nanofeed à CCIB (interesse no plano Standard).", "Apresentação da Nanofeed ao mercado e a grandes corporações, como BRF e Cargill."] },
   { chave: "nanofeed-20261119-decisoes-2", reuniaoId: "teams-auto-20261119-ccib-sul-nanofeed", campo: "decisoes", linhas: ["Lucas tem interesse na associação Standard e vai ver o preço."] },
   { chave: "nanofeed-20261119-proximos-1", reuniaoId: "teams-auto-20261119-ccib-sul-nanofeed", campo: "proximos", linhas: ["Gustavo: enviar ao Lucas, nesta semana, o valor e os benefícios do plano Standard.", "Na proposta, destacar a chancela da CCIB e a visibilidade institucional.", "Oferecer as apresentações a grandes corporações (BRF, Cargill) como serviço de agenda de negócios, à parte ou em pacote acima do Standard.", "Tratar a Nanofert (Ritesh) como uma frente de associação separada da Nanofeed."] },
+  { chave: "metal-carbon-20261203-mtr-pontos", reuniaoId: "teams-auto-20261203-reuniao-ccib-sul-metal-carbon-hub", campo: "pontos", linhas: ["A empresa mencionou o MTR (Manifesto de Transporte de Resíduos): os indianos costumam não enviar esse documento, e eles precisam dele."] },
+  { chave: "metal-carbon-20261203-mtr-oportunidades", reuniaoId: "teams-auto-20261203-reuniao-ccib-sul-metal-carbon-hub", campo: "oportunidades", linhas: ["Apoio da CCIB, com o Escritório Índia, para orientar os parceiros indianos sobre o envio do MTR e destravar a documentação das exportações."] },
 ];
 
 // Trechos corrigidos depois em atas já salvas (troca uma vez, só se o texto antigo ainda estiver lá)
