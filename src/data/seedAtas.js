@@ -215,7 +215,7 @@ export const SEED_ATAS = [
     tipo: "Prospecção",
     responsavel: "ambos",
     participantesCcib: "Bianca Guimarães, Gustavo Bastos",
-    participantesEmpresa: "Guruprasad M S (Mr. Guru)",
+    participantesEmpresa: "Mr. Guru (Vice President - International Marketing)",
     local: "Microsoft Teams",
     objetivo: "Retomar o contato feito na IPHEX e explorar parcerias da Apollo Hospitals com o Brasil.",
     pontos: "Retomada do contato feito na feira IPHEX.\nO Mr. Guru disse que ficou muito feliz com o novo contato da CCIB, porque geralmente esses contatos de feira não dão certo.\nA Apollo está à disposição da CCIB e quer parcerias com o Brasil.\nReceberia delegações brasileiras na Índia sempre que houver.\nNão tem interesse em parcerias relacionadas a produtos hospitalares, médicos ou odontológicos.\nO foco da Apollo é serviço: intercâmbio de médicos, turismo médico e recebimento de delegações.",
@@ -244,5 +244,6 @@ export const ACRESCENTAR_ATAS = [
 
 // Trechos corrigidos depois em atas já salvas (troca uma vez, só se o texto antigo ainda estiver lá)
 export const SUBSTITUIR_ATAS = [
+  { chave: "apollo-20261203-participante", reuniaoId: "teams-auto-20261203-meeting-ibcc-apollo-hospitals", campo: "participantesEmpresa", de: "Guruprasad M S (Mr. Guru)", para: "Mr. Guru (Vice President - International Marketing)" },
   { chave: "blue-forest-20261124-porto", reuniaoId: "teams-auto-20261124-ccib-sul-blue-forest", campo: "pontos", de: "Porto de São Francisco faz", para: "Porto de São Francisco do Sul faz" },
 ];
