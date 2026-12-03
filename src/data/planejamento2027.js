@@ -4,6 +4,14 @@ import fotoHappyHourCdac from "../assets/planejamento/happy-hour-cdac.webp";
 import fotoMarthaBecker from "../assets/planejamento/webinar-martha-becker.webp";
 import fotoJornadaCompliance from "../assets/planejamento/jornada-compliance.png";
 import fotoFniSc from "../assets/planejamento/fni-sc.webp";
+import fotoRoadshowFiep from "../assets/planejamento/roadshow-fiep.webp";
+import fotoSmartCities from "../assets/planejamento/smart-cities.webp";
+import fotoSimulacaoOnu from "../assets/planejamento/simulacao-onu-irip.webp";
+import fotoExpoInga from "../assets/planejamento/expo-inga.webp";
+import fotoExpoIndustria from "../assets/planejamento/expo-industria-fiep.webp";
+import fotoCafeNacoes from "../assets/planejamento/cafe-das-nacoes.webp";
+import fotoCafeNacoesMaringa from "../assets/planejamento/cafe-das-nacoes-maringa.webp";
+import fotoSaoJose from "../assets/planejamento/sao-jose-das-nacoes.webp";
 
 // Conteúdo da aba "Planejamento 2027" (esboço enviado pela Bianca em 02/12/2026).
 // Valores financeiros ainda não informados: ficam como "a definir" até a Bianca enviar.
@@ -46,14 +54,14 @@ export const EVENTOS_ORGANIZADOS_2026 = [
 ];
 
 export const EVENTOS_PARTICIPACAO_2026 = [
-  { nome: "Roadshow FIEP", data: "23/02 a 27/02" },
-  { nome: "Smart Cities", data: "25/03" },
-  { nome: "Simulação da ONU, Instituto de Relações Internacionais do Paraná (IRIP)", data: "09/05" },
-  { nome: "Expo Ingá, Maringá", data: "12/05" },
-  { nome: "Expo + Indústria FIEP", data: "26/08" },
-  { nome: "Café das Nações (mensal)", data: "21/10" },
-  { nome: "Café das Nações, Maringá (Inova Week)", data: "21/10" },
-  { nome: "São José das Nações", data: "26/10" },
+  { nome: "Roadshow FIEP", detalhe: "Paraná", data: "23/02 a 27/02", foto: fotoRoadshowFiep, posicao: "center 70%" },
+  { nome: "Smart Cities", detalhe: "Curitiba", data: "25/03", foto: fotoSmartCities, posicao: "center 55%" },
+  { nome: "Simulação da ONU, Instituto de Relações Internacionais do Paraná (IRIP)", detalhe: "", data: "09/05", foto: fotoSimulacaoOnu, posicao: "center 60%" },
+  { nome: "Expo Ingá, Maringá", detalhe: "", data: "12/05", foto: fotoExpoInga, posicao: "center 40%" },
+  { nome: "Expo + Indústria FIEP", detalhe: "", data: "26/08", foto: fotoExpoIndustria, posicao: "center 30%" },
+  { nome: "Café das Nações (mensal)", detalhe: "", data: "21/10", foto: fotoCafeNacoes, posicao: "center 55%" },
+  { nome: "Café das Nações, Maringá (Inova Week)", detalhe: "", data: "21/10", foto: fotoCafeNacoesMaringa, posicao: "center 50%" },
+  { nome: "São José das Nações", detalhe: "ACIAP São José dos Pinhais", data: "26/10", foto: fotoSaoJose, posicao: "center 45%" },
 ];
 
 export const MISSOES_2026 = [

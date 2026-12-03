@@ -240,15 +240,19 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
           </div>
         </Cartao>
 
-        <Cartao icone={Mic2} titulo="Eventos com participação ativa" cor={LARANJA}>
-          <div style={{ position: "relative", paddingLeft: 18 }}>
-            <div style={{ position: "absolute", left: 5, top: 6, bottom: 6, width: 2, background: "#EEF1F5" }} />
+        <Cartao icone={Mic2} titulo="Eventos com participação ativa" cor={LARANJA} style={{ gridColumn: "1 / -1" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 210px), 1fr))", gap: 12 }}>
             {EVENTOS_PARTICIPACAO_2026.map((e) => (
-              <div key={e.nome} style={{ position: "relative", padding: "6px 0 10px" }}>
-                <span style={{ position: "absolute", left: -18, top: 10, width: 12, height: 12, borderRadius: "50%", background: "#FFFFFF", border: `3px solid ${e.data ? LARANJA : "#C9CFDA"}` }} />
-                <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
+              <div key={e.nome} style={{ background: "#FFFFFF", border: "1px solid #E9ECF2", borderRadius: 12, overflow: "hidden" }}>
+                {e.foto && (
+                  <a href={e.foto} target="_blank" rel="noreferrer" title="Abrir a foto" style={{ display: "block", height: 150, background: NAVY }}>
+                    <img src={e.foto} alt={e.nome} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: e.posicao || "center", display: "block" }} />
+                  </a>
+                )}
+                <div style={{ padding: "9px 12px 11px" }}>
                   {e.data && <span style={{ fontFamily: mono, fontSize: 10.5, color: LARANJA, background: "#FBF3EA", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
-                  <span style={{ fontSize: 13.5, color: TINTA }}>{e.nome}</span>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: TINTA, lineHeight: 1.3, marginTop: 6 }}>{e.nome}</div>
+                  {e.detalhe && <div style={{ fontSize: 11.5, color: CINZA, marginTop: 2 }}>{e.detalhe}</div>}
                 </div>
               </div>
             ))}
