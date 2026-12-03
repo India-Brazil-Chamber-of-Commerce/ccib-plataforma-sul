@@ -38,6 +38,7 @@ export const STATUS_MEMBER = {
   inativo: { label: "Inativo", color: "#8992A6" },
   cliente_servico: { label: "Cliente de serviço", color: "#6B4FA0" },
   ex_associado: { label: "Ex-associado", color: "#7A8699" },
+  outra_regional: { label: "Associado por outra regional", color: "#2E7D8C" },
 };
 
 export const TIPOS_EVENTO = [

@@ -437,6 +437,12 @@ export const MUDAR_STATUS_EMPRESAS = {
   "Suvalan": { de: ["ativo"], para: "ex_associado", completar: { anoSaida: "2026" } },
   "Guararapes": { de: ["ativo"], para: "ex_associado", completar: { anoSaida: "2026" } },
   "Nutrimental": { de: ["ativo", "prospeccao", "negociacao", "perdido", "inativo"], para: "ex_associado", completar: { anoSaida: "2026" } },
+  // Associadas da CCIB por outra regional, com operação no Sul (pedido da Bianca em 03/12/2026): não contam como associados da Regional Sul
+  "Embraco Nidec": { de: ["ativo"], para: "outra_regional" },
+  "Nanofert": { de: ["ativo"], para: "outra_regional" },
+  "Taurus": { de: ["ativo"], para: "outra_regional" },
+  "TCS": { de: ["ativo"], para: "outra_regional" },
+  "WEG": { de: ["ativo"], para: "outra_regional" },
 };
 
 // Textos acrescentados ao final das notas de uma empresa (sem apagar o que já está escrito).

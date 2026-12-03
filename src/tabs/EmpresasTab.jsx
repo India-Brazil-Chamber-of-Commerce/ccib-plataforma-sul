@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Plus, Trash2, Building2, ChevronDown, ChevronRight, Handshake, History, Briefcase, UserMinus } from "lucide-react";
+import { Plus, Trash2, Building2, ChevronDown, ChevronRight, Handshake, History, Briefcase, UserMinus, Network } from "lucide-react";
 import { ESTADOS, RESPONSAVEIS, STATUS_MEMBER, PERIODICIDADES } from "../constants";
 import { inputStyle, labelStyle, filterInputStyle } from "../styles";
 import { Field, HubspotSyncBar, ChakraIcon } from "../components/ui";
@@ -80,6 +80,13 @@ function MemberEditor({ m, patchMember, removeMember, modalidadeSuggestions, tip
           </select>
         </Field>
       </div>
+      {m.status === "outra_regional" && (
+        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 14 }}>
+          <Field label="Regional responsável">
+            <input className="ccib-input" style={inputStyle} value={m.regionalOrigem || ""} placeholder="Ex: São Paulo, Rio de Janeiro" onChange={(e) => patchMember(m.id, { regionalOrigem: e.target.value })} />
+          </Field>
+        </div>
+      )}
       {m.status === "ex_associado" && (
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 14 }}>
           <Field label="Ano de saída">
@@ -283,7 +290,8 @@ export default function EmpresasTab({
     .sort((a, b) => (a.dataNegocio || "9999").localeCompare(b.dataNegocio || "9999"));
   const clientesServico = filtrados.filter((m) => m.status === "cliente_servico");
   const exAssociados = filtrados.filter((m) => m.status === "ex_associado");
-  const historicoTodos = filtrados.filter((m) => !["ativo", "negociacao", "cliente_servico", "ex_associado"].includes(m.status));
+  const outraRegional = filtrados.filter((m) => m.status === "outra_regional");
+  const historicoTodos = filtrados.filter((m) => !["ativo", "negociacao", "cliente_servico", "ex_associado", "outra_regional"].includes(m.status));
   const anos = [...new Set(historicoTodos.map((m) => (m.dataNegocio || "").slice(0, 4)).filter(Boolean))].sort().reverse();
   const historico = historicoTodos
     .filter((m) => anoHistorico === "todos" || (anoHistorico === "sem" ? !m.dataNegocio : (m.dataNegocio || "").startsWith(anoHistorico)))
@@ -323,6 +331,12 @@ export default function EmpresasTab({
             ))}
           </div>
         )}
+      </div>
+
+      {/* 1b. Associados por outras regionais com presença no Sul (não contam como associados da Regional Sul) */}
+      <div style={card}>
+        <BlockTitle icon={<Network size={18} />} accent="#2E7D8C" kicker="Associados da CCIB por outra regional · com representação no Sul" count={outraRegional.length}>Associados por outras regionais</BlockTitle>
+        <ListaSegmento itens={outraRegional} vazio="Nenhuma empresa associada por outra regional com esses filtros." info={(m) => [m.regionalOrigem ? `Regional ${m.regionalOrigem}` : "Regional responsável a definir", m.modalidade].filter(Boolean).join(" · ")} data={() => ""} expandedMembers={expandedMembers} toggleMemberExpand={toggleMemberExpand} editorPara={editorPara} />
       </div>
 
       {/* 2. Em negociação */}
