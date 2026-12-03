@@ -171,7 +171,7 @@ export default function Planejamento2027Tab({ members = [] }) {
             })}
           </div>
           <div style={{ fontFamily: mono, fontSize: 10.5, color: "rgba(255,255,255,0.5)", marginTop: 12 }}>
-            Reuniões comerciais: agenda do Outlook até 02/12/2026. Valores financeiros em preparação.
+            Reuniões comerciais: agendas do Outlook (Bianca até 02/12/2026; Gustavo de janeiro a abril). Valores financeiros em preparação.
           </div>
         </div>
       </div>

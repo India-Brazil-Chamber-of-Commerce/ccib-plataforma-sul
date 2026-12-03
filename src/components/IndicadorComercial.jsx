@@ -149,7 +149,7 @@ export default function IndicadorComercial({ meetings, ano = 2026 }) {
 
           <p style={{ fontSize: 11.5, color: "#8992A6", margin: "12px 0 0", lineHeight: 1.5 }}>
             Clique em um mês para ver a lista. Melhor mês em reuniões: {MESES_LONGOS[melhor.idx]} ({melhor.reunioes}).
-            Fonte: agenda do Outlook da Bianca até {HISTORICO_ATE.split("-").reverse().join("/")} e, depois disso, as reuniões da plataforma com participante externo.
+            Fonte: agenda do Outlook da Bianca até {HISTORICO_ATE.split("-").reverse().join("/")}, prints da agenda do Gustavo (janeiro a abril) e, depois disso, as reuniões da plataforma com participante externo.
             Reuniões fora da agenda (WhatsApp, presenciais sem convite) não entram.
           </p>
 
