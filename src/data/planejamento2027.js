@@ -41,7 +41,7 @@ export const CENARIOS_2027 = [
 export const POSSIVEIS_ASSOCIADOS = [
   { nome: "Zoho", empresaPlataforma: "Zoho" },
   { nome: "Nanofeed", empresaPlataforma: "Nano Feed" },
-  { nome: "Vada Agro", empresaPlataforma: "Vada Agro", detalhe: "Mr. Anmol · possibilidade: plano Standard" },
+  { nome: "Vada Agro", empresaPlataforma: "Vada Agro", detalhe: "Mr. Anmol · possibilidade: plano Standard", valorConfirmar: true },
 ];
 
 export const EVENTOS_ORGANIZADOS_2026 = [
