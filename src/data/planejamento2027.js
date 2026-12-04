@@ -42,6 +42,7 @@ export const POSSIVEIS_ASSOCIADOS = [
   { nome: "Zoho", empresaPlataforma: "Zoho" },
   { nome: "Nanofeed", empresaPlataforma: "Nano Feed" },
   { nome: "Vada Agro", empresaPlataforma: "Vada Agro", detalhe: "Mr. Anmol · possibilidade: plano Standard", valorConfirmar: true },
+  { nome: "Metal Carbon Hub", empresaPlataforma: "Metal Carbon Hub", detalhe: "Associação Standard", valorConfirmar: true },
 ];
 
 export const EVENTOS_ORGANIZADOS_2026 = [
