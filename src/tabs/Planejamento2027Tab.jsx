@@ -1,7 +1,7 @@
 import React from "react";
 import {
   CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
-  Video, Sparkles, TrendingUp, Users, MapPin, Flag, Megaphone, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
+  Video, Sparkles, TrendingUp, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
 } from "lucide-react";
 import {
   AREAS_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
@@ -77,6 +77,7 @@ function ADefinir({ texto = "a definir", claro }) {
 }
 
 const SITUACAO = {
+  superada: { label: "Concluída com sucesso", cor: "#FFFFFF", fundo: VERDE, borda: VERDE, icone: Trophy },
   atingida: { label: "Atingida", cor: VERDE, fundo: "#EAF5EE", icone: CheckCircle2 },
   andamento: { label: "Em andamento", cor: "#2F6FB0", fundo: "#EBF2FA", icone: Clock },
   nao: { label: "Não atingida", cor: "#C1502E", fundo: "#FDF2F0", icone: XCircle },
@@ -84,15 +85,15 @@ const SITUACAO = {
 };
 
 function MetasAno({ metas }) {
-  const atingidas = metas.filter((m) => m.situacao === "atingida").length;
+  const atingidas = metas.filter((m) => m.situacao === "atingida" || m.situacao === "superada").length;
   return (
-    <Cartao icone={Goal} titulo="Metas Gerais 2026" subtitulo={`${atingidas} de ${metas.length} metas atingidas até agora.`} cor={VERDE} style={{ marginBottom: 18 }}>
+    <Cartao icone={Goal} titulo="Metas Gerais 2026" subtitulo={`${atingidas} de ${metas.length} metas concluídas até agora.`} cor={VERDE} style={{ marginBottom: 18 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {metas.map((m) => {
           const st = SITUACAO[m.situacao] || SITUACAO.confirmar;
           const Icone = st.icone;
           return (
-            <div key={m.id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr) auto", gap: 16, alignItems: "center", border: "1px solid #E9ECF2", borderLeft: `4px solid ${st.cor}`, borderRadius: 12, padding: "14px 16px" }}>
+            <div key={m.id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr) auto", gap: 16, alignItems: "center", border: "1px solid #E9ECF2", borderLeft: `4px solid ${st.borda || st.cor}`, borderRadius: 12, padding: "14px 16px", background: m.situacao === "superada" ? "#F6FBF8" : "#FFFFFF" }}>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 16, color: NAVY }}>{m.meta}</div>
                 <div style={{ fontSize: 12, color: CINZA, marginTop: 4, lineHeight: 1.45 }}>{m.demanda}</div>
@@ -105,6 +106,16 @@ function MetasAno({ metas }) {
                 <div style={{ fontSize: 13, fontWeight: 600, color: TINTA, marginBottom: 8 }}>{m.kpi}</div>
                 <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>Resultado</div>
                 <div style={{ fontSize: 13, color: TINTA, lineHeight: 1.4 }}>{m.resultado}</div>
+                {m.saidas && m.saidas.length > 0 && (
+                  <div style={{ marginTop: 8 }}>
+                    <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>Saíram em 2026 ({m.saidas.length})</div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 4 }}>
+                      {m.saidas.map((n) => (
+                        <span key={n} style={{ fontSize: 11.5, color: "#7A4A3A", background: "#FBF1EE", border: "1px solid #F1DDD6", borderRadius: 20, padding: "2px 9px" }}>{n}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: st.fundo, color: st.cor, borderRadius: 20, padding: "6px 12px", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap" }}>
                 <Icone size={15} /> {st.label}
@@ -130,12 +141,18 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
   ];
 
   const ativos = (members || []).filter((m) => m.status === "ativo").length;
+  // Associados que saíram em 2026 (ex-associados com ano de saída 2026 na aba Empresas)
+  const saidas2026 = (members || [])
+    .filter((m) => m.status === "ex_associado" && String(m.anoSaida || "").trim() === "2026")
+    .map((m) => m.nome)
+    .sort((a, b) => a.localeCompare(b, "pt-BR"));
   const metas = METAS_2026.map((m) => {
     if (m.id !== "associados") return m;
     const fimPrazo = new Date() > new Date(2026, 11, 31, 23, 59);
     return {
       ...m,
       resultado: `${ativos} associados ativos na plataforma${ativos < m.alvo ? ` (faltam ${m.alvo - ativos})` : ""}`,
+      saidas: saidas2026,
       situacao: ativos >= m.alvo ? "atingida" : fimPrazo ? "nao" : "andamento",
     };
   });

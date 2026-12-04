@@ -95,7 +95,7 @@ export const CALENDARIO_2027 = [
 ];
 
 // Metas Gerais 2026 (slide enviado pela Bianca em 02/12/2026).
-// resultado: texto exibido; situacao: "atingida" | "andamento" | "nao" | "confirmar".
+// resultado: texto exibido; situacao: "superada" (concluída com sucesso, acima da meta) | "atingida" | "andamento" | "nao" | "confirmar".
 // A meta de associados é calculada na hora, a partir das empresas com status "Ativo" na plataforma.
 export const METAS_2026 = [
   {
@@ -125,7 +125,7 @@ export const METAS_2026 = [
     prazo: "Nov/26",
     responsavel: "Gustavo / Silvia",
     resultado: "2 FNIs (RS e SC), Roadshow FIEP e mais 4 eventos organizados (Anoushka Shankar, Happy Hour C-DAC, Webinar Martha Becker e Jornada do Compliance)",
-    situacao: "atingida",
+    situacao: "superada",
   },
   {
     id: "missoes",
@@ -135,6 +135,6 @@ export const METAS_2026 = [
     prazo: "Nov/26",
     responsavel: "Gustavo / Silvia",
     resultado: "4 missões: Missão Presidencial, Missão Prospectiva AVA, India Tech e India Health",
-    situacao: "atingida",
+    situacao: "superada",
   },
 ];
