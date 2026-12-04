@@ -223,9 +223,16 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
             {EVENTOS_ORGANIZADOS_2026.map((e) => (
               <div key={e.nome} style={{ background: "linear-gradient(180deg, #F7F9FC 0%, #FFFFFF 100%)", border: "1px solid #E9ECF2", borderRadius: 12, overflow: "hidden" }}>
                 {e.foto && (
-                  <a href={e.foto} target="_blank" rel="noreferrer" title="Abrir a foto" style={{ display: "block", height: 190, background: e.ajuste === "contain" ? "#EEF1F5" : NAVY }}>
-                    <img src={e.foto} alt={e.nome} loading="lazy" style={{ width: "100%", height: "100%", objectFit: e.ajuste || "cover", objectPosition: e.posicao || "center", display: "block" }} />
-                  </a>
+                  <div style={{ display: "flex", height: 190, gap: 2, background: NAVY }}>
+                    <a href={e.foto} target="_blank" rel="noreferrer" title="Abrir a foto" style={{ display: "block", flex: e.fotoExtra ? 1.4 : 1, minWidth: 0, background: e.ajuste === "contain" ? "#EEF1F5" : NAVY }}>
+                      <img src={e.foto} alt={e.nome} loading="lazy" style={{ width: "100%", height: "100%", objectFit: e.ajuste || "cover", objectPosition: e.posicao || "center", display: "block" }} />
+                    </a>
+                    {e.fotoExtra && (
+                      <a href={e.fotoExtra} target="_blank" rel="noreferrer" title="Abrir a foto" style={{ display: "block", flex: 1, minWidth: 0 }}>
+                        <img src={e.fotoExtra} alt={e.nome} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: e.posicaoExtra || "center", display: "block" }} />
+                      </a>
+                    )}
+                  </div>
                 )}
                 <div style={{ padding: "10px 12px 12px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 7 }}>
