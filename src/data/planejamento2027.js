@@ -135,7 +135,7 @@ export const METAS_2026 = [
   },
   {
     id: "missoes",
-    meta: "Missões",
+    meta: "Organização ou participação em missões",
     kpi: "3 missões",
     demanda: "Suporte do setor de Novos Negócios na organização das missões e na validação dos custos a serem cobrados.",
     prazo: "Nov/26",
