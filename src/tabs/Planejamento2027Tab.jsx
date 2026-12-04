@@ -1,7 +1,7 @@
 import React from "react";
 import {
   CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
-  Video, Sparkles, TrendingUp, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
+  Video, Sparkles, TrendingUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
 } from "lucide-react";
 import {
   AREAS_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
@@ -88,24 +88,58 @@ function MetasAno({ metas }) {
   const atingidas = metas.filter((m) => m.situacao === "atingida" || m.situacao === "superada").length;
   return (
     <Cartao icone={Goal} titulo="Metas Gerais 2026" subtitulo={`${atingidas} de ${metas.length} metas concluídas até agora.`} cor={VERDE} style={{ marginBottom: 18 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 12 }}>
         {metas.map((m) => {
           const st = SITUACAO[m.situacao] || SITUACAO.confirmar;
           const Icone = st.icone;
+          const temNumero = typeof m.alvo === "number" && typeof m.realizado === "number";
+          const pct = temNumero ? Math.round((m.realizado / m.alvo) * 100) : null;
+          const corBarra = m.situacao === "superada" || m.situacao === "atingida" ? VERDE : m.situacao === "nao" ? "#C1502E" : "#2F6FB0";
+          const subiu = temNumero && m.realizado >= m.alvo;
+          const SetaIcone = subiu ? TrendingUp : ArrowRight;
           return (
-            <div key={m.id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr) auto", gap: 16, alignItems: "center", border: "1px solid #E9ECF2", borderLeft: `4px solid ${st.borda || st.cor}`, borderRadius: 12, padding: "14px 16px", background: m.situacao === "superada" ? "#F6FBF8" : "#FFFFFF" }}>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 16, color: NAVY }}>{m.meta}</div>
-                <div style={{ fontSize: 12, color: CINZA, marginTop: 4, lineHeight: 1.45 }}>{m.demanda}</div>
-                <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8, fontFamily: mono, fontSize: 10.5, color: "#8992A6" }}>
-                  <span>Prazo: {m.prazo}</span>
+            <div key={m.id} style={{ border: "1px solid #E9ECF2", borderTop: `4px solid ${st.borda || st.cor}`, borderRadius: 14, padding: "16px 18px", background: m.situacao === "superada" ? "linear-gradient(180deg, #F3FAF6 0%, #FFFFFF 70%)" : "#FFFFFF", display: "flex", flexDirection: "column", gap: 14 }}>
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: NAVY, lineHeight: 1.25 }}>{m.meta}</div>
+                  <div style={{ fontFamily: mono, fontSize: 10.5, color: "#8992A6", marginTop: 3 }}>Prazo: {m.prazo}</div>
+                </div>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: st.fundo, color: st.cor, borderRadius: 20, padding: "5px 11px", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>
+                  <Icone size={14} /> {st.label}
+                </span>
+              </div>
+
+              {/* Meta → Resultado */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 10 }}>
+                <div style={{ background: "#F5F7FA", borderRadius: 12, padding: "10px 12px", textAlign: "center" }}>
+                  <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: "#8992A6" }}>Meta</div>
+                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 30, color: "#566175", lineHeight: 1.1, marginTop: 2 }}>{typeof m.alvo === "number" ? m.alvo : m.alvoTexto}</div>
+                  <div style={{ fontSize: 11.5, color: "#8992A6" }}>{typeof m.alvo === "number" ? m.unidade : m.alvoNota}</div>
+                </div>
+                <span style={{ width: 36, height: 36, borderRadius: "50%", background: temNumero ? `${corBarra}18` : "#F1F3F7", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <SetaIcone size={18} color={temNumero ? corBarra : "#A3ABBB"} />
+                </span>
+                <div style={{ background: temNumero ? `${corBarra}12` : "#F5F7FA", border: temNumero ? `1px solid ${corBarra}33` : "1px dashed #D6DAE2", borderRadius: 12, padding: "10px 12px", textAlign: "center" }}>
+                  <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: temNumero ? corBarra : "#8992A6" }}>Resultado</div>
+                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 30, color: temNumero ? corBarra : "#A3ABBB", lineHeight: 1.1, marginTop: 2 }}>{temNumero ? m.realizado : "?"}</div>
+                  <div style={{ fontSize: 11.5, color: "#8992A6" }}>{temNumero ? m.unidade : "a confirmar"}</div>
                 </div>
               </div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>Meta</div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: TINTA, marginBottom: 8 }}>{m.kpi}</div>
-                <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>Resultado</div>
-                <div style={{ fontSize: 13, color: TINTA, lineHeight: 1.4 }}>{m.resultado}</div>
+
+              {temNumero && (
+                <div>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 5 }}>
+                    <span style={{ fontSize: 11.5, color: CINZA }}>{subiu ? `${m.realizado - m.alvo > 0 ? `+${m.realizado - m.alvo} acima da meta` : "Meta atingida"}` : `Faltam ${m.alvo - m.realizado}`}</span>
+                    <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 600, color: corBarra }}>{pct}%</span>
+                  </div>
+                  <div style={{ height: 8, background: "#EEF1F5", borderRadius: 6, overflow: "hidden" }}>
+                    <div style={{ width: `${Math.min(pct, 100)}%`, height: "100%", background: `linear-gradient(90deg, ${corBarra}AA, ${corBarra})`, borderRadius: 6 }} />
+                  </div>
+                </div>
+              )}
+
+              <div style={{ fontSize: 12.5, color: TINTA, lineHeight: 1.45, borderTop: "1px solid #F1F3F7", paddingTop: 10 }}>
+                {m.resultado}
                 {m.saidas && m.saidas.length > 0 && (
                   <div style={{ marginTop: 8 }}>
                     <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8992A6" }}>Saíram em 2026 ({m.saidas.length})</div>
@@ -117,9 +151,6 @@ function MetasAno({ metas }) {
                   </div>
                 )}
               </div>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: st.fundo, color: st.cor, borderRadius: 20, padding: "6px 12px", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap" }}>
-                <Icone size={15} /> {st.label}
-              </span>
             </div>
           );
         })}
@@ -153,8 +184,9 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
     const fimPrazo = new Date() > new Date(2026, 11, 31, 23, 59);
     return {
       ...m,
-      resultado: `${ativos} associados pela Regional Sul + ${outrasRegionais} de outras regionais = ${totalAssociados} no total${totalAssociados < m.alvo ? ` (faltam ${m.alvo - totalAssociados})` : ""}`,
+      resultado: `${ativos} associados pela Regional Sul + ${outrasRegionais} de outras regionais = ${totalAssociados} no total`,
       saidas: saidas2026,
+      realizado: totalAssociados,
       situacao: totalAssociados >= m.alvo ? "atingida" : fimPrazo ? "nao" : "andamento",
     };
   });

@@ -106,6 +106,8 @@ export const METAS_2026 = [
     prazo: "Dez/26",
     responsavel: "Gustavo / Silvia",
     resultado: "Aguardando o fechamento financeiro",
+    alvoTexto: "R$ 437 mil",
+    alvoNota: "realista (otimista: R$ 628 mil)",
     situacao: "confirmar",
   },
   {
@@ -113,6 +115,7 @@ export const METAS_2026 = [
     meta: "Nº de associados",
     kpi: "24 associados",
     alvo: 24,
+    unidade: "associados",
     demanda: "Suporte nas conexões Índia e Brasil para aproximação de empresas (Escritório Índia, Novos Negócios, CEO), gerando maior valor agregado.",
     prazo: "Dez/26",
     responsavel: "Gustavo",
@@ -125,6 +128,9 @@ export const METAS_2026 = [
     prazo: "Nov/26",
     responsavel: "Gustavo / Silvia",
     resultado: "2 FNIs (RS e SC), Roadshow FIEP e mais 4 eventos organizados (Anoushka Shankar, Happy Hour C-DAC, Webinar Martha Becker e Jornada do Compliance)",
+    alvo: 4,
+    realizado: 7,
+    unidade: "eventos",
     situacao: "superada",
   },
   {
@@ -135,6 +141,9 @@ export const METAS_2026 = [
     prazo: "Nov/26",
     responsavel: "Gustavo / Silvia",
     resultado: "4 missões: Missão Presidencial, Missão Prospectiva AVA, India Tech e India Health",
+    alvo: 3,
+    realizado: 4,
+    unidade: "missões",
     situacao: "superada",
   },
 ];
