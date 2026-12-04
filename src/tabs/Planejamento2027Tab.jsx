@@ -284,7 +284,6 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
         {PROJETOS_2027_2028.map((p) => {
           const Icone = ICONE_TIPO[p.tipo] || Sparkles;
           const cor = COR_TIPO[p.tipo] || NAVY;
-          const r = resp(p.responsavel);
           return (
             <div key={p.nome} style={{ background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 14, padding: 16, display: "flex", flexDirection: "column", gap: 10, boxShadow: "0 8px 24px -18px rgba(11,37,69,0.25)" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -294,14 +293,13 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                 <span style={{ fontFamily: mono, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.06em", color: cor }}>{p.tipo}</span>
               </div>
               <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 16.5, color: NAVY, lineHeight: 1.25 }}>{p.nome}</div>
-              <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 10px", alignItems: "center", fontSize: 11.5, color: CINZA, marginTop: "auto", paddingTop: 10, borderTop: "1px solid #F1F3F7" }}>
-                <span>Quando</span>
-                <span style={{ justifySelf: "end" }}>{p.periodo ? <span style={{ fontFamily: mono, fontSize: 11, color: TINTA }}>{p.periodo}</span> : <ADefinir />}</span>
-                <span>Liderança</span>
-                <span style={{ justifySelf: "end" }}>{r ? <span style={{ fontWeight: 600, color: r.accent }}>{r.label}</span> : <ADefinir />}</span>
-                <span>Receita prevista</span>
-                <span style={{ justifySelf: "end" }}><ADefinir /></span>
-              </div>
+              {/* Só mostra o período quando já está definido; liderança e receita ficam fora por enquanto */}
+              {p.periodo && (
+                <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, color: CINZA, marginTop: "auto", paddingTop: 10, borderTop: "1px solid #F1F3F7" }}>
+                  <CalendarDays size={13} color={cor} />
+                  <span style={{ fontFamily: mono, fontSize: 11, color: TINTA }}>{p.periodo}</span>
+                </div>
+              )}
             </div>
           );
         })}
