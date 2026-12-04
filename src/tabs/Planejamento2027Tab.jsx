@@ -146,29 +146,29 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
   return (
     <div>
       {/* Capa */}
-      <div style={{ position: "relative", overflow: "hidden", borderRadius: 18, background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_2} 60%, #1D4A7A 100%)`, color: "#FFFFFF", padding: "30px 30px 24px", marginBottom: 8 }}>
+      <div style={{ position: "relative", overflow: "hidden", borderRadius: 18, background: "linear-gradient(135deg, #EEF3FA 0%, #E3EBF5 100%)", color: NAVY, padding: "30px 30px 24px", marginBottom: 8 }}>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 5, background: `linear-gradient(90deg, ${SAFFRON} 0 33.3%, #FFFFFF 33.3% 66.6%, #138808 66.6% 100%)` }} />
-        <div style={{ position: "absolute", right: -60, top: -60, width: 260, height: 260, borderRadius: "50%", border: "36px solid rgba(255,153,51,0.10)" }} />
-        <div style={{ position: "absolute", right: 90, bottom: -90, width: 180, height: 180, borderRadius: "50%", border: "26px solid rgba(255,255,255,0.05)" }} />
+        <div style={{ position: "absolute", right: -60, top: -60, width: 260, height: 260, borderRadius: "50%", border: "36px solid rgba(255,153,51,0.08)" }} />
+        <div style={{ position: "absolute", right: 90, bottom: -90, width: 180, height: 180, borderRadius: "50%", border: "26px solid rgba(255,255,255,0.45)" }} />
         <div style={{ position: "relative" }}>
-          <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: SAFFRON }}>Câmara de Comércio Índia Brasil · Regional Sul</div>
+          <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: LARANJA }}>Câmara de Comércio Índia Brasil · Regional Sul</div>
           <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: 38, margin: "8px 0 6px", lineHeight: 1.05 }}>Planejamento 2027</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.78)", margin: 0, maxWidth: 620, lineHeight: 1.55 }}>
+          <p style={{ fontSize: 14, color: "#4A5872", margin: 0, maxWidth: 620, lineHeight: 1.55 }}>
             O balanço do que a Regional Sul entregou em 2026 e os projetos que vão orientar 2027 e 2028.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginTop: 22 }}>
             {kpis.map((k) => {
               const Icone = k.icone;
               return (
-                <div key={k.label} style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 12, padding: "12px 14px" }}>
-                  <Icone size={16} color={SAFFRON} />
-                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 32, lineHeight: 1.1, marginTop: 6 }}>{k.valor}</div>
-                  <div style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", marginTop: 2 }}>{k.label}</div>
+                <div key={k.label} style={{ background: "rgba(255,255,255,0.75)", border: "1px solid rgba(255,255,255,0.9)", borderRadius: 12, padding: "12px 14px" }}>
+                  <Icone size={16} color={LARANJA} />
+                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 32, lineHeight: 1.1, marginTop: 6, color: NAVY }}>{k.valor}</div>
+                  <div style={{ fontSize: 12, color: CINZA, marginTop: 2 }}>{k.label}</div>
                 </div>
               );
             })}
           </div>
-          <div style={{ fontFamily: mono, fontSize: 10.5, color: "rgba(255,255,255,0.5)", marginTop: 12 }}>
+          <div style={{ fontFamily: mono, fontSize: 10.5, color: "#7A869C", marginTop: 12 }}>
             Reuniões comerciais: agendas do Outlook (Bianca até 02/12/2026; Gustavo de janeiro a abril). Valores financeiros em preparação.
           </div>
         </div>
