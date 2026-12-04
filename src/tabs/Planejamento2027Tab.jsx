@@ -410,7 +410,8 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                   </span>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 600, fontSize: 14, color: TINTA }}>{a.nome}</div>
-                    {n?.data && <div style={{ fontFamily: mono, fontSize: 10.5, color: CINZA }}>previsão {n.data.split("-").reverse().join("/")}</div>}
+                    {a.detalhe && <div style={{ fontSize: 11.5, color: CINZA }}>{a.detalhe}</div>}
+                    {n?.data && n.data >= hojeStr && <div style={{ fontFamily: mono, fontSize: 10.5, color: CINZA }}>previsão {n.data.split("-").reverse().join("/")}</div>}
                   </div>
                   {n ? <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: VERDE }}>{n.valor || "sem valor"}</span> : <ADefinir texto="sem negócio no HubSpot" />}
                 </div>
