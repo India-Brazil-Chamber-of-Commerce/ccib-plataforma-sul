@@ -237,10 +237,10 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                 <div style={{ padding: "10px 12px 12px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 7 }}>
                   <div style={{ width: 22, height: 3, background: SAFFRON, borderRadius: 2 }} />
-                  {e.data && <span style={{ fontFamily: mono, fontSize: 10.5, color: NAVY, background: "#EEF1F5", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
+                  {e.data && <span style={{ fontFamily: mono, fontSize: 11.5, color: NAVY, background: "#EEF1F5", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
                 </div>
-                <div style={{ fontSize: 13.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{e.nome}</div>
-                {e.detalhe && <div style={{ fontSize: 11.5, color: CINZA, marginTop: 3 }}>{e.detalhe}</div>}
+                <div style={{ fontSize: 15.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{e.nome}</div>
+                {e.detalhe && <div style={{ fontSize: 13, color: CINZA, marginTop: 3 }}>{e.detalhe}</div>}
                 </div>
               </div>
             ))}
