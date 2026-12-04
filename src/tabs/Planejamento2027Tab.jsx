@@ -36,9 +36,9 @@ const TIPO_CAL = {
 
 function CabecalhoParte({ numero, rotulo, titulo }) {
   return (
-    <div style={{ display: "flex", alignItems: "flex-end", gap: 14, margin: "34px 0 16px" }}>
-      <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 44, lineHeight: 0.9, color: "transparent", WebkitTextStroke: `1.5px ${SAFFRON}` }}>{numero}</span>
-      <div style={{ flex: 1, borderBottom: `2px solid ${NAVY}`, paddingBottom: 6 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 16, margin: "34px 0 16px", background: "linear-gradient(135deg, #EEF3FA 0%, #E3EBF5 100%)", borderRadius: 14, padding: "14px 20px", borderLeft: `4px solid ${SAFFRON}` }}>
+      <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 40, lineHeight: 0.9, color: "transparent", WebkitTextStroke: `1.5px ${LARANJA}` }}>{numero}</span>
+      <div style={{ flex: 1 }}>
         <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: "0.1em", textTransform: "uppercase", color: LARANJA }}>{rotulo}</div>
         <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 23, color: NAVY, margin: "2px 0 0" }}>{titulo}</h3>
       </div>
