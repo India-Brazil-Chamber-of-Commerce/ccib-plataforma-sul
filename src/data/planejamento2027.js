@@ -46,11 +46,11 @@ export const POSSIVEIS_ASSOCIADOS = [
 export const EVENTOS_ORGANIZADOS_2026 = [
   // foto: registro do evento; ajuste "contain" mostra a arte inteira (cartazes), "cover" preenche o espaço (fotos)
   { nome: "Anoushka Shankar", detalhe: "PR, RS e SP, via Lei Rouanet", data: "21/03", foto: fotoAnoushkaShow, ajuste: "cover", posicao: "center 62%" },
-  { nome: "FNI RS (Fazendo Negócios com a Índia)", detalhe: "", data: "20/05", foto: fotoFniRs, ajuste: "cover", posicao: "center 45%" },
+  { nome: "FNI RS (Fazendo Negócios com a Índia)", detalhe: "Porto Alegre", data: "20/05", foto: fotoFniRs, ajuste: "cover", posicao: "center 45%" },
   { nome: "Happy Hour C-DAC", detalhe: "Curitiba", data: "16/06", foto: fotoHappyHourCdac, ajuste: "cover", posicao: "center 35%" },
   { nome: "Webinar com Martha Becker", detalhe: "Gestão de Crises: Crise não tem Hora", data: "01/09", foto: fotoMarthaBecker, ajuste: "contain" },
   { nome: "Jornada do Compliance", detalhe: "Ética na Era da Inteligência Artificial", data: "28/10", foto: fotoJornadaCompliance, ajuste: "contain" },
-  { nome: "FNI SC (Fazendo Negócios com a Índia)", detalhe: "", data: "12/11", foto: fotoFniSc, ajuste: "cover", posicao: "center 50%" },
+  { nome: "FNI SC (Fazendo Negócios com a Índia)", detalhe: "Florianópolis", data: "12/11", foto: fotoFniSc, ajuste: "cover", posicao: "center 50%" },
 ];
 
 export const EVENTOS_PARTICIPACAO_2026 = [
