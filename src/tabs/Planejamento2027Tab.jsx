@@ -141,6 +141,8 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
   ];
 
   const ativos = (members || []).filter((m) => m.status === "ativo").length;
+  const outrasRegionais = (members || []).filter((m) => m.status === "outra_regional").length;
+  const totalAssociados = ativos + outrasRegionais;
   // Associados que saíram em 2026 (ex-associados com ano de saída 2026 na aba Empresas)
   const saidas2026 = (members || [])
     .filter((m) => m.status === "ex_associado" && String(m.anoSaida || "").trim() === "2026")
@@ -151,9 +153,9 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
     const fimPrazo = new Date() > new Date(2026, 11, 31, 23, 59);
     return {
       ...m,
-      resultado: `${ativos} associados ativos na plataforma${ativos < m.alvo ? ` (faltam ${m.alvo - ativos})` : ""}`,
+      resultado: `${ativos} associados pela Regional Sul + ${outrasRegionais} de outras regionais = ${totalAssociados} no total${totalAssociados < m.alvo ? ` (faltam ${m.alvo - totalAssociados})` : ""}`,
       saidas: saidas2026,
-      situacao: ativos >= m.alvo ? "atingida" : fimPrazo ? "nao" : "andamento",
+      situacao: totalAssociados >= m.alvo ? "atingida" : fimPrazo ? "nao" : "andamento",
     };
   });
 
