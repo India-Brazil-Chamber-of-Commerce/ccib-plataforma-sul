@@ -34,7 +34,7 @@ export const MODELO_ATA_TREINAMENTO = DOC("Modelo_Ata_Treinamento_Compliance_CCI
 
 export const SEED_TREINAMENTOS_ANUAIS = [
   { id: "anual-2025", ano: "2025", status: "Concluído", nota: "todos os colaboradores" },
-  { id: "anual-2026", ano: "2026", status: "Concluído", nota: "toda a equipe" },
+  { id: "anual-2026", ano: "2026", status: "Concluído", nota: "Jornada do Compliance, 28/10/2026" },
 ];
 
 export const SEED_TREINAMENTOS_PENDENTES = [];
@@ -330,6 +330,32 @@ export const AJUSTES_DADOS = [
         treinamentosAnuais: tem2026
           ? lista.map((a) => (String(a.ano) === "2026" ? { ...a, ...concluido } : a))
           : [...lista, { id: "anual-2026", ano: "2026", ...concluido }],
+      };
+    },
+  },
+  {
+    id: "2026-12-07-treinamento-anual-2026-jornada",
+    // O treinamento anual de 2026 foi a Jornada do Compliance (28/10/2026, on-line, 2 horas)
+    aplicar: (d) => {
+      const lista = d.treinamentos || [];
+      const jaExiste = lista.some((t) => t.data === "2026-10-28" && /jornada do compliance/i.test(t.treinamento || ""));
+      return {
+        treinamentosAnuais: (d.treinamentosAnuais || []).map((a) =>
+          String(a.ano) === "2026" ? { ...a, nota: "Jornada do Compliance, 28/10/2026" } : a
+        ),
+        ...(jaExiste ? {} : {
+          treinamentos: [
+            ...lista,
+            {
+              id: "t-2026-10-28-jornada",
+              data: "2026-10-28",
+              treinamento: "Jornada do Compliance 2026: Ética na Era da Inteligência Artificial",
+              participantes: "Toda a equipe",
+              duracao: "2 horas",
+              observacoes: "Treinamento anual de integridade 2026, on-line",
+            },
+          ],
+        }),
       };
     },
   },
