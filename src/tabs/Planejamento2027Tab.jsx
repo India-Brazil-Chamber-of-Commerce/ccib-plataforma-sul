@@ -12,6 +12,7 @@ import { RESPONSAVEIS } from "../constants";
 import IndicadorComercial, { listaComercial, hojeIso } from "../components/IndicadorComercial";
 import Financeiro2026 from "../components/Financeiro2026";
 import Comparativo2025 from "../components/Comparativo2025";
+import { Balanco2026, Objetivos2027 } from "../components/ObjetivosInstitucionais";
 
 const NAVY = "#0B2545";
 const NAVY_2 = "#13315C";
@@ -322,7 +323,11 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       </Cartao>
 
       {/* Parte 2 */}
+      <Balanco2026 Cartao={Cartao} />
+
       <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Projetos 2027 e 2028" />
+
+      <Objetivos2027 Cartao={Cartao} />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, marginBottom: 18 }}>
         {PROJETOS_2027_2028.map((p) => {
