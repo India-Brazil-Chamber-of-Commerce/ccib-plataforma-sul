@@ -67,7 +67,7 @@ function Kpi({ rotulo, valor, detalhe, extra, destaque }) {
   return (
     <div style={{ borderRadius: 14, padding: "14px 16px", background: destaque ? "linear-gradient(135deg, #EEF3FA 0%, #E3EBF5 100%)" : "#F7F8FB", border: destaque ? "1px solid #D5E0EE" : "1px solid #EEF1F5", minWidth: 0 }}>
       <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: CLARO }}>{rotulo}</div>
-      <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 27, color: NAVY, lineHeight: 1.15, marginTop: 4 }}>{valor}</div>
+      <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 23, color: NAVY, lineHeight: 1.15, marginTop: 4, whiteSpace: "nowrap" }}>{valor}</div>
       <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: 6, fontSize: 12, color: CINZA }}>
         {extra}{detalhe}
       </div>
@@ -290,6 +290,30 @@ function Tabela({ titulo, cor, linhas }) {
   );
 }
 
+function Resultado({ saldo }) {
+  const linhas = [
+    { rotulo: "Repasse recebido", valor: F.totalRepasse, cor: AZUL, sinal: "" },
+    { rotulo: "Despesas", valor: F.totalDespesas, cor: DESPESA, sinal: "−" },
+    { rotulo: "Saldo", valor: saldo, cor: POSITIVO, sinal: "=" },
+  ];
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+      {linhas.map((l) => (
+        <div key={l.rotulo} style={{ display: "grid", gridTemplateColumns: "minmax(80px, 120px) 1fr 82px", alignItems: "center", gap: 10 }} title={`${l.rotulo}: ${brl(l.valor, 2)}`}>
+          <span style={{ fontSize: 12.5, color: TINTA, fontWeight: l.rotulo === "Saldo" ? 600 : 400 }}>{l.sinal ? `${l.sinal} ` : ""}{l.rotulo}</span>
+          <div style={{ height: 14, background: "#F1F3F7", borderRadius: 4 }}>
+            <div style={{ width: `${(l.valor / F.totalRepasse) * 100}%`, height: "100%", background: l.cor, borderRadius: 4 }} />
+          </div>
+          <span style={{ fontFamily: mono, fontSize: 11.5, color: TINTA, textAlign: "right", fontWeight: l.rotulo === "Saldo" ? 600 : 400 }}>{mil(l.valor).replace("R$ ", "")}</span>
+        </div>
+      ))}
+      <div style={{ fontSize: 12.5, color: TINTA, lineHeight: 1.45, background: "#EAF5EE", borderRadius: 10, padding: "9px 12px", marginTop: 2 }}>
+        A Regional fechou 2026 com <b>{brl(saldo, 2)}</b> de saldo positivo: as despesas consumiram {pct(F.totalDespesas / F.totalRepasse)} do repasse.
+      </div>
+    </div>
+  );
+}
+
 function Despesas() {
   const itens = [...F.despesasFixas.map((d) => ({ ...d, nome: `${d.nome} (fixa)` })), ...F.despesasEventos].sort((a, b) => b.valor - a.valor);
   const max = itens[0].valor;
@@ -315,22 +339,25 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
   const c25 = F.comparativo[2025];
   const c26 = F.comparativo[2026];
   const pctRepasse = F.totalRepasse / F.total;
+  const saldo = F.totalRepasse - F.totalDespesas;
   const maiorMes = F.mensal.reduce((a, b) => (b.faturamento > a.faturamento ? b : a));
   const rs = F.estados.find((e) => e.uf === "RS");
   const destaques = [
     { icone: Briefcase, cor: VERDE, titulo: `Serviços quase triplicaram`, texto: `De ${mil(c25.servicos)} em 2025 para ${mil(c26.servicos)} em 2026 (${"+" + pct(variacao(c25.servicos, c26.servicos))}), com missões, patrocínio e serviços avulsos.` },
     { icone: MapPin, cor: AZUL, titulo: "RS foi o estado que mais cresceu", texto: `Rio Grande do Sul subiu ${pct(variacao(rs.v2025, rs.v2026), 1)}, único estado da Região Sul com alta no ano.` },
     { icone: TrendingUp, cor: LARANJA, titulo: "Fechamento forte", texto: `${maiorMes.mes === "Nov" ? "Novembro" : maiorMes.mes} foi o maior mês (${mil(maiorMes.faturamento)}) e o 4º trimestre o melhor do ano (${mil(F.trimestres[3])}).` },
+    { icone: Wallet, cor: POSITIVO, titulo: "Saldo positivo", texto: `Com ${mil(F.totalRepasse)} de repasse e ${mil(F.totalDespesas)} de despesas, a Regional fechou o ano com ${mil(saldo)} de saldo.` },
     { icone: Award, cor: ROXO, titulo: "Patrocínio de alto retorno", texto: `O patrocínio do Alexander Advogados no FNI SC teve ${pct(F.patrocinios[0].repasse / F.patrocinios[0].valor)} de repasse.` },
   ];
   return (
-    <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="Balanço da planilha de Análise Financeira 2026 da Regional Sul. Valores em reais." cor="#B8752E" style={{ marginBottom: 18 }}>
+    <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="Balanço da planilha de Análise Financeira 2026 da Regional Sul. Valores realizados de janeiro a dezembro, em reais." cor="#B8752E" style={{ marginBottom: 18 }}>
       {/* KPIs */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 190px), 1fr))", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))", gap: 10 }}>
         <Kpi destaque rotulo="Faturamento 2026" valor={mil(F.total)} extra={<Delta valor={variacao(c25.total, c26.total)} />} detalhe={<span>vs. {mil(c25.total)} em 2025</span>} />
         <Kpi rotulo="Repasse" valor={mil(F.totalRepasse)} detalhe={<span>{pct(pctRepasse, 1)} do faturamento</span>} />
         <Kpi rotulo="Serviços" valor={mil(c26.servicos)} extra={<Delta valor={variacao(c25.servicos, c26.servicos)} />} detalhe={<span>vs. 2025</span>} />
         <Kpi rotulo="Despesas" valor={mil(F.totalDespesas)} detalhe={<span>contabilidade, eventos e missões</span>} />
+        <Kpi destaque rotulo="Saldo da Regional" valor={mil(saldo)} detalhe={<span>repasse menos despesas</span>} />
       </div>
       {metaRealista && (
         <div style={{ marginTop: 10, fontSize: 12.5, color: CINZA }}>
@@ -339,7 +366,7 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
       )}
 
       {/* Destaques */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 10, marginTop: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 165px), 1fr))", gap: 10, marginTop: 16 }}>
         {destaques.map((d) => {
           const Icone = d.icone;
           return (
@@ -387,10 +414,15 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
           <Tabela titulo="Patrocínios" cor={ROXO} linhas={F.patrocinios} />
           <Tabela titulo="Serviços em geral" cor={VERDE} linhas={F.servicosGerais} />
         </div>
-        <Tabela titulo="Repasse por tipo de faturamento" cor={AZUL} linhas={[
-          { nome: "Associações", valor: 285640.43, repasse: F.repasseAssociacoes },
-          { nome: "Serviços", valor: 89479.98, repasse: F.repasseServicos },
-        ]} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
+          <Tabela titulo="Repasse por tipo de faturamento" cor={AZUL} linhas={[
+            { nome: "Associações", valor: 285640.43, repasse: F.repasseAssociacoes },
+            { nome: "Serviços", valor: 89479.98, repasse: F.repasseServicos },
+          ]} />
+          <Bloco icone={Wallet} titulo="Resultado da Regional" subtitulo="O repasse é o valor que fica com a Regional Sul.">
+            <Resultado saldo={saldo} />
+          </Bloco>
+        </div>
         <Bloco icone={Receipt} titulo="Despesas 2026" subtitulo="Da maior para a menor.">
           <Despesas />
         </Bloco>
