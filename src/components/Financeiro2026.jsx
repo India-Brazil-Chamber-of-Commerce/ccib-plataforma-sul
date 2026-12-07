@@ -1,5 +1,5 @@
 import React from "react";
-import { Wallet, TrendingUp, TrendingDown, Sparkles, MapPin, Receipt, Layers, Repeat, Plane, Briefcase, Award } from "lucide-react";
+import { Wallet, TrendingUp, TrendingDown, Sparkles, MapPin, Receipt, Repeat, Plane, Briefcase, Award } from "lucide-react";
 import { FINANCEIRO_2026 as F } from "../data/planejamento2027";
 
 // Painel do balanço financeiro de 2026 (planilha "Análise Financeira 2026 - Regional Sul").
@@ -136,26 +136,6 @@ function GraficoMensal() {
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-function Trimestres() {
-  const max = Math.max(...F.trimestres);
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
-      {F.trimestres.map((v, i) => {
-        const melhor = v === max;
-        return (
-          <div key={i} style={{ borderRadius: 12, padding: "10px 10px 12px", background: melhor ? "#EEF3FA" : "#F7F8FB", border: melhor ? `1px solid ${AZUL}55` : "1px solid #EEF1F5", display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
-            <span style={{ fontFamily: mono, fontSize: 10.5, color: melhor ? AZUL : CLARO, fontWeight: 600 }}>{i + 1}º TRI{melhor ? " · MELHOR" : ""}</span>
-            <div style={{ height: 70, display: "flex", alignItems: "flex-end" }}>
-              <div style={{ width: "100%", height: `${(v / max) * 100}%`, background: melhor ? AZUL : AZUL_2025, borderRadius: "4px 4px 0 0" }} />
-            </div>
-            <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 14, color: NAVY, whiteSpace: "nowrap" }}>{mil(v).replace("R$ ", "")}</span>
-          </div>
-        );
-      })}
     </div>
   );
 }
@@ -345,9 +325,9 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
   const destaques = [
     { icone: Briefcase, cor: VERDE, titulo: `Serviços quase triplicaram`, texto: `De ${mil(c25.servicos)} em 2025 para ${mil(c26.servicos)} em 2026 (${"+" + pct(variacao(c25.servicos, c26.servicos))}), com missões, patrocínio e serviços avulsos.` },
     { icone: MapPin, cor: AZUL, titulo: "RS foi o estado que mais cresceu", texto: `Rio Grande do Sul subiu ${pct(variacao(rs.v2025, rs.v2026), 1)}, único estado da Região Sul com alta no ano.` },
-    { icone: TrendingUp, cor: LARANJA, titulo: "Fechamento forte", texto: `${maiorMes.mes === "Nov" ? "Novembro" : maiorMes.mes} foi o maior mês (${mil(maiorMes.faturamento)}) e o 4º trimestre o melhor do ano (${mil(F.trimestres[3])}).` },
+    { icone: TrendingUp, cor: LARANJA, titulo: "Fechamento forte", texto: `Novembro foi o maior mês do ano, com ${mil(maiorMes.faturamento)} faturados.` },
     { icone: Wallet, cor: POSITIVO, titulo: "Saldo positivo", texto: `Com ${mil(F.totalRepasse)} de repasse e ${mil(F.totalDespesas)} de despesas, a Regional fechou o ano com ${mil(saldo)} de saldo.` },
-    { icone: Award, cor: ROXO, titulo: "Patrocínio de alto retorno", texto: `O patrocínio do Alexander Advogados no FNI SC teve ${pct(F.patrocinios[0].repasse / F.patrocinios[0].valor)} de repasse.` },
+    { icone: Award, cor: ROXO, titulo: "Patrocínio do Alexander Advogados", texto: `Um dos pontos altos do ano: patrocínio de ${mil(F.patrocinios[0].valor)} no FNI SC, em Florianópolis.` },
   ];
   return (
     <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="Balanço da planilha de Análise Financeira 2026 da Regional Sul. Valores realizados de janeiro a dezembro, em reais." cor="#B8752E" style={{ marginBottom: 18 }}>
@@ -383,12 +363,6 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
         <Bloco icone={Receipt} titulo="Faturamento mês a mês" subtitulo={`Média de ${pct(pctRepasse, 1)} de repasse no ano. Destaque para ${maiorMes.mes === "Nov" ? "novembro" : maiorMes.mes}, o maior mês.`} style={{ gridColumn: "1 / -1" }}>
           <GraficoMensal />
         </Bloco>
-        <Bloco icone={Layers} titulo="Por trimestre" subtitulo="Valores em R$.">
-          <Trimestres />
-          <div style={{ marginTop: 12, fontSize: 12.5, color: TINTA, lineHeight: 1.45, background: "#F7F8FB", borderRadius: 10, padding: "10px 12px" }}>
-            O meio do ano foi o período mais fraco. No 4º trimestre a receita subiu <b>{pct(variacao(F.trimestres[2], F.trimestres[3]), 1)}</b> em relação ao 3º e fechou como o melhor trimestre de 2026.
-          </div>
-        </Bloco>
         <Bloco icone={TrendingUp} titulo="2025 x 2026" subtitulo="Associações caíram, serviços quase triplicaram.">
           <Comparativo escala={c25.total} linhas={[
             { rotulo: "Associações", a: c25.associacoes, b: c26.associacoes },
@@ -402,7 +376,7 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
         <Bloco icone={Repeat} titulo="Recorrentes x não recorrentes" subtitulo="Mais da metade da receita veio de fontes pontuais.">
           <Recorrencia />
         </Bloco>
-        <Bloco icone={Sparkles} titulo="Composição das receitas 2026" style={{ gridColumn: "1 / -1" }}>
+        <Bloco icone={Sparkles} titulo="Composição das receitas 2026">
           <Composicao />
         </Bloco>
       </div>
