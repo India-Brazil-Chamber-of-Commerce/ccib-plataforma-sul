@@ -305,10 +305,19 @@ export const AJUSTES_DADOS = [
       return {
         treinamentos: [
           ...lista,
-          { id: "t-2026-11-26-fernanda", data: "2026-11-26", treinamento: "Treinamento de compliance", participantes: "Fernanda", duracao: "", observacoes: "Realizado às 15h" },
+          { id: "t-2026-11-26-fernanda", data: "2026-11-26", treinamento: "Treinamento de compliance", participantes: "Fernanda", duracao: "40 min", observacoes: "Realizado às 15h" },
         ],
       };
     },
+  },
+  {
+    id: "2026-12-07-duracao-treinamento-fernanda",
+    // Duração do treinamento da Fernanda (26/11/2026): 40 min
+    aplicar: (d) => ({
+      treinamentos: (d.treinamentos || []).map((t) =>
+        t.data === "2026-11-26" && temNome(t.participantes, "fernanda") ? { ...t, duracao: "40 min" } : t
+      ),
+    }),
   },
 ];
 
