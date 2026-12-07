@@ -34,7 +34,7 @@ export const MODELO_ATA_TREINAMENTO = DOC("Modelo_Ata_Treinamento_Compliance_CCI
 
 export const SEED_TREINAMENTOS_ANUAIS = [
   { id: "anual-2025", ano: "2025", status: "Concluído", nota: "todos os colaboradores" },
-  { id: "anual-2026", ano: "2026", status: "Pendente", nota: "a agendar" },
+  { id: "anual-2026", ano: "2026", status: "Concluído", nota: "toda a equipe" },
 ];
 
 export const SEED_TREINAMENTOS_PENDENTES = [];
@@ -318,6 +318,20 @@ export const AJUSTES_DADOS = [
         t.data === "2026-11-26" && temNome(t.participantes, "fernanda") ? { ...t, duracao: "40 min" } : t
       ),
     }),
+  },
+  {
+    id: "2026-12-07-treinamento-anual-2026-concluido",
+    // Treinamento anual de integridade 2026 da equipe: concluído
+    aplicar: (d) => {
+      const lista = d.treinamentosAnuais || [];
+      const tem2026 = lista.some((a) => String(a.ano) === "2026");
+      const concluido = { status: "Concluído", nota: "toda a equipe" };
+      return {
+        treinamentosAnuais: tem2026
+          ? lista.map((a) => (String(a.ano) === "2026" ? { ...a, ...concluido } : a))
+          : [...lista, { id: "anual-2026", ano: "2026", ...concluido }],
+      };
+    },
   },
 ];
 
