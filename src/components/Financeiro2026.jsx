@@ -1,6 +1,6 @@
 import React from "react";
 import { Wallet, TrendingUp, TrendingDown, Sparkles, MapPin, Receipt, Repeat, Plane, Briefcase, Award } from "lucide-react";
-import { FINANCEIRO_2026 as F } from "../data/planejamento2027";
+import { FINANCEIRO_2026 as F, IMPACTO_FATURAMENTO as IMP } from "../data/planejamento2027";
 
 // Painel do balanço financeiro de 2026 (planilha "Análise Financeira 2026 - Regional Sul").
 // Gráficos feitos com HTML/CSS, no mesmo estilo do Indicador comercial. Sem dupla escala: cada medida tem seu gráfico.
@@ -228,6 +228,71 @@ function Recorrencia() {
   );
 }
 
+const STATUS_IMP = {
+  nao_renovou: { rotulo: "Não renovou", cor: "#C1502E", fundo: "#FDF2F0" },
+  em_renovacao: { rotulo: "Em renovação", cor: "#9A5B12", fundo: "#FCF3E6" },
+  negociando: { rotulo: "Negociando", cor: "#2F6FB0", fundo: "#EBF2FA" },
+};
+
+function ListaImpacto({ titulo, subtitulo, itens, corBarra, max }) {
+  const total = itens.reduce((t, i) => t + i.valor, 0);
+  return (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ fontWeight: 600, fontSize: 13.5, color: NAVY }}>{titulo}</div>
+      <div style={{ fontSize: 12, color: CINZA, marginBottom: 10 }}>{subtitulo}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+        {itens.map((i) => {
+          const st = STATUS_IMP[i.status];
+          return (
+            <div key={i.nome} title={`${i.nome}: ${brl(i.valor, 2)} (${st.rotulo})`}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                <span style={{ fontSize: 13, color: TINTA, fontWeight: 600 }}>{i.nome}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: st.cor, background: st.fundo, borderRadius: 20, padding: "1px 8px", whiteSpace: "nowrap" }}>{st.rotulo}</span>
+                  <span style={{ fontFamily: mono, fontSize: 11.5, color: TINTA, whiteSpace: "nowrap" }}>{brl(i.valor, 2)}</span>
+                </span>
+              </div>
+              <div style={{ height: 10, background: "#F1F3F7", borderRadius: 4 }}>
+                <div style={{ width: `${(i.valor / max) * 100}%`, height: "100%", background: i.status === "em_renovacao" ? "#D9822B" : corBarra, borderRadius: 4 }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #EEF1F5", paddingTop: 8, marginTop: 10, fontSize: 13, fontWeight: 600, color: NAVY }}>
+        <span>Total</span><span style={{ fontFamily: mono }}>{brl(total, 2)}</span>
+      </div>
+    </div>
+  );
+}
+
+function ImpactoAssociacoes() {
+  const perda = IMP.perdas.reduce((t, i) => t + i.valor, 0);
+  const entrada = IMP.entradas.reduce((t, i) => t + i.valor, 0);
+  const max = Math.max(...IMP.perdas.map((i) => i.valor), ...IMP.entradas.map((i) => i.valor));
+  const cobre = entrada / perda;
+  return (
+    <div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 24 }}>
+        <ListaImpacto titulo="O que trouxe maior impacto" subtitulo="Associados que não renovaram ou estão em renovação." itens={IMP.perdas} corBarra="#C1502E" max={max} />
+        <ListaImpacto titulo="Novas entradas que podem compensar" subtitulo="Total ou parcialmente. Negociações em andamento." itens={IMP.entradas} corBarra={AZUL} max={max} />
+      </div>
+      <div style={{ marginTop: 16, background: "#F7F8FB", border: "1px solid #EEF1F5", borderRadius: 12, padding: "12px 14px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6, fontSize: 12.5, color: TINTA, marginBottom: 8 }}>
+          <span>As novas entradas em negociação cobrem <b>{pct(cobre)}</b> do impacto</span>
+          <span style={{ color: CINZA }}>Diferença: <b style={{ color: TINTA }}>{brl(perda - entrada, 2)}</b></span>
+        </div>
+        <div style={{ position: "relative", height: 16, background: "#FBE9E4", borderRadius: 5, overflow: "hidden" }} title={`Impacto ${brl(perda, 2)} · novas entradas ${brl(entrada, 2)}`}>
+          <div style={{ width: `${cobre * 100}%`, height: "100%", background: AZUL, borderRadius: 5 }} />
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontFamily: mono, fontSize: 11, color: CLARO, marginTop: 5 }}>
+          <span>Novas entradas: {mil(entrada)}</span><span>Impacto: {mil(perda)}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Resultado({ saldo }) {
   const linhas = [
     { rotulo: "Repasse à Regional", valor: F.totalRepasse, cor: AZUL, sinal: "" },
@@ -348,6 +413,13 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
         </Bloco>
         <Bloco icone={Sparkles} titulo="Composição do faturamento 2026">
           <Composicao />
+        </Bloco>
+      </div>
+
+      {/* Impacto nas associações */}
+      <div style={{ marginTop: 12 }}>
+        <Bloco icone={TrendingDown} titulo="O que mais impactou o faturamento" subtitulo="Associações que deixaram de faturar e as novas entradas em negociação que podem compensar.">
+          <ImpactoAssociacoes />
         </Bloco>
       </div>
 

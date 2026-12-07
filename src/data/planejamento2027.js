@@ -226,3 +226,18 @@ export const RESULTADOS_2025 = {
   saidas: ["Carob House", "Gaiah", "CAC Papéis", "Sipal"],
   novasAssociacoes: ["Potencial", "Guararapes", "Greentex", "Alexander", "Nutrimental", "ABA", "Suvalan", "Embraco", "Gaiah", "GS2"],
 };
+
+// O que trouxe maior impacto no faturamento e novas entradas que podem compensar (tabela enviada pela Bianca em 07/12/2026). Valores em R$.
+export const IMPACTO_FATURAMENTO = {
+  perdas: [
+    { nome: "Guararapes", valor: 40869.69, status: "nao_renovou" },
+    { nome: "Potencial", valor: 26315.16, status: "em_renovacao" },
+    { nome: "Nutrimental", valor: 22954.88, status: "nao_renovou" },
+    { nome: "Greentex", valor: 22362.19, status: "nao_renovou" },
+  ],
+  entradas: [
+    { nome: "Nanofeed", valor: 23000, status: "negociando" },
+    { nome: "Metal Carbon Hub", valor: 23000, status: "negociando" },
+    { nome: "Zoho", valor: 13750, status: "negociando" },
+  ],
+};
