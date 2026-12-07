@@ -228,48 +228,6 @@ function Recorrencia() {
   );
 }
 
-function Tabela({ titulo, cor, linhas }) {
-  const tv = linhas.reduce((s, l) => s + l.valor, 0);
-  const tr = linhas.reduce((s, l) => s + l.repasse, 0);
-  const cel = { padding: "7px 10px", fontSize: 12.5, borderBottom: "1px solid #F1F3F7" };
-  const num = { ...cel, textAlign: "right", fontFamily: mono, fontSize: 11.5, whiteSpace: "nowrap" };
-  return (
-    <div style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #EEF1F5", minWidth: 0 }}>
-      <div style={{ background: `${cor}14`, borderBottom: `2px solid ${cor}`, padding: "8px 10px", fontWeight: 600, fontSize: 13.5, color: TINTA }}>{titulo}</div>
-      <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead>
-            <tr style={{ color: CLARO, fontFamily: mono, fontSize: 10, textTransform: "uppercase" }}>
-              <th style={{ ...cel, textAlign: "left", fontWeight: 500, fontSize: 10 }}>Descrição</th>
-              <th style={{ ...num, fontWeight: 500, fontSize: 10 }}>Valor</th>
-              <th style={{ ...num, fontWeight: 500, fontSize: 10 }}>Repasse</th>
-              <th style={{ ...num, fontWeight: 500, fontSize: 10 }}>% repasse</th>
-            </tr>
-          </thead>
-          <tbody>
-            {linhas.map((l) => (
-              <tr key={l.nome} style={{ color: TINTA }}>
-                <td style={cel}>{l.nome}</td>
-                <td style={num}>{brl(l.valor)}</td>
-                <td style={num}>{brl(l.repasse)}</td>
-                <td style={num}>{pct(l.repasse / l.valor)}</td>
-              </tr>
-            ))}
-            {linhas.length > 1 && (
-              <tr style={{ color: NAVY, fontWeight: 600, background: "#FAFBFC" }}>
-                <td style={cel}>Total</td>
-                <td style={num}>{brl(tv)}</td>
-                <td style={num}>{brl(tr)}</td>
-                <td style={num}>{pct(tr / tv)}</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
 function Resultado({ saldo }) {
   const linhas = [
     { rotulo: "Repasse à Regional", valor: F.totalRepasse, cor: AZUL, sinal: "" },
@@ -393,22 +351,11 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
         </Bloco>
       </div>
 
-      {/* Detalhamento */}
+      {/* Saldo e despesas */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 330px), 1fr))", gap: 12, marginTop: 12 }}>
-        <Tabela titulo="Missões empresariais" cor={LARANJA} linhas={F.missoes} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
-          <Tabela titulo="Patrocínios" cor={ROXO} linhas={F.patrocinios} />
-          <Tabela titulo="Serviços em geral" cor={VERDE} linhas={F.servicosGerais} />
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
-          <Tabela titulo="Repasse por tipo de faturamento" cor={AZUL} linhas={[
-            { nome: "Associações", valor: 285640.43, repasse: F.repasseAssociacoes },
-            { nome: "Serviços", valor: 89479.98, repasse: F.repasseServicos },
-          ]} />
-          <Bloco icone={Wallet} titulo="Saldo da Regional" subtitulo="Repasse à Regional menos despesas da Regional.">
-            <Resultado saldo={saldo} />
-          </Bloco>
-        </div>
+        <Bloco icone={Wallet} titulo="Saldo da Regional" subtitulo="Repasse à Regional menos despesas da Regional.">
+          <Resultado saldo={saldo} />
+        </Bloco>
         <Bloco icone={Receipt} titulo="Despesas da Regional 2026" subtitulo="Da maior para a menor.">
           <Despesas />
         </Bloco>
