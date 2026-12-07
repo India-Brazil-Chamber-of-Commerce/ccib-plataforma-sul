@@ -107,10 +107,14 @@ export const METAS_2026 = [
     demanda: "Suporte à DIM na manutenção de associados e a Novos Negócios nas negociações de tabela de valores para novos associados; apoio à construção de missões.",
     prazo: "Dez/26",
     responsavel: "Gustavo / Silvia",
-    resultado: "Aguardando o fechamento financeiro",
+    resultado: "R$ 375.120 faturados em 2026 (planilha de Análise Financeira). Associações: R$ 285,6 mil · Serviços: R$ 89,5 mil (quase o triplo de 2025).",
     alvoTexto: "R$ 437 mil",
     alvoNota: "realista (otimista: R$ 628 mil)",
-    situacao: "confirmar",
+    realizadoTexto: "R$ 375 mil",
+    realizadoNota: "faturados em 2026",
+    pct: 86,
+    faltaTexto: "Faltaram R$ 62,4 mil para a meta realista",
+    situacao: "parcial",
   },
   {
     id: "associados",
@@ -149,3 +153,64 @@ export const METAS_2026 = [
     situacao: "superada",
   },
 ];
+
+// Análise Financeira 2026 - Regional Sul (planilha enviada pela Bianca em 07/12/2026). Valores em R$.
+export const FINANCEIRO_2026 = {
+  mensal: [
+    { mes: "Jan", faturamento: 25464.57, repasse: 6639.37 },
+    { mes: "Fev", faturamento: 41184.57, repasse: 9382.51 },
+    { mes: "Mar", faturamento: 39206.26, repasse: 10761.88 },
+    { mes: "Abr", faturamento: 31279.27, repasse: 8383.78 },
+    { mes: "Mai", faturamento: 17101.72, repasse: 4130.52 },
+    { mes: "Jun", faturamento: 32260.5, repasse: 5183.75 },
+    { mes: "Jul", faturamento: 20612.5, repasse: 5183.75 },
+    { mes: "Ago", faturamento: 27864.5, repasse: 12435.75 },
+    { mes: "Set", faturamento: 23321.76, repasse: 6538.59 },
+    { mes: "Out", faturamento: 28809.09, repasse: 6755.26 },
+    { mes: "Nov", faturamento: 48645.63, repasse: 16324.63 },
+    { mes: "Dez", faturamento: 39370.04, repasse: 18329.54 },
+  ],
+  total: 375120.41,
+  totalRepasse: 110049.33,
+  trimestres: [105855.4, 80641.49, 71798.76, 116824.76],
+  comparativo: {
+    2025: { associacoes: 378928, servicos: 30408, total: 409336 },
+    2026: { associacoes: 285640.92, servicos: 89479.48, total: 375120.4 },
+  },
+  estados: [
+    { uf: "PR", nome: "Paraná", v2025: 215595.47, v2026: 194968.8 },
+    { uf: "SC", nome: "Santa Catarina", v2025: 137183.53, v2026: 112753.13 },
+    { uf: "RS", nome: "Rio Grande do Sul", v2025: 56557.14, v2026: 67398.47 },
+  ],
+  recorrentes: 161321.56,
+  naoRecorrentes: 213798.85,
+  // Composição das receitas (associações + serviços; serviços = missões + serviços em geral + patrocínios)
+  repasseAssociacoes: 69156.25,
+  repasseServicos: 40893.08,
+  missoes: [
+    { nome: "Missão Presidencial (Anthony, SC)", valor: 15720, repasse: 2743.14 },
+    { nome: "AVA (missão prospectiva)", valor: 23970.76, repasse: 2937.96 },
+    { nome: "India Tech", valor: 4758.48, repasse: 1427.54 },
+    { nome: "India Health", valor: 7252, repasse: 7252 },
+  ],
+  servicosGerais: [
+    { nome: "Construfit (parecer)", valor: 1554, repasse: 466.2 },
+    { nome: "Grupo Potencial (add-on)", valor: 11648, repasse: 3494.4 },
+  ],
+  patrocinios: [
+    { nome: "Alexander Advogados (FNI SC)", valor: 24576.74, repasse: 22571.83 },
+  ],
+  despesasFixas: [{ nome: "Contabilidade", valor: 11050 }],
+  despesasEventos: [
+    { nome: "India Health", valor: 24713.06 },
+    { nome: "FNI SC", valor: 8548.07 },
+    { nome: "FNI POA", valor: 7190.46 },
+    { nome: "Show Anoushka POA", valor: 2778.58 },
+    { nome: "Evento pós-FNI", valor: 2715.5 },
+    { nome: "Roadshow FIEP", valor: 2282.55 },
+    { nome: "ExpoIngá", valor: 1431.57 },
+    { nome: "Inova Week Maringá", valor: 1349.43 },
+    { nome: "Despesas diversas", valor: 424.08 },
+  ],
+  totalDespesas: 62483.3,
+};

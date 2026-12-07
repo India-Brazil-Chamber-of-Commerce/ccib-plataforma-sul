@@ -4,12 +4,13 @@ import {
   Video, Sparkles, TrendingUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
 } from "lucide-react";
 import {
-  AREAS_2026, RECEITAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
+  AREAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
   EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028, CALENDARIO_2027, METAS_2026,
 } from "../data/planejamento2027";
 import { NEGOCIOS_HUBSPOT } from "../data/seeds";
 import { RESPONSAVEIS } from "../constants";
 import IndicadorComercial, { listaComercial, hojeIso } from "../components/IndicadorComercial";
+import Financeiro2026 from "../components/Financeiro2026";
 
 const NAVY = "#0B2545";
 const NAVY_2 = "#13315C";
@@ -80,6 +81,7 @@ const SITUACAO = {
   superada: { label: "Concluída com sucesso", cor: "#FFFFFF", fundo: VERDE, borda: VERDE, icone: Trophy },
   atingida: { label: "Atingida", cor: VERDE, fundo: "#EAF5EE", icone: CheckCircle2 },
   andamento: { label: "Em andamento", cor: "#2F6FB0", fundo: "#EBF2FA", icone: Clock },
+  parcial: { label: "Parcialmente atingida", cor: "#9A5B12", fundo: "#FCF3E6", borda: "#D9822B", icone: Clock },
   nao: { label: "Não atingida", cor: "#C1502E", fundo: "#FDF2F0", icone: XCircle },
   confirmar: { label: "A confirmar", cor: "#8992A6", fundo: "#F1F3F7", icone: HelpCircle },
 };
@@ -92,10 +94,11 @@ function MetasAno({ metas }) {
         {metas.map((m) => {
           const st = SITUACAO[m.situacao] || SITUACAO.confirmar;
           const Icone = st.icone;
-          const temNumero = typeof m.alvo === "number" && typeof m.realizado === "number";
-          const pct = temNumero ? Math.round((m.realizado / m.alvo) * 100) : null;
-          const corBarra = m.situacao === "superada" || m.situacao === "atingida" ? VERDE : m.situacao === "nao" ? "#C1502E" : "#2F6FB0";
-          const subiu = temNumero && m.realizado >= m.alvo;
+          const temTexto = !!m.realizadoTexto && typeof m.pct === "number";
+          const temNumero = (typeof m.alvo === "number" && typeof m.realizado === "number") || temTexto;
+          const pct = temTexto ? m.pct : temNumero ? Math.round((m.realizado / m.alvo) * 100) : null;
+          const corBarra = m.situacao === "superada" || m.situacao === "atingida" ? VERDE : m.situacao === "nao" ? "#C1502E" : m.situacao === "parcial" ? "#D9822B" : "#2F6FB0";
+          const subiu = temNumero && (temTexto ? pct >= 100 : m.realizado >= m.alvo);
           const SetaIcone = subiu ? TrendingUp : ArrowRight;
           return (
             <div key={m.id} style={{ border: "1px solid #E9ECF2", borderTop: `4px solid ${st.borda || st.cor}`, borderRadius: 14, padding: "16px 18px", background: m.situacao === "superada" ? "linear-gradient(180deg, #F3FAF6 0%, #FFFFFF 70%)" : "#FFFFFF", display: "flex", flexDirection: "column", gap: 14 }}>
@@ -121,15 +124,15 @@ function MetasAno({ metas }) {
                 </span>
                 <div style={{ background: temNumero ? `${corBarra}12` : "#F5F7FA", border: temNumero ? `1px solid ${corBarra}33` : "1px dashed #D6DAE2", borderRadius: 12, padding: "10px 12px", textAlign: "center" }}>
                   <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: temNumero ? corBarra : "#8992A6" }}>Resultado</div>
-                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 30, color: temNumero ? corBarra : "#A3ABBB", lineHeight: 1.1, marginTop: 2 }}>{temNumero ? m.realizado : "?"}</div>
-                  <div style={{ fontSize: 11.5, color: "#8992A6" }}>{temNumero ? m.unidade : "a confirmar"}</div>
+                  <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 30, color: temNumero ? corBarra : "#A3ABBB", lineHeight: 1.1, marginTop: 2 }}>{temTexto ? m.realizadoTexto : temNumero ? m.realizado : "?"}</div>
+                  <div style={{ fontSize: 11.5, color: "#8992A6" }}>{temTexto ? m.realizadoNota : temNumero ? m.unidade : "a confirmar"}</div>
                 </div>
               </div>
 
               {temNumero && (
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 5 }}>
-                    <span style={{ fontSize: 11.5, color: CINZA }}>{subiu ? `${m.realizado - m.alvo > 0 ? `+${m.realizado - m.alvo} acima da meta` : "Meta atingida"}` : `Faltam ${m.alvo - m.realizado}`}</span>
+                    <span style={{ fontSize: 11.5, color: CINZA }}>{temTexto ? m.faltaTexto : subiu ? `${m.realizado - m.alvo > 0 ? `+${m.realizado - m.alvo} acima da meta` : "Meta atingida"}` : `Faltam ${m.alvo - m.realizado}`}</span>
                     <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 600, color: corBarra }}>{pct}%</span>
                   </div>
                   <div style={{ height: 8, background: "#EEF1F5", borderRadius: 6, overflow: "hidden" }}>
@@ -246,27 +249,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
 
       <IndicadorComercial meetings={meetings} />
 
-      <Cartao icone={Wallet} titulo="Financeiro 2026" subtitulo="De onde veio a receita do ano. Valores em preparação." cor={LARANJA} style={{ marginBottom: 18 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
-          {RECEITAS_2026.map((g, gi) => {
-            const cor = g.grupo === "Missões" ? VERDE : LARANJA;
-            return (
-              <div key={g.grupo} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #EEF1F5" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: `${cor}12`, borderBottom: `2px solid ${cor}`, padding: "10px 14px" }}>
-                  <span style={{ fontWeight: 600, fontSize: 14, color: cor }}>{g.grupo}</span>
-                  <ADefinir texto="total a definir" />
-                </div>
-                {g.itens.map((it) => (
-                  <div key={it} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "9px 14px", borderBottom: "1px solid #F5F6F9", fontSize: 13.5, color: TINTA }}>
-                    {it}
-                    <ADefinir texto="R$ a definir" />
-                  </div>
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      </Cartao>
+      <Financeiro2026 Cartao={Cartao} metaRealista={437473} />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 18, marginBottom: 18 }}>
         <Cartao icone={Sparkles} titulo="Eventos organizados" cor={NAVY} style={{ gridColumn: "1 / -1" }}>
