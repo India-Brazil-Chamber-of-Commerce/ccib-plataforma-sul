@@ -207,7 +207,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
           <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: LARANJA }}>Câmara de Comércio Índia Brasil · Regional Sul</div>
           <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: 38, margin: "8px 0 6px", lineHeight: 1.05 }}>Planejamento 2027</h2>
           <p style={{ fontSize: 14, color: "#4A5872", margin: 0, maxWidth: 620, lineHeight: 1.55 }}>
-            O balanço do que a Regional Sul entregou em 2026 e os projetos que vão orientar 2027 e 2028.
+            O balanço do que a Regional Sul entregou em 2026 e os objetivos que vão orientar 2027.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginTop: 22 }}>
             {kpis.map((k) => {
@@ -232,7 +232,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
 
       <MetasAno metas={metas} />
 
-      <IndicadorComercial meetings={meetings} />
+      <IndicadorComercial meetings={meetings} cartao />
 
       <Financeiro2026 Cartao={Cartao} metaRealista={437473} />
 
@@ -242,7 +242,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
         <Cartao icone={Sparkles} titulo="Eventos organizados" cor={NAVY} style={{ gridColumn: "1 / -1" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 12 }}>
             {EVENTOS_ORGANIZADOS_2026.map((e) => (
-              <div key={e.nome} style={{ background: "linear-gradient(180deg, #F7F9FC 0%, #FFFFFF 100%)", border: "1px solid #E9ECF2", borderRadius: 12, overflow: "hidden" }}>
+              <div key={e.nome} style={{ background: "#FFFFFF", border: "1px solid #E9ECF2", borderRadius: 12, overflow: "hidden" }}>
                 {e.foto && (
                   <div style={{ display: "flex", height: 190, gap: 2, background: NAVY }}>
                     <a href={e.foto} target="_blank" rel="noreferrer" title="Abrir a foto" style={{ display: "block", flex: e.fotoExtra ? 1.4 : 1, minWidth: 0, background: e.ajuste === "contain" ? "#EEF1F5" : NAVY }}>
@@ -255,12 +255,9 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                     )}
                   </div>
                 )}
-                <div style={{ padding: "10px 12px 12px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 7 }}>
-                  <div style={{ width: 22, height: 3, background: SAFFRON, borderRadius: 2 }} />
-                  {e.data && <span style={{ fontFamily: mono, fontSize: 11.5, color: NAVY, background: "#EEF1F5", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
-                </div>
-                <div style={{ fontSize: 15.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{e.nome}</div>
+                <div style={{ padding: "9px 12px 11px" }}>
+                {e.data && <span style={{ fontFamily: mono, fontSize: 11.5, color: NAVY, background: "#EEF1F5", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
+                <div style={{ fontSize: 15.5, fontWeight: 600, color: TINTA, lineHeight: 1.3, marginTop: 6 }}>{e.nome}</div>
                 {e.detalhe && <div style={{ fontSize: 13, color: CINZA, marginTop: 3 }}>{e.detalhe}</div>}
                 </div>
               </div>
@@ -288,18 +285,16 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
         </Cartao>
       </div>
 
-      <Cartao icone={Plane} titulo="Missões organizadas" cor={VERDE}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 10 }}>
+      <Cartao icone={Plane} titulo="Missões organizadas" cor={VERDE} style={{ marginBottom: 18 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 12 }}>
           {MISSOES_2026.map((m) => (
-            <div key={m.nome} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #E3E6EC" }}>
-              <div style={{ background: `linear-gradient(120deg, ${VERDE} 0%, #13A04E 100%)`, padding: "12px 14px", color: "#FFFFFF", display: "flex", alignItems: "center", gap: 8 }}>
-                <Flag size={15} />
-                <span style={{ fontWeight: 600, fontSize: 14, flex: 1 }}>{m.nome}</span>
-                {m.data && <span style={{ fontFamily: mono, fontSize: 10.5, background: "rgba(255,255,255,0.18)", borderRadius: 6, padding: "1px 7px", whiteSpace: "nowrap" }}>{m.data}</span>}
+            <div key={m.nome} style={{ background: "#FFFFFF", border: "1px solid #E9ECF2", borderTop: `3px solid ${VERDE}`, borderRadius: 12, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <span style={{ width: 30, height: 30, borderRadius: 8, background: `${VERDE}14`, display: "flex", alignItems: "center", justifyContent: "center" }}><Plane size={15} color={VERDE} /></span>
+                {m.data && <span style={{ fontFamily: mono, fontSize: 11.5, color: VERDE, background: "#EAF5EE", borderRadius: 6, padding: "1px 7px", whiteSpace: "nowrap" }}>{m.data}</span>}
               </div>
-              <div style={{ padding: "10px 14px", fontSize: 12.5, color: m.detalhe ? CINZA : "#A3ABBB", minHeight: 20 }}>
-                {m.detalhe || "Destaques a incluir"}
-              </div>
+              <div style={{ fontSize: 14.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{m.nome}</div>
+              {m.detalhe && <div style={{ fontSize: 12.5, color: CINZA }}>{m.detalhe}</div>}
             </div>
           ))}
         </div>
@@ -371,7 +366,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center", marginTop: 26, fontFamily: mono, fontSize: 10.5, color: "#A3ABBB" }}>
-        <MapPin size={12} /> Regional Sul · PR, SC e RS · documento em construção
+        <MapPin size={12} /> Câmara de Comércio Índia Brasil (CCIB) · Regional Sul · PR, SC e RS
       </div>
     </div>
   );

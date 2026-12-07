@@ -56,7 +56,7 @@ export function hojeIso() {
   return `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;
 }
 
-export default function IndicadorComercial({ meetings, ano = 2026 }) {
+export default function IndicadorComercial({ meetings, ano = 2026, cartao = false }) {
   const [aberto, setAberto] = React.useState(true);
   const [mesSel, setMesSel] = React.useState(null);
 
@@ -95,13 +95,19 @@ export default function IndicadorComercial({ meetings, ano = 2026 }) {
   const sel = mesSel !== null ? porMes[mesSel] : null;
 
   return (
-    <section style={{ background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 12, padding: "16px 18px", marginBottom: 22 }}>
+    <section style={cartao
+      ? { background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 14, padding: "18px 20px", marginBottom: 18, boxShadow: "0 1px 2px rgba(11,37,69,0.04), 0 8px 24px -16px rgba(11,37,69,0.18)" }
+      : { background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 12, padding: "16px 18px", marginBottom: 22 }}>
       <button
         onClick={() => setAberto(!aberto)}
         style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", background: "transparent", border: "none", padding: 0, cursor: "pointer", textAlign: "left" }}
       >
-        <BarChart3 size={18} color={COR_REUNIAO} />
-        <h3 style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 18, color: COR_REUNIAO, margin: 0 }}>
+        {cartao ? (
+          <span style={{ width: 32, height: 32, borderRadius: 9, background: `${COR_REUNIAO}14`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <BarChart3 size={17} color={COR_REUNIAO} />
+          </span>
+        ) : <BarChart3 size={18} color={COR_REUNIAO} />}
+        <h3 style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: cartao ? 17 : 18, color: COR_REUNIAO, margin: 0 }}>
           Indicador comercial {ano}
         </h3>
         <span style={{ fontFamily: mono, fontSize: 11, color: "#8992A6" }}>
