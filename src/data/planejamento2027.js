@@ -214,3 +214,15 @@ export const FINANCEIRO_2026 = {
   ],
   totalDespesas: 62483.3,
 };
+
+// Resultados de 2025 (slides do balanço 2025 enviados pela Bianca em 07/12/2026).
+// Só entram aqui os indicadores que têm equivalente em 2026 na plataforma.
+export const RESULTADOS_2025 = {
+  faturamento: 409336.14,
+  acimaDoPlanejado: 0.0682, // "Total de Receitas: R$ 409.336,14 (+6,82%)" no slide de KPIs 2025
+  servicosAbaixoDoPlanejado: -0.722, // serviços realizados x planejados em 2025
+  eventos: 14, // 2 Encontros de Associados da Regional Sul, BRG, eventos setoriais, FIEP e feiras
+  eventosDetalhe: "2 Encontros de Associados, BRG, eventos setoriais, FIEP e feiras",
+  saidas: ["Carob House", "Gaiah", "CAC Papéis", "Sipal"],
+  novasAssociacoes: ["Potencial", "Guararapes", "Greentex", "Alexander", "Nutrimental", "ABA", "Suvalan", "Embraco", "Gaiah", "GS2"],
+};

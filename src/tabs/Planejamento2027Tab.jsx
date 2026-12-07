@@ -11,6 +11,7 @@ import { NEGOCIOS_HUBSPOT } from "../data/seeds";
 import { RESPONSAVEIS } from "../constants";
 import IndicadorComercial, { listaComercial, hojeIso } from "../components/IndicadorComercial";
 import Financeiro2026 from "../components/Financeiro2026";
+import Comparativo2025 from "../components/Comparativo2025";
 
 const NAVY = "#0B2545";
 const NAVY_2 = "#13315C";
@@ -250,6 +251,8 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       <IndicadorComercial meetings={meetings} />
 
       <Financeiro2026 Cartao={Cartao} metaRealista={437473} />
+
+      <Comparativo2025 Cartao={Cartao} saidas2026={saidas2026} />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 18, marginBottom: 18 }}>
         <Cartao icone={Sparkles} titulo="Eventos organizados" cor={NAVY} style={{ gridColumn: "1 / -1" }}>
