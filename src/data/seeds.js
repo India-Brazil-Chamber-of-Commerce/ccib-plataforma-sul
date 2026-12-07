@@ -437,6 +437,8 @@ export const MUDAR_STATUS_EMPRESAS = {
   "Suvalan": { de: ["ativo"], para: "ex_associado", completar: { anoSaida: "2026" } },
   "Guararapes": { de: ["ativo"], para: "ex_associado", completar: { anoSaida: "2026" } },
   "Nutrimental": { de: ["ativo", "prospeccao", "negociacao", "perdido", "inativo"], para: "ex_associado", completar: { anoSaida: "2026" } },
+  // Hi-Mix saiu em 2026 (confirmado pela Bianca em 07/12/2026)
+  "Hi-Mix": { de: ["ativo", "prospeccao", "negociacao", "perdido", "inativo"], para: "ex_associado", completar: { anoSaida: "2026" } },
   // Associadas da CCIB por outra regional, com operação no Sul (pedido da Bianca em 03/12/2026): não contam como associados da Regional Sul
   "Embraco Nidec": { de: ["ativo"], para: "outra_regional" },
   "Nanofert": { de: ["ativo"], para: "outra_regional" },
@@ -620,7 +622,7 @@ export const ENSURE_MEMBERS = [
     estado: "",
     responsavel: "ambos",
     status: "ex_associado",
-    anoSaida: "",
+    anoSaida: "2026",
     contato: "",
     dataAdesao: "",
     notas: "Ex-associado (cadastrado a pedido da Bianca em 03/12/2026)",
