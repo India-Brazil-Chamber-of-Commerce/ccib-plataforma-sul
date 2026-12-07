@@ -16,6 +16,8 @@ export const STORAGE = {
   eventosPassados: "ccib-compliance-eventos-passados",
   duvidas: "ccib-compliance-duvidas",
   projetos: "ccib-compliance-projetos",
+  // Ids dos ajustes de dados já aplicados (ver AJUSTES_DADOS em seeds.js)
+  ajustes: "ccib-compliance-ajustes",
 };
 
 // Chave pública do Web3Forms: os formulários enviam um e-mail para a caixa cadastrada nessa conta.

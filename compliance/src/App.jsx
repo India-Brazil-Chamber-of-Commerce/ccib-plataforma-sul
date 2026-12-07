@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { STORAGE } from "./constants";
-import { SEEDS, migrarEventos, aplicarConvites, aplicarAjustesCertificado, aplicarAjustesProjetos } from "./data/seeds";
+import { SEEDS, migrarEventos, aplicarConvites, aplicarAjustesCertificado, aplicarAjustesProjetos, aplicarAjustesDados } from "./data/seeds";
 import { storage } from "./lib/storage";
 import LOGO_URL from "./assets/logo-ccib.png";
 import VisaoGeralTab from "./tabs/VisaoGeralTab";
@@ -105,6 +105,17 @@ export default function App() {
         await storage.set(STORAGE.projetos, JSON.stringify(dados.projetos), true);
       } catch (e) {
         console.error("Falha ao gravar projetos", e);
+      }
+    }
+    const ajustesDados = aplicarAjustesDados(dados);
+    if (ajustesDados) {
+      Object.assign(dados, ajustesDados);
+      for (const nome of Object.keys(ajustesDados)) {
+        try {
+          await storage.set(STORAGE[nome], JSON.stringify(dados[nome]), true);
+        } catch (e) {
+          console.error(`Falha ao gravar ajuste em ${nome}`, e);
+        }
       }
     }
     setDb(dados);
