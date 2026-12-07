@@ -404,7 +404,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                     {a.detalhe && <div style={{ fontSize: 11.5, color: CINZA }}>{a.detalhe}</div>}
                     {n?.data && n.data >= hojeStr && <div style={{ fontFamily: mono, fontSize: 10.5, color: CINZA }}>previsão {n.data.split("-").reverse().join("/")}</div>}
                   </div>
-                  {a.valorConfirmar ? <ADefinir texto="valor a confirmar" /> : n ? <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: VERDE }}>{n.valor || "sem valor"}</span> : <ADefinir texto="sem negócio no HubSpot" />}
+                  {a.valor ? <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: VERDE }}>{a.valor}</span> : a.valorConfirmar ? <ADefinir texto="valor a confirmar" /> : n ? <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: VERDE }}>{n.valor || "sem valor"}</span> : <ADefinir texto="sem negócio no HubSpot" />}
                 </div>
               );
             })}

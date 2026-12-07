@@ -38,11 +38,11 @@ export const CENARIOS_2027 = [
 ];
 
 // Possíveis associados para 2027. "empresaPlataforma" liga ao negócio em NEGOCIOS_HUBSPOT, quando houver.
+// "valor": valor informado pela Bianca (tabela de impacto no faturamento, 07/12/2026); tem prioridade sobre o valor do HubSpot.
 export const POSSIVEIS_ASSOCIADOS = [
-  { nome: "Zoho", empresaPlataforma: "Zoho" },
-  { nome: "Nanofeed", empresaPlataforma: "Nano Feed" },
-  { nome: "Vada Agro", empresaPlataforma: "Vada Agro", detalhe: "Mr. Anmol · possibilidade: plano Standard", valorConfirmar: true },
-  { nome: "Metal Carbon Hub", empresaPlataforma: "Metal Carbon Hub", detalhe: "Associação Standard", valorConfirmar: true },
+  { nome: "Zoho", empresaPlataforma: "Zoho", valor: "R$ 13.750" },
+  { nome: "Nanofeed", empresaPlataforma: "Nano Feed", valor: "R$ 23.000" },
+  { nome: "Metal Carbon Hub", empresaPlataforma: "Metal Carbon Hub", detalhe: "Associação Standard", valor: "R$ 23.000" },
 ];
 
 export const EVENTOS_ORGANIZADOS_2026 = [
