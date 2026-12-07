@@ -4,7 +4,7 @@ import {
   Video, Sparkles, TrendingUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
 } from "lucide-react";
 import {
-  AREAS_2026, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
+  POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
   EVENTOS_PARTICIPACAO_2026, MISSOES_2026, CALENDARIO_2027, METAS_2026,
 } from "../data/planejamento2027";
 import { NEGOCIOS_HUBSPOT } from "../data/seeds";
@@ -26,7 +26,6 @@ const serif = "'Fraunces', serif";
 
 const normalizar = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-const ICONES_AREA = [Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb, Megaphone];
 const MESES_2027 = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const TIPO_CAL = {
   missao: { label: "Missão", cor: VERDE },
@@ -230,20 +229,6 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
 
       {/* Parte 1 */}
       <CabecalhoParte numero="01" rotulo="Balanço" titulo="O que fizemos em 2026" />
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 10, marginBottom: 18 }}>
-        {AREAS_2026.map((area, i) => {
-          const Icone = ICONES_AREA[i % ICONES_AREA.length];
-          return (
-            <div key={area} style={{ display: "flex", alignItems: "center", gap: 10, background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 12, padding: "12px 14px" }}>
-              <span style={{ width: 34, height: 34, borderRadius: "50%", background: "#EEF1F5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <Icone size={17} color={NAVY} />
-              </span>
-              <span style={{ fontSize: 13.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{area}</span>
-            </div>
-          );
-        })}
-      </div>
 
       <MetasAno metas={metas} />
 
