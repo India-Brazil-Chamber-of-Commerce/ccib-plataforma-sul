@@ -4,8 +4,8 @@ import {
   Video, Sparkles, TrendingUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
 } from "lucide-react";
 import {
-  AREAS_2026, CENARIOS_2027, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
-  EVENTOS_PARTICIPACAO_2026, MISSOES_2026, PROJETOS_2027_2028, CALENDARIO_2027, METAS_2026,
+  AREAS_2026, POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
+  EVENTOS_PARTICIPACAO_2026, MISSOES_2026, CALENDARIO_2027, METAS_2026,
 } from "../data/planejamento2027";
 import { NEGOCIOS_HUBSPOT } from "../data/seeds";
 import { RESPONSAVEIS } from "../constants";
@@ -27,8 +27,6 @@ const serif = "'Fraunces', serif";
 const normalizar = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const ICONES_AREA = [Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb, Megaphone];
-const ICONE_TIPO = { "Missão": Plane, Evento: CalendarDays, Webinar: Video };
-const COR_TIPO = { "Missão": VERDE, Evento: LARANJA, Webinar: NAVY_2 };
 const MESES_2027 = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const TIPO_CAL = {
   missao: { label: "Missão", cor: VERDE },
@@ -325,34 +323,9 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       {/* Parte 2 */}
       <Balanco2026 Cartao={Cartao} />
 
-      <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Projetos 2027 e 2028" />
+      <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Objetivos 2027" />
 
       <Objetivos2027 Cartao={Cartao} />
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, marginBottom: 18 }}>
-        {PROJETOS_2027_2028.map((p) => {
-          const Icone = ICONE_TIPO[p.tipo] || Sparkles;
-          const cor = COR_TIPO[p.tipo] || NAVY;
-          return (
-            <div key={p.nome} style={{ background: "#FFFFFF", border: "1px solid #E3E6EC", borderRadius: 14, padding: 16, display: "flex", flexDirection: "column", gap: 10, boxShadow: "0 8px 24px -18px rgba(11,37,69,0.25)" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <span style={{ width: 36, height: 36, borderRadius: 10, background: `${cor}14`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <Icone size={18} color={cor} />
-                </span>
-                <span style={{ fontFamily: mono, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.06em", color: cor }}>{p.tipo}</span>
-              </div>
-              <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 16.5, color: NAVY, lineHeight: 1.25 }}>{p.nome}</div>
-              {/* Só mostra o período quando já está definido; liderança e receita ficam fora por enquanto */}
-              {p.periodo && (
-                <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, color: CINZA, marginTop: "auto", paddingTop: 10, borderTop: "1px solid #F1F3F7" }}>
-                  <CalendarDays size={13} color={cor} />
-                  <span style={{ fontFamily: mono, fontSize: 11, color: TINTA }}>{p.periodo}</span>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
 
       <Cartao icone={CalendarDays} titulo="Calendário 2027" subtitulo="O que já está previsto mês a mês. Meses em branco estão livres para novos projetos." cor={NAVY} style={{ marginBottom: 18 }}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 12, fontSize: 11.5, color: CINZA }}>
@@ -391,7 +364,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 18 }}>
         <Cartao icone={Building2} titulo="Possíveis associados" subtitulo="Negociações em andamento no HubSpot." cor={NAVY_2}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 8 }}>
             {POSSIVEIS_ASSOCIADOS.map((a) => {
               const n = negocio(a.empresaPlataforma);
               return (
@@ -405,22 +378,6 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                     {n?.data && n.data >= hojeStr && <div style={{ fontFamily: mono, fontSize: 10.5, color: CINZA }}>previsão {n.data.split("-").reverse().join("/")}</div>}
                   </div>
                   {a.valor ? <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: VERDE }}>{a.valor}</span> : a.valorConfirmar ? <ADefinir texto="valor a confirmar" /> : n ? <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: VERDE }}>{n.valor || "sem valor"}</span> : <ADefinir texto="sem negócio no HubSpot" />}
-                </div>
-              );
-            })}
-          </div>
-        </Cartao>
-
-        <Cartao icone={TrendingUp} titulo="Cenários financeiros 2027" subtitulo="Receita prevista por cenário. Valores em preparação." cor={VERDE}>
-          <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 150 }}>
-            {CENARIOS_2027.map((c, i) => {
-              const altura = [55, 80, 110][i];
-              const cor = ["#8992A6", NAVY_2, VERDE][i];
-              return (
-                <div key={c.id} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                  <ADefinir />
-                  <div style={{ width: "100%", height: altura, borderRadius: "10px 10px 4px 4px", background: `repeating-linear-gradient(135deg, ${cor}26 0 8px, ${cor}14 8px 16px)`, border: `1.5px dashed ${cor}` }} />
-                  <span style={{ fontWeight: 600, fontSize: 13, color: TINTA }}>{c.nome}</span>
                 </div>
               );
             })}
