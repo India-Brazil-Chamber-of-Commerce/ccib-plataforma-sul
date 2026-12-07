@@ -97,7 +97,7 @@ export default function Comparativo2025({ Cartao, saidas2026 = [] }) {
           chip={<Chip tom="ruim" texto="abaixo da meta" />} />
         <Par icone={Briefcase} span={2} titulo="Faturamento de serviços" v2025={mil(s25)} n2025={`${pct(R.servicosAbaixoDoPlanejado)} vs. planejado`} v2026={mil(s26)} n2026="missões, patrocínio e serviços"
           chip={<Chip tom="bom" texto={`+${pct((s26 - s25) / s25)}`} />} />
-        <Par icone={CalendarDays} span={3} titulo="Eventos organizados e com participação ativa" v2025={R.eventos} n2025={R.eventosDetalhe} v2026={eventos26} n2026={`${EVENTOS_ORGANIZADOS_2026.length} organizados + ${EVENTOS_PARTICIPACAO_2026.length} com participação ativa`}
+        <Par icone={CalendarDays} span={3} titulo="Eventos" v2025={R.eventos} n2025={R.eventosDetalhe} v2026={eventos26} n2026={`${EVENTOS_ORGANIZADOS_2026.length} organizados + ${EVENTOS_PARTICIPACAO_2026.length} com participação ativa`}
           chip={<Chip tom="neutro" texto="mesmo volume" />} />
         <Par icone={UserMinus} span={3} titulo="Saídas de associados" v2025={R.saidas.length} n2025={R.saidas.join(", ")} v2026={saidas2026.length} n2026={saidas2026.join(", ")}
           chip={<Chip tom={saidas2026.length > R.saidas.length ? "ruim" : "bom"} texto={`${saidas2026.length - R.saidas.length >= 0 ? "+" : ""}${saidas2026.length - R.saidas.length}`} />} />
