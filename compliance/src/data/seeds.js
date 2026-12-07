@@ -359,6 +359,26 @@ export const AJUSTES_DADOS = [
       };
     },
   },
+  {
+    id: "2026-12-07-jornada-horario",
+    // Jornada do Compliance como treinamento de toda a equipe: 28/10/2026, das 08:30 às 10:00 (1h30)
+    aplicar: (d) => {
+      const lista = d.treinamentos || [];
+      const linha = {
+        data: "2026-10-28",
+        treinamento: "Jornada do Compliance: Ética na Era da Inteligência Artificial",
+        participantes: "Toda a equipe",
+        duracao: "1h30",
+        observacoes: "Das 08:30 às 10:00, on-line. Treinamento anual de integridade 2026",
+      };
+      const eJornada = (t) => t.data === "2026-10-28" && /jornada do compliance/i.test(t.treinamento || "");
+      return {
+        treinamentos: lista.some(eJornada)
+          ? lista.map((t) => (eJornada(t) ? { ...t, ...linha } : t))
+          : [...lista, { id: "t-2026-10-28-jornada", ...linha }],
+      };
+    },
+  },
 ];
 
 export function aplicarAjustesDados(dados) {
