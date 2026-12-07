@@ -295,6 +295,21 @@ export const AJUSTES_DADOS = [
         .map((a) => (temNome(a.titulo, "treinamento") && temNome(a.titulo, "fernanda") ? { ...a, feito: true } : a)),
     }),
   },
+  {
+    id: "2026-12-07-registro-treinamento-fernanda",
+    // Registra na planilha o treinamento concluído pela Fernanda (26/11/2026, às 15h)
+    aplicar: (d) => {
+      const lista = d.treinamentos || [];
+      const jaExiste = lista.some((t) => t.data === "2026-11-26" && temNome(t.participantes, "fernanda"));
+      if (jaExiste) return {};
+      return {
+        treinamentos: [
+          ...lista,
+          { id: "t-2026-11-26-fernanda", data: "2026-11-26", treinamento: "Treinamento de compliance", participantes: "Fernanda", duracao: "", observacoes: "Realizado às 15h" },
+        ],
+      };
+    },
+  },
 ];
 
 export function aplicarAjustesDados(dados) {
