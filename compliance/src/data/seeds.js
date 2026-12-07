@@ -12,7 +12,6 @@ export const SEED_ACOES = [
   { id: id("a"), titulo: "Revisão de processos de due diligence de integridade", detalhe: "", feito: true },
   { id: id("a"), titulo: "Código de Ética com características indianas", detalhe: "Fase de captação", feito: false },
   { id: id("a"), titulo: "Jornada de Compliance", detalhe: "Novembro", feito: false },
-  { id: id("a"), titulo: "Treinamento Luiza", detalhe: "", feito: false },
   { id: id("a"), titulo: "Finalização e organização da plataforma de compliance", detalhe: "", feito: false },
 ];
 
@@ -38,7 +37,7 @@ export const SEED_TREINAMENTOS_ANUAIS = [
   { id: "anual-2026", ano: "2026", status: "Pendente", nota: "a agendar" },
 ];
 
-export const SEED_TREINAMENTOS_PENDENTES = [{ id: id("tp"), nome: "Luiza" }];
+export const SEED_TREINAMENTOS_PENDENTES = [];
 
 export const SEED_TREINAMENTOS = [
   { id: id("t"), data: "2026-07-13", treinamento: "Onboarding CCIB", participantes: "Isabella Cavalcante", duracao: "40 min", observacoes: "" },
@@ -127,6 +126,7 @@ export const SEEDS = {
   eventosFuturos: SEED_EVENTOS_FUTUROS,
   eventosPassados: SEED_EVENTOS_PASSADOS,
   duvidas: [],
+  ajustes: [],
   projetos: [
     {
       id: "pj-seed-codigo-etica-india",
@@ -278,6 +278,35 @@ export function aplicarAjustesProjetos(projetos = []) {
     lista = atual ? lista.map((p) => (p.id === ajuste.projetoId ? novo : p)) : [novo, ...lista];
   });
   return { lista, mudou };
+}
+
+// Ajustes pontuais nos dados salvos, pedidos à equipe técnica. Cada um roda uma única vez
+// (o id fica gravado em "ajustes") e mexe só nos itens citados.
+const temNome = (texto, nome) => new RegExp(`\\b${nome}\\b`, "i").test(texto || "");
+
+export const AJUSTES_DADOS = [
+  {
+    id: "2026-12-07-treinamentos-fernanda-luiza",
+    // Fernanda concluiu o treinamento; Luiza sai do controle de pendências
+    aplicar: (d) => ({
+      treinamentosPendentes: (d.treinamentosPendentes || []).filter((p) => !temNome(p.nome, "fernanda") && !temNome(p.nome, "luiza")),
+      acoes: (d.acoes || [])
+        .filter((a) => !(temNome(a.titulo, "treinamento") && temNome(a.titulo, "luiza")))
+        .map((a) => (temNome(a.titulo, "treinamento") && temNome(a.titulo, "fernanda") ? { ...a, feito: true } : a)),
+    }),
+  },
+];
+
+export function aplicarAjustesDados(dados) {
+  const feitos = new Set(dados.ajustes || []);
+  const mudancas = {};
+  AJUSTES_DADOS.forEach((aj) => {
+    if (feitos.has(aj.id)) return;
+    Object.assign(mudancas, aj.aplicar({ ...dados, ...mudancas }));
+    feitos.add(aj.id);
+  });
+  if (Object.keys(mudancas).length === 0) return null;
+  return { ...mudancas, ajustes: [...feitos] };
 }
 
 // "18/11/2026" ou "2026-11-18" vira "2026-11-18"; qualquer outro texto ("Novembro/2026") não é data exata
