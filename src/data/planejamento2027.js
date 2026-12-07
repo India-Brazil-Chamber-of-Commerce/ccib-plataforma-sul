@@ -133,7 +133,7 @@ export const METAS_2026 = [
     demanda: "Presença de associados com conexões com a Índia e de parceiros institucionais nos eventos, para atrair prospects e captar recursos. Webinars setoriais organizados com a DIM.",
     prazo: "Nov/26",
     responsavel: "Gustavo / Silvia",
-    resultado: "2 FNIs (RS e SC), Roadshow FIEP e mais 4 eventos organizados (Anoushka Shankar, Happy Hour C-DAC, Webinar Martha Becker e Jornada do Compliance)",
+    resultado: "7 eventos: os 6 organizados pela Regional (FNI RS, FNI SC, Anoushka Shankar, Happy Hour C-DAC, Webinar Martha Becker e Jornada do Compliance) + Roadshow FIEP",
     alvo: 4,
     realizado: 7,
     unidade: "eventos",

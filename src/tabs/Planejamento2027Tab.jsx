@@ -90,7 +90,7 @@ const SITUACAO = {
 function MetasAno({ metas }) {
   const atingidas = metas.filter((m) => m.situacao === "atingida" || m.situacao === "superada").length;
   return (
-    <Cartao icone={Goal} titulo="Metas Gerais 2026" subtitulo={`${atingidas} de ${metas.length} metas concluídas até agora.`} cor={VERDE} style={{ marginBottom: 18 }}>
+    <Cartao icone={Goal} titulo="Metas Gerais 2026" subtitulo={`${atingidas} de ${metas.length} metas concluídas com sucesso${metas.some((m) => m.situacao === "parcial") ? `, ${metas.filter((m) => m.situacao === "parcial").length} parcialmente atingida` : ""}.`} cor={VERDE} style={{ marginBottom: 18 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 12 }}>
         {metas.map((m) => {
           const st = SITUACAO[m.situacao] || SITUACAO.confirmar;
@@ -224,7 +224,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
             })}
           </div>
           <div style={{ fontFamily: mono, fontSize: 10.5, color: "#7A869C", marginTop: 12 }}>
-            Reuniões comerciais: agendas do Outlook (Bianca até 02/12/2026; Gustavo de janeiro a abril). Valores financeiros em preparação.
+            Reuniões comerciais: agendas do Outlook (Bianca até 02/12/2026; Gustavo de janeiro a abril). Financeiro: planilha de Análise Financeira 2026 da Regional Sul.
           </div>
         </div>
       </div>
@@ -249,6 +249,11 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       <MetasAno metas={metas} />
 
       <IndicadorComercial meetings={meetings} />
+      <div style={{ margin: "-8px 0 18px", fontSize: 12, color: "#566175", lineHeight: 1.5, background: "#F7F8FB", border: "1px solid #EEF1F5", borderRadius: 10, padding: "10px 14px" }}>
+        <b style={{ color: NAVY }}>Como ler os números de eventos.</b> Os {"eventos externos na agenda"} do indicador incluem todos os eventos de que a equipe participou no ano.
+        Desses, {EVENTOS_ORGANIZADOS_2026.length} foram organizados pela Regional e {EVENTOS_PARTICIPACAO_2026.length} tiveram participação ativa (detalhados mais abaixo).
+        A meta de eventos conta 7: os {EVENTOS_ORGANIZADOS_2026.length} eventos organizados + o Roadshow FIEP.
+      </div>
 
       <Financeiro2026 Cartao={Cartao} metaRealista={437473} />
 

@@ -87,7 +87,7 @@ export default function IndicadorComercial({ meetings, ano = 2026 }) {
 
   const kpis = [
     { label: "Reuniões comerciais realizadas", valor: totalReunioes, cor: COR_REUNIAO },
-    { label: "Eventos externos", valor: totalEventos, cor: COR_EVENTO },
+    { label: "Eventos externos na agenda", valor: totalEventos, cor: COR_EVENTO },
     { label: "Média de reuniões por mês ativo", valor: (totalReunioes / mesesAtivos).toFixed(1).replace(".", ","), cor: "#0E7C3A" },
     { label: "Com o Gustavo", valor: realizadas.length ? `${Math.round((comGustavo / realizadas.length) * 100)}%` : "0%", cor: "#566175" },
   ];
@@ -122,7 +122,7 @@ export default function IndicadorComercial({ meetings, ano = 2026 }) {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 8, fontSize: 11.5, color: "#566175" }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 2, background: COR_REUNIAO }} /> Reuniões com empresas e instituições</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 2, background: COR_REUNIAO }} /> Reuniões comerciais</span>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 2, background: COR_EVENTO }} /> Eventos</span>
           </div>
 
