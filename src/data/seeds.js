@@ -728,7 +728,7 @@ export const NEGOCIOS_HUBSPOT = [
   { empresa: "Neoking Foods", situacao: "perdido", etapa: "Negócio perdido", valor: "US$ 2.100", data: "2026-11-24", anterior: { data: ["2026-11-13"], situacao: ["negociacao"], etapa: ["Proposta Enviada / Em negociação"] } },
   { empresa: "SoftExpert", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 2.100", data: "2027-01-29", anterior: { etapa: ["Proposta Enviada / Em negociação"], data: ["2026-11-27"] } },
   { empresa: "TsuruTrading", situacao: "perdido", etapa: "Negócio perdido", valor: "US$ 4.020", data: "2026-11-24", anterior: { data: ["2026-11-27"], situacao: ["negociacao"], etapa: ["Proposta Enviada / Em negociação"] } },
-  { empresa: "Vada Agro", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação", valor: "US$ 2.100", data: "2026-10-31" },
+  { empresa: "Vada Agro", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 2.100", data: "2027-01-30", anterior: { etapa: ["Proposta Enviada / Em negociação"], data: ["2026-10-31"] } },
   { empresa: "Ss Inov", situacao: "perdido", etapa: "Negócio perdido", valor: "US$ 2.100", data: "2026-11-24", anterior: { data: ["2026-11-30"], situacao: ["negociacao"], etapa: ["Proposta Enviada / Em negociação"] } },
   { empresa: "Zoho", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 2.500", data: "2026-12-11" },
   { empresa: "Blue Forest", situacao: "negociacao", etapa: "Proposta Aceita (serviços)", valor: "US$ 800", data: "2026-12-11", anterior: { etapa: ["Proposta Enviada (serviços)"] } },
