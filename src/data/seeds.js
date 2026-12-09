@@ -372,6 +372,7 @@ export const NOMES_HUBSPOT_PROSPECCAO = [
   "Ss Inov",
   "Nano Feed",
   "2K Cosmetics",
+  "Oneway",
 ];
 
 export const ESTADOS_CONHECIDOS = {
@@ -406,6 +407,7 @@ export const ESTADOS_CONHECIDOS = {
   "SoftExpert": "SC",
   "TsuruTrading": "SP",
   "Ss Inov": "PR",
+  "Oneway": "PR",
 };
 
 export const FORCE_MEMBER_UPDATES = {
