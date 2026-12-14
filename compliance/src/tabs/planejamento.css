@@ -82,7 +82,7 @@
 .pl-imgs img{ width:110px; aspect-ratio:1; object-fit:cover; object-position:top; border-radius:8px; box-shadow:0 6px 16px rgba(11,30,61,0.18); }
 
 /* Números */
-.pl-numeros{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+.pl-numeros{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
 .pl-numero{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 24px 22px; display:flex; flex-direction:column; gap:8px; color:var(--ink-600); box-shadow:var(--shadow); position:relative; overflow:hidden; }
 .pl-numero::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:linear-gradient(90deg, var(--gold-500), var(--gold-300)); }
 .pl-numero svg{ color:var(--gold-500); }
