@@ -34,9 +34,9 @@ const CEN = C.cenarios.map((c, i) => {
   const serv = C.componentes.filter((k) => k.grupo === "serv").reduce((s, k) => s + k.valores[i], 0);
   const pessoas = C.missoes.reduce((s, m) => s + m.pessoas[i], 0);
   const missoesUsd = pessoas * C.precoMissaoUsd;
-  const missoesBrl = Math.round(missoesUsd * C.cambio);
   const subtotal = assoc + serv;
-  const total = subtotal + missoesBrl;
+  const total = C.totais ? C.totais[i] : subtotal + Math.round(missoesUsd * C.cambio);
+  const missoesBrl = total - subtotal;
   return { ...c, i, assoc, serv, subtotal, pessoas, missoesUsd, missoesBrl, total, variacao: (total - H26.total) / H26.total };
 });
 
@@ -176,7 +176,7 @@ function Tabelas() {
                   {CEN.map((c) => <td key={c.id} style={{ ...td, fontWeight: 600 }}>{usd(c.missoesUsd)}</td>)}
                 </tr>
                 <tr>
-                  <td style={{ ...tdNome, color: CINZA }}>Em R$ (câmbio {C.cambio.toLocaleString("pt-BR", { minimumFractionDigits: 2 })})</td>
+                  <td style={{ ...tdNome, color: CINZA }}>Em R$</td>
                   {CEN.map((c) => <td key={c.id} style={{ ...td, color: CINZA }}>{num(c.missoesBrl)}</td>)}
                 </tr>
               </tbody>

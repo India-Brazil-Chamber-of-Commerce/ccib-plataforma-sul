@@ -243,9 +243,11 @@ export const IMPACTO_FATURAMENTO = {
 };
 
 // Cenários financeiros 2027 (enviados pela Bianca em 14/12/2026). Faturamento sem considerar repasses. Valores em R$, missões em USD.
-// Ordem fixa: Realista, Neutro, Otimista. O total em R$ é calculado no componente (subtotal + missões convertidas pelo câmbio).
+// Ordem fixa: Realista, Neutro, Otimista.
 export const CENARIOS_FINANCEIROS_2027 = {
   cambio: 5.45, // R$ por dólar
+  // Totais consolidados informados pela Bianca (confirmados em 14/12/2026); a parcela de missões em R$ é total menos subtotal.
+  totais: [372778, 468429, 567224],
   precoMissaoUsd: 1300, // por pessoa
   cenarios: [
     { id: "realista", nome: "Realista", saidas: 0.2 },
