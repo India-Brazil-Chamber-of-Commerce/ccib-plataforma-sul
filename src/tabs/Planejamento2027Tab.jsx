@@ -13,6 +13,7 @@ import IndicadorComercial, { listaComercial, hojeIso } from "../components/Indic
 import Financeiro2026 from "../components/Financeiro2026";
 import Comparativo2025 from "../components/Comparativo2025";
 import { Balanco2026, Objetivos2027 } from "../components/ObjetivosInstitucionais";
+import CenariosFinanceiros2027 from "../components/CenariosFinanceiros2027";
 
 const NAVY = "#0B2545";
 const NAVY_2 = "#13315C";
@@ -306,6 +307,8 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Objetivos 2027" />
 
       <Objetivos2027 Cartao={Cartao} />
+
+      <CenariosFinanceiros2027 Cartao={Cartao} />
 
       <Cartao icone={CalendarDays} titulo="Calendário 2027" subtitulo="O que já está previsto mês a mês. Meses em branco estão livres para novos projetos." cor={NAVY} style={{ marginBottom: 18 }}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 12, fontSize: 11.5, color: CINZA }}>

@@ -241,3 +241,42 @@ export const IMPACTO_FATURAMENTO = {
     { nome: "Zoho", valor: 13750, status: "negociando" },
   ],
 };
+
+// Cenários financeiros 2027 (enviados pela Bianca em 14/12/2026). Faturamento sem considerar repasses. Valores em R$, missões em USD.
+// Ordem fixa: Realista, Neutro, Otimista. O total em R$ é calculado no componente (subtotal + missões convertidas pelo câmbio).
+export const CENARIOS_FINANCEIROS_2027 = {
+  cambio: 5.45, // R$ por dólar
+  precoMissaoUsd: 1300, // por pessoa
+  cenarios: [
+    { id: "realista", nome: "Realista", saidas: 0.2 },
+    { id: "neutro", nome: "Neutro", saidas: 0.12 },
+    { id: "otimista", nome: "Otimista", saidas: 0.05 },
+  ],
+  // grupo "assoc" = associações; "serv" = patrocínios e serviços (mesma divisão do histórico 2025 e 2026)
+  componentes: [
+    { nome: "Base de associações 2026, descontando saídas (20% / 12% / 5%)", grupo: "assoc", valores: [228513, 251364, 271359] },
+    { nome: "Renovação Potencial", grupo: "assoc", valores: [26315, 26315, 26315] },
+    { nome: "Zoho + Nano Feed", grupo: "assoc", valores: [36750, 36750, 36750] },
+    { nome: "Metal Carbon Hub", grupo: "assoc", valores: [0, 11500, 23000] },
+    { nome: "Demais negociações", grupo: "assoc", valores: [11500, 23000, 34500] },
+    { nome: "Novas associações fora do pipeline", grupo: "assoc", valores: [0, 11500, 23000] },
+    { nome: "Patrocínios e serviços", grupo: "serv", valores: [20000, 37000, 60000] },
+  ],
+  missoes: [
+    { nome: "Gov SC / NIDEC (abril)", pessoas: [4, 5, 6] },
+    { nome: "India Soft", pessoas: [1, 2, 3] },
+    { nome: "IPHEX / India Health", pessoas: [2, 3, 4] },
+  ],
+  premissas: [
+    "Câmbio de referência: R$ 5,45 por dólar.",
+    "Missões cobradas em dólar: USD 1.300 por pessoa.",
+    "Número de associados mantido, com reposição das saídas por novas associações.",
+    "Faturamento sem considerar repasses.",
+  ],
+  mensagens: [
+    { cenario: "neutro", texto: "O crescimento do cenário Neutro vem de negócios já encaminhados: Potencial, Zoho e Nano Feed somam {encaminhados}." },
+    { cenario: "realista", texto: "O cenário Realista mantém o faturamento de 2026, mesmo com saída de 20% da base e sem associações de ticket alto." },
+    { cenario: "otimista", texto: "O cenário Otimista depende de fechar novas associações e de patrocínios para os eventos de 2027." },
+  ],
+  potencialAdicional: "Piloto Intelltech (modelo por performance), ainda sem valor.",
+};
