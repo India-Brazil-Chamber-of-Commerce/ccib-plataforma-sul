@@ -3,7 +3,7 @@ import {
   CircleCheck, CircleDot, Sparkles, BookOpen, MonitorSmartphone, SearchCheck, CalendarHeart, Globe2,
   Newspaper, Megaphone, FileCheck2, GraduationCap, ShieldCheck, Award, Handshake, BadgeCheck, ArrowDown,
   Users, FileText, CalendarDays, Rocket, Scale, Gift, Landmark, FolderKanban, MessageCircleQuestion,
-  ShieldAlert, Mic, Building2, Brain,
+  ShieldAlert, Mic, Building2, Brain, Lock, Zap, Lightbulb, Target, Eye,
 } from "lucide-react";
 import "./planejamento.css";
 
@@ -12,6 +12,7 @@ import "./planejamento.css";
 
 const SECOES = [
   { id: "pl-abertura", titulo: "Abertura" },
+  { id: "pl-identidade", titulo: "Missão, visão e valores" },
   { id: "pl-porque", titulo: "Por que compliance" },
   { id: "pl-metas", titulo: "Metas 2026" },
   { id: "pl-entregas", titulo: "Entregas 2026" },
@@ -165,6 +166,18 @@ function VisualEntrega({ visual, titulo }) {
   return null;
 }
 
+// Missão, visão e valores oficiais da CCIB (Código de Conduta Ética, item 3)
+const MISSAO = "Atuar de acordo com a Visão e os Valores da instituição, gerando oportunidades e promovendo negócios para nossos associados, contribuindo para o fortalecimento da relação comercial e cultural entre Índia e Brasil.";
+const VISAO = "Ser referência no fomento das relações comerciais e culturais entre Brasil e Índia por meio de produtos e serviços diferenciados e inovadores.";
+const VALORES = [
+  [Award, "Excelência"],
+  [ShieldCheck, "Integridade"],
+  [Lock, "Segurança"],
+  [Zap, "Dinamismo"],
+  [Lightbulb, "Inovação"],
+  [Rocket, "Proatividade"],
+];
+
 // Por que a Câmara precisa de um programa de compliance
 const PORQUES = [
   { icone: ShieldCheck, titulo: "Protege a reputação e a continuidade", texto: "Compliance não é custo nem formalidade: é o que protege a imagem da Câmara e a perenidade das suas atividades." },
@@ -291,9 +304,36 @@ export default function PlanejamentoTab({ db }) {
         </Revela>
       </div>
 
+      {/* Missão, visão e valores */}
+      <div id="pl-identidade" className="pl-sec">
+        <SecaoTitulo kicker="01 · Identidade" titulo="Missão, visão e valores da CCIB" sub="O ponto de partida do nosso programa de compliance." />
+        <div className="pl-mv">
+          <Revela className="pl-mv-card">
+            <span className="pl-mv-ic"><Target size={24} /></span>
+            <span className="pl-mv-rotulo">Missão</span>
+            <p>{MISSAO}</p>
+          </Revela>
+          <Revela atraso={120} className="pl-mv-card">
+            <span className="pl-mv-ic"><Eye size={24} /></span>
+            <span className="pl-mv-rotulo">Visão</span>
+            <p>{VISAO}</p>
+          </Revela>
+        </div>
+        <Revela className="pl-valores-cab"><span className="pl-mv-rotulo">Valores</span></Revela>
+        <div className="pl-valores">
+          {VALORES.map(([I, nome], i) => (
+            <Revela key={nome} atraso={i * 80} className="pl-valor">
+              <I size={22} />
+              <strong>{nome}</strong>
+            </Revela>
+          ))}
+        </div>
+        <Revela className="pl-fonte">Fonte: Código de Conduta Ética da CCIB.</Revela>
+      </div>
+
       {/* Por que compliance */}
       <div id="pl-porque" className="pl-sec">
-        <SecaoTitulo kicker="01 · Propósito" titulo="Por que é importante ter um compliance?" sub="Mais do que cumprir regras: é o que sustenta a confiança na Câmara e nas relações entre a Índia e o Brasil." />
+        <SecaoTitulo kicker="02 · Propósito" titulo="Por que é importante ter um compliance?" sub="Mais do que cumprir regras: é o que sustenta a confiança na Câmara e nas relações entre a Índia e o Brasil." />
         <div className="pl-porques">
           {PORQUES.map((p, i) => (
             <Revela key={p.titulo} atraso={(i % 3) * 90} className="pl-porque">
@@ -312,7 +352,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* Metas 2026 */}
       <div id="pl-metas" className="pl-sec">
-        <SecaoTitulo kicker="02 · Metas 2026" titulo="O que prometemos e o que entregamos" />
+        <SecaoTitulo kicker="03 · Metas 2026" titulo="O que prometemos e o que entregamos" />
         <Revela className="pl-placar">
           <div><strong><Contador valor={cumpridas} /></strong><span>de {METAS_2026.length} metas cumpridas</span></div>
           <div className="pl-placar-barra">
@@ -337,7 +377,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* Entregas */}
       <div id="pl-entregas" className="pl-sec pl-creme">
-        <SecaoTitulo kicker="03 · Retrospectiva" titulo="Principais entregas de 2026" sub="Um ano importante em termos de cultura para a instituição." />
+        <SecaoTitulo kicker="04 · Retrospectiva" titulo="Principais entregas de 2026" sub="Um ano importante em termos de cultura para a instituição." />
         <div className="pl-historias">
           {ENTREGAS.map((e, i) => (
             <Revela key={e.titulo} className={`pl-historia${i % 2 ? " invertida" : ""}`}>
@@ -366,7 +406,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* Números */}
       <div id="pl-numeros" className="pl-sec pl-escuro">
-        <SecaoTitulo kicker="04 · Transparência" titulo="2026 em números" sub="Números calculados a partir dos registros desta plataforma, sempre atualizados." />
+        <SecaoTitulo kicker="05 · Transparência" titulo="2026 em números" sub="Números calculados a partir dos registros desta plataforma, sempre atualizados." />
         <div className="pl-numeros">
           {numeros.map((n, i) => (
             <Revela key={n.rotulo} atraso={i * 80} className="pl-numero">
@@ -380,7 +420,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* 2027 */}
       <div id="pl-2027" className="pl-sec">
-        <SecaoTitulo kicker="05 · 2027" titulo="Próximos passos: consolidação e aprimoramento" sub="Os pontos a serem trabalhados ao longo de 2027." />
+        <SecaoTitulo kicker="06 · 2027" titulo="Próximos passos: consolidação e aprimoramento" sub="Os pontos a serem trabalhados ao longo de 2027." />
         <div className="pl-passos">
           {PASSOS_2027.map((p, i) => (
             <Revela key={p.titulo} atraso={(i % 2) * 90} className="pl-passo">

@@ -43,6 +43,22 @@
 .pl-escuro{ }
 .pl-sec + .pl-sec{ border-top:1px solid var(--line); }
 
+/* Missão, visão e valores */
+.pl-mv{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; }
+.pl-mv-card{ position:relative; background:#fff; border:1px solid var(--line); border-radius:20px; padding:30px 30px 32px; box-shadow:var(--shadow); overflow:hidden; }
+.pl-mv-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg, var(--gold-500), var(--gold-300)); }
+.pl-mv-ic{ width:50px; height:50px; border-radius:14px; background:var(--navy-900); color:var(--gold-300); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.pl-mv-rotulo{ display:block; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+.pl-mv-card p{ font-family:'Fraunces',serif; font-size:21px; line-height:1.45; color:var(--navy-900); margin:0; }
+.pl-valores-cab{ margin:30px 0 12px; }
+.pl-valores{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:12px; }
+.pl-valor{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 12px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; box-shadow:var(--shadow); }
+.pl-valor svg{ color:var(--gold-500); }
+.pl-valor strong{ font-family:'Fraunces',serif; font-size:17px; color:var(--navy-900); }
+.pl-fonte{ margin-top:14px; font-size:12px; color:var(--ink-400); font-style:italic; }
+@media (max-width:1000px){ .pl-mv{ grid-template-columns:minmax(0,1fr); } .pl-valores{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+@media (max-width:600px){ .pl-mv-card p{ font-size:18px; } .pl-valores{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+
 /* Por que compliance */
 .pl-porques{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
 .pl-porque{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
