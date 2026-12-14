@@ -224,3 +224,9 @@
   .pl-entrega.com-img{ flex-direction:column; }
   .pl-imgs{ flex-direction:row; }
 }
+
+/* Textos justificados em toda a página (títulos e elementos centralizados ficam como estão) */
+.pl p, .pl li, .pl-meta span, .pl-numero span{ text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto; }
+.pl li{ text-align:justify; }
+.pl-fim blockquote, .pl-vis-capa span, .pl-valor strong, .pl-porque-frase p{ text-align:center; hyphens:manual; }
+.pl-porque-frase p{ text-align:left; }
