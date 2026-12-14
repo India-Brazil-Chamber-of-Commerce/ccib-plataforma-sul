@@ -36,15 +36,15 @@ function Par({ icone: Icone, titulo, v2025, n2025, v2026, n2026, chip, span }) {
         {chip}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 8 }}>
-        <div style={{ background: "#F5F7FA", borderRadius: 10, padding: "8px 10px", minWidth: 0 }}>
+        <div style={{ background: "#F5F7FA", borderRadius: 10, padding: "8px 10px", minWidth: 0, containerType: "inline-size" }}>
           <div style={{ fontFamily: mono, fontSize: 10, color: CLARO }}>2025</div>
-          <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 19, color: CINZA, whiteSpace: "nowrap" }}>{v2025}</div>
+          <div style={{ fontFamily: serif, fontWeight: 600, fontSize: "clamp(13px, 15cqi, 19px)", color: CINZA, whiteSpace: "nowrap" }}>{v2025}</div>
           {n2025 && <div style={{ fontSize: 11, color: CLARO, lineHeight: 1.35 }}>{n2025}</div>}
         </div>
         <ArrowRight size={16} color="#A3ABBB" />
-        <div style={{ background: "#EEF3FA", border: "1px solid #D5E0EE", borderRadius: 10, padding: "8px 10px", minWidth: 0 }}>
+        <div style={{ background: "#EEF3FA", border: "1px solid #D5E0EE", borderRadius: 10, padding: "8px 10px", minWidth: 0, containerType: "inline-size" }}>
           <div style={{ fontFamily: mono, fontSize: 10, color: NEUTRO, fontWeight: 600 }}>2026</div>
-          <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 19, color: NAVY, whiteSpace: "nowrap" }}>{v2026}</div>
+          <div style={{ fontFamily: serif, fontWeight: 600, fontSize: "clamp(13px, 15cqi, 19px)", color: NAVY, whiteSpace: "nowrap" }}>{v2026}</div>
           {n2026 && <div style={{ fontSize: 11, color: CINZA, lineHeight: 1.35 }}>{n2026}</div>}
         </div>
       </div>
