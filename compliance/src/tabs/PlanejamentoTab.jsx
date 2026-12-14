@@ -3,7 +3,7 @@ import {
   CircleCheck, CircleDot, Sparkles, BookOpen, MonitorSmartphone, SearchCheck, CalendarHeart, Globe2,
   Newspaper, Megaphone, FileCheck2, GraduationCap, ShieldCheck, Award, Handshake, BadgeCheck, ArrowDown,
   Users, FileText, CalendarDays, Rocket, Scale, Gift, Landmark, FolderKanban, MessageCircleQuestion,
-  ShieldAlert, Mic, Building2, Brain, Lock, Zap, Lightbulb, Target, Eye,
+  ShieldAlert, Mic, Building2, Brain, Lock, Zap, Lightbulb, Target, Eye, ChevronRight,
 } from "lucide-react";
 import "./planejamento.css";
 
@@ -189,18 +189,64 @@ const PORQUES = [
   { icone: Brain, titulo: "Prepara para a IA e as novas tecnologias", texto: "Novas ferramentas trazem ganhos e riscos, como exposição de dados e informações incorretas. Governança permite usá-las com segurança." },
 ];
 
+// Próximos passos de 2027: por que, como e o que se espera de cada um (sem responsáveis, por enquanto)
 const PASSOS_2027 = [
-  { icone: Rocket, titulo: "Lançamento e publicação do Código de Ética", texto: "Evento de lançamento e publicação do Código de Ética com características indianas." },
-  { icone: FileCheck2, titulo: "Revisão das políticas internas", texto: "Revisar e atualizar as políticas do programa de integridade." },
-  { icone: GraduationCap, titulo: "Treinamento com a SG Compliance", texto: "Treinamento com foco em inteligência artificial e novas tecnologias." },
   {
-    icone: SearchCheck, titulo: "Aprimorar a due diligence",
-    texto: "Incluir no processo o print da aba de Notícias do Google sobre a empresa, para que o compliance analise eventuais notícias negativas. Aprimorar o uso da plataforma Journey e dialogar com a SG Compliance sobre melhorias na plataforma.",
+    icone: Rocket, tema: "Ética e cultura", titulo: "Lançamento e publicação do Código de Ética",
+    resumo: "Levar o Código de Ética com características indianas da gaveta para as mãos de associados e parceiros.",
+    porque: "O código foi finalizado em 2026, com 6 de 8 etapas concluídas e editora escolhida.",
+    como: ["Concluir a captação de recursos", "Publicar a edição impressa com a Literíssima", "Organizar o evento de lançamento", "Definir a distribuição dos exemplares"],
+    resultado: "Código publicado e apresentado como marca da integridade da Câmara.",
   },
-  { icone: ShieldCheck, titulo: "Implantação da ISO na CCIB", texto: "Iniciar a implantação da norma ISO no programa de compliance da Câmara." },
-  { icone: Globe2, titulo: "Reorganização do Pacto Global", texto: "Apresentar periodicamente, nas reuniões de compliance, o engajamento da equipe e as reuniões do Pacto de que participou." },
-  { icone: Award, titulo: "Mais iniciativas de reconhecimento", texto: "Reconhecer quem registra reuniões com agentes públicos e quem participa do Pacto Global." },
-  { icone: Megaphone, titulo: "Retomada dos posts de compliance", texto: "Voltar a publicar conteúdos de compliance, reforçando a reputação digital conquistada em 2026." },
+  {
+    icone: FileCheck2, tema: "Governança", titulo: "Revisão das políticas internas",
+    resumo: "Manter as políticas atualizadas com a realidade da Câmara e das novas tecnologias.",
+    porque: "As seis políticas vigentes tiveram a última revisão em 2024.",
+    como: ["Revisar Código de Conduta e políticas de agentes públicos, conflitos, brindes e due diligence", "Incluir orientações sobre IA e novas tecnologias", "Alinhar os valores do Código de Conduta com os do novo Código de Ética", "Publicar as novas versões na plataforma"],
+    resultado: "Políticas revisadas, coerentes entre si e disponíveis a todos em tempo real.",
+  },
+  {
+    icone: GraduationCap, tema: "Capacitação", titulo: "Treinamento com a SG Compliance",
+    resumo: "Treinamento com foco em inteligência artificial e novas tecnologias.",
+    porque: "A Jornada do Compliance 2026 mostrou que a IA já está no dia a dia das empresas, com ou sem regras.",
+    como: ["Definir conteúdo e formato com a SG Compliance", "Envolver toda a equipe", "Registrar na plataforma e emitir certificados"],
+    resultado: "Equipe preparada para usar IA com segurança e responsabilidade.",
+  },
+  {
+    icone: SearchCheck, tema: "Terceiros", titulo: "Aprimorar a due diligence",
+    resumo: "Dar um passo além no processo que se consolidou em 2026.",
+    porque: "A due diligence ficou mais estruturada nas regionais, na matriz e na Índia. Agora é hora de refinar.",
+    como: ["Incluir o print da aba de Notícias do Google sobre a empresa", "Compliance analisa eventuais notícias negativas", "Aprimorar o uso da plataforma Journey", "Dialogar com a SG Compliance sobre melhorias na Journey"],
+    resultado: "Decisões mais seguras sobre associados, fornecedores e parceiros.",
+  },
+  {
+    icone: ShieldCheck, tema: "Certificação", titulo: "Implantação da ISO na CCIB",
+    resumo: "Iniciar a implantação de uma norma ISO no programa de compliance da Câmara.",
+    porque: "Uma norma internacional dá método ao programa e reconhecimento externo.",
+    como: ["Definir a norma (por exemplo, ISO 37001 antissuborno ou ISO 37301 compliance)", "Fazer o diagnóstico do programa atual", "Montar o plano de implantação"],
+    resultado: "Programa de compliance alinhado a padrões internacionais.",
+  },
+  {
+    icone: Globe2, tema: "Sustentabilidade", titulo: "Reorganização do Pacto Global",
+    resumo: "Dar mais ritmo e visibilidade ao trabalho das quatro plataformas.",
+    porque: "O engajamento foi parcial em 2026, com boas expectativas para 2027.",
+    como: ["Apresentar periodicamente, nas reuniões de compliance, o engajamento da equipe", "Mostrar as reuniões do Pacto de que a equipe participou", "Revisar a composição das plataformas"],
+    resultado: "Equipe mais engajada e compromisso com os Dez Princípios mais visível.",
+  },
+  {
+    icone: Award, tema: "Cultura", titulo: "Mais iniciativas de reconhecimento",
+    resumo: "Valorizar quem faz o compliance acontecer no dia a dia.",
+    porque: "Cultura se fortalece quando o comportamento certo é visto e valorizado.",
+    como: ["Reconhecer quem registra reuniões com agentes públicos", "Reconhecer quem participa do Pacto Global", "Divulgar os reconhecimentos para a equipe"],
+    resultado: "Mais registros, mais participação e mais orgulho do programa.",
+  },
+  {
+    icone: Megaphone, tema: "Comunicação", titulo: "Retomada dos posts de compliance",
+    resumo: "Voltar a publicar conteúdos de compliance nos canais da Câmara.",
+    porque: "A reputação digital foi uma das grandes entregas de 2026 e precisa ser mantida.",
+    como: ["Retomar a publicação periódica de posts", "Manter a participação na newsletter", "Aproveitar os temas da Jornada e do Código de Ética"],
+    resultado: "Compliance presente e visível para associados, parceiros e mercado.",
+  },
 ];
 
 // Faz o elemento aparecer quando entra na tela
@@ -421,14 +467,31 @@ export default function PlanejamentoTab({ db }) {
       {/* 2027 */}
       <div id="pl-2027" className="pl-sec">
         <SecaoTitulo kicker="06 · 2027" titulo="Próximos passos: consolidação e aprimoramento" sub="Os pontos a serem trabalhados ao longo de 2027." />
-        <div className="pl-passos">
+        <div className="pl-passos2">
           {PASSOS_2027.map((p, i) => (
-            <Revela key={p.titulo} atraso={(i % 2) * 90} className="pl-passo">
-              <span className="pl-passo-n">{String(i + 1).padStart(2, "0")}</span>
-              <span className="pl-passo-ic"><p.icone size={22} /></span>
-              <div>
+            <Revela key={p.titulo} className="pl-passo2">
+              <div className="pl-passo2-lado">
+                <span className="pl-passo2-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pl-passo2-ic"><p.icone size={24} /></span>
+              </div>
+              <div className="pl-passo2-corpo">
+                <span className="pl-historia-rotulo">{p.tema}</span>
                 <h3>{p.titulo}</h3>
-                <p>{p.texto}</p>
+                <p className="pl-passo2-resumo">{p.resumo}</p>
+                <div className="pl-passo2-grade">
+                  <div className="pl-passo2-bloco porque">
+                    <span>Por quê</span>
+                    <p>{p.porque}</p>
+                  </div>
+                  <div className="pl-passo2-bloco como">
+                    <span>Como</span>
+                    <ul>{p.como.map((c) => <li key={c}><ChevronRight size={14} />{c}</li>)}</ul>
+                  </div>
+                  <div className="pl-passo2-bloco resultado">
+                    <span>Resultado esperado</span>
+                    <p>{p.resultado}</p>
+                  </div>
+                </div>
               </div>
             </Revela>
           ))}
