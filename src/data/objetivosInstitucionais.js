@@ -1,7 +1,7 @@
 // Objetivos institucionais da Regional Sul (relacionamento, eventos, missões e presença regional; sem metas financeiras).
 // Conteúdo aprovado pelo Gustavo (referência visual "Objetivos Regional Sul 2026-2027"), incluído a pedido da Bianca em 07/12/2026.
 // 2026: status "g" (alcançado), "y" (parcialmente alcançado), "r" (não alcançado).
-// 2027: relação "cont" (continuidade), "ret" (retomada), "novo".
+// 2027: relação "cont" (continuidade), "ret" (retomada), "novo". piloto: true = projeto piloto (destaque em laranja).
 // Mapa: [cidade, tipo, lado do rótulo (r, l, a = acima, b = abaixo)]; tipo "cap" = capital de referência.
 export const OBJETIVOS_INSTITUCIONAIS = [
   {
@@ -14,6 +14,11 @@ export const OBJETIVOS_INSTITUCIONAIS = [
     o2027: [
       { nome: "India Soft com pelo menos 2 participantes do Sul", rel: "cont", obs: "A partir de: India Soft. Meta mais exigente para o Sul." },
       { nome: "IPHEX / India Health com foco no setor público", rel: "cont", obs: "A partir de: IPHEX / India Health. Mesmo evento, novo foco." },
+      {
+        nome: "Novo modelo de negócio baseado em performance: piloto com a Intelltech", rel: "novo", piloto: true,
+        obs: "Primeira iniciativa de uma nova fase da Regional Sul, além do modelo tradicional de associação: remuneração por resultados sobre negócios gerados. Foco em mineração, setor em que a Câmara tem ótimo relacionamento com associados e onde há potencial de empresas indianas. Percentual e faturamento a definir.",
+        apoio: ["Diretoria", "Inteligência de Mercado", "Projetos Estratégicos (Parcerias)"],
+      },
     ],
   },
   {

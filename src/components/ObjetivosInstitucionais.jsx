@@ -23,6 +23,7 @@ const REL = {
   ret: { cor: "#7A3FB0", rotulo: "Retomada" },
   novo: { cor: "#8A8C88", rotulo: "Novo" },
 };
+const PILOTO = { cor: "#E0561B", fundo: "#FDEEE6", rotulo: "Projeto piloto" };
 const TERRA = "#E6EAF0";
 
 const contar = (lista, campo, valor) => lista.filter((o) => o[campo] === valor).length;
@@ -176,6 +177,33 @@ export function Balanco2026({ Cartao }) {
   );
 }
 
+const etiqueta = { display: "inline-block", fontSize: 11, fontWeight: 600, borderRadius: 20, padding: "1px 9px" };
+
+// Projeto piloto: ocupa a linha inteira, com borda, fundo e etiqueta próprios em laranja.
+function ItemPiloto({ o }) {
+  return (
+    <li style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "18px 1fr", gap: 10, margin: "14px 0 4px", padding: "14px 16px", background: PILOTO.fundo, border: `1.5px solid ${PILOTO.cor}`, borderRadius: 10 }}>
+      <span style={{ width: 13, height: 13, borderRadius: 3, marginTop: 4, background: PILOTO.cor }} />
+      <div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 5 }}>
+          <span style={{ ...etiqueta, color: CINZA, border: `1.5px dashed ${REL.novo.cor}`, background: "#FFFFFF" }}>{REL.novo.rotulo}</span>
+          <span style={{ ...etiqueta, color: "#FFFFFF", background: PILOTO.cor }}>{PILOTO.rotulo}</span>
+        </div>
+        <div style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.3, color: TINTA }}>{o.nome}</div>
+        {o.obs && <div style={{ fontSize: 13, color: TINTA, opacity: 0.85, marginTop: 4, lineHeight: 1.5 }}>{o.obs}</div>}
+        {o.apoio && (
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 9 }}>
+            <span style={{ fontSize: 11.5, fontWeight: 600, color: CINZA }}>Apoio necessário:</span>
+            {o.apoio.map((a) => (
+              <span key={a} style={{ fontSize: 11.5, fontWeight: 500, color: TINTA, background: "#FFFFFF", border: "1px solid #F1C7B1", borderRadius: 20, padding: "2px 10px" }}>{a}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export function Objetivos2027({ Cartao }) {
   const todos = D.flatMap((d) => d.o2027);
   const c = contar(todos, "rel", "cont"), r = contar(todos, "rel", "ret"), n = contar(todos, "rel", "novo");
@@ -186,10 +214,12 @@ export function Objetivos2027({ Cartao }) {
         numeros={[[c, "continuidade", REL.cont.cor], [r, "retomada", REL.ret.cor], [n, "novos", REL.novo.cor]]}
         linhas={D.map((d) => ({
           nome: d.nome,
-          ladrilhos: d.o2027.map((o) => <Ladrilho key={o.nome} cor={REL[o.rel].cor} tracejado={o.rel === "novo"} titulo={`${o.nome}: ${REL[o.rel].rotulo}`} />),
+          ladrilhos: d.o2027.map((o) => o.piloto
+            ? <Ladrilho key={o.nome} cor={PILOTO.cor} titulo={`${o.nome}: ${REL[o.rel].rotulo}, ${PILOTO.rotulo}`} />
+            : <Ladrilho key={o.nome} cor={REL[o.rel].cor} tracejado={o.rel === "novo"} titulo={`${o.nome}: ${REL[o.rel].rotulo}`} />),
           total: d.o2027.length,
         }))}
-        legenda={[[REL.cont.cor, "Continuidade"], [REL.ret.cor, "Retomada"], [REL.novo.cor, "Novo", "novo"]]}
+        legenda={[[REL.cont.cor, "Continuidade"], [REL.ret.cor, "Retomada"], [REL.novo.cor, "Novo", "novo"], ...(todos.some((o) => o.piloto) ? [[PILOTO.cor, PILOTO.rotulo]] : [])]}
       />
       {D.map((d) => {
         const partes = [];
@@ -202,7 +232,7 @@ export function Objetivos2027({ Cartao }) {
           <Bloco key={d.id} d={d}
             lista={{
               resumo: partes.join(", "),
-              itens: d.o2027.map((o) => (
+              itens: d.o2027.map((o) => o.piloto ? <ItemPiloto key={o.nome} o={o} /> : (
                 <li key={o.nome} style={li}>
                   <span style={{ width: 13, height: 13, borderRadius: 3, marginTop: 4, background: o.rel === "novo" ? "transparent" : REL[o.rel].cor, border: o.rel === "novo" ? `2px dashed ${REL.novo.cor}` : "none" }} />
                   <div>
