@@ -81,7 +81,6 @@ export default function IndicadorComercial({ meetings, ano = 2026, cartao = fals
 
   const totalReunioes = realizadas.filter((i) => i.tipo === "reuniao").length;
   const totalEventos = realizadas.filter((i) => i.tipo === "evento").length;
-  const comGustavo = realizadas.filter((i) => i.gustavo).length;
   const mesesAtivos = porMes.filter((m) => m.itens.some((i) => i.data <= hojeStr)).length || 1;
   const melhor = porMes.reduce((a, b) => (b.reunioes > a.reunioes ? b : a), porMes[0]);
 
@@ -89,7 +88,6 @@ export default function IndicadorComercial({ meetings, ano = 2026, cartao = fals
     { label: "Reuniões comerciais realizadas", valor: totalReunioes, cor: COR_REUNIAO },
     { label: "Eventos externos", valor: totalEventos, cor: COR_EVENTO },
     { label: "Média de reuniões por mês ativo", valor: (totalReunioes / mesesAtivos).toFixed(1).replace(".", ","), cor: "#0E7C3A" },
-    { label: "Com o Gustavo", valor: realizadas.length ? `${Math.round((comGustavo / realizadas.length) * 100)}%` : "0%", cor: "#566175" },
   ];
 
   const sel = mesSel !== null ? porMes[mesSel] : null;
