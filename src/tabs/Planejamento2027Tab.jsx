@@ -58,7 +58,7 @@ function Cartao({ icone: Icone, titulo, subtitulo, cor = NAVY, children, style }
         )}
         <h4 style={{ fontFamily: serif, fontWeight: 600, fontSize: 17, color: NAVY, margin: 0 }}>{titulo}</h4>
       </div>
-      {subtitulo && <p style={{ fontSize: 12.5, color: CINZA, margin: "4px 0 14px 42px" }}>{subtitulo}</p>}
+      {subtitulo && <p style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: CINZA, margin: "4px 0 14px 42px" }}>{subtitulo}</p>}
       {children}
     </section>
   );
@@ -141,7 +141,7 @@ function MetasAno({ metas }) {
                 </div>
               )}
 
-              <div style={{ fontSize: 12.5, color: TINTA, lineHeight: 1.45, borderTop: "1px solid #F1F3F7", paddingTop: 10 }}>
+              <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: TINTA, lineHeight: 1.45, borderTop: "1px solid #F1F3F7", paddingTop: 10 }}>
                 {m.resultado}
                 {m.saidas && m.saidas.length > 0 && (
                   <div style={{ marginTop: 8 }}>
@@ -207,7 +207,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
         <div style={{ position: "relative" }}>
           <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: LARANJA }}>Câmara de Comércio Índia Brasil · Regional Sul</div>
           <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: 38, margin: "8px 0 6px", lineHeight: 1.05 }}>Planejamento 2027</h2>
-          <p style={{ fontSize: 14, color: "#4A5872", margin: 0, maxWidth: 620, lineHeight: 1.55 }}>
+          <p style={{ textAlign: "justify", hyphens: "auto", fontSize: 14, color: "#4A5872", margin: 0, maxWidth: 620, lineHeight: 1.55 }}>
             O balanço do que a Regional Sul entregou em 2026 e os objetivos que vão orientar 2027.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginTop: 22 }}>
@@ -259,7 +259,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                 <div style={{ padding: "9px 12px 11px" }}>
                 {e.data && <span style={{ fontFamily: mono, fontSize: 11.5, color: NAVY, background: "#EEF1F5", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
                 <div style={{ fontSize: 15.5, fontWeight: 600, color: TINTA, lineHeight: 1.3, marginTop: 6 }}>{e.nome}</div>
-                {e.detalhe && <div style={{ fontSize: 13, color: CINZA, marginTop: 3 }}>{e.detalhe}</div>}
+                {e.detalhe && <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 13, color: CINZA, marginTop: 3 }}>{e.detalhe}</div>}
                 </div>
               </div>
             ))}
@@ -278,7 +278,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                 <div style={{ padding: "9px 12px 11px" }}>
                   {e.data && <span style={{ fontFamily: mono, fontSize: 11.5, color: LARANJA, background: "#FBF3EA", borderRadius: 6, padding: "1px 7px" }}>{e.data}</span>}
                   <div style={{ fontSize: 14.5, fontWeight: 600, color: TINTA, lineHeight: 1.3, marginTop: 6 }}>{e.nome}</div>
-                  {e.detalhe && <div style={{ fontSize: 12.5, color: CINZA, marginTop: 2 }}>{e.detalhe}</div>}
+                  {e.detalhe && <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: CINZA, marginTop: 2 }}>{e.detalhe}</div>}
                 </div>
               </div>
             ))}
@@ -295,7 +295,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
                 {m.data && <span style={{ fontFamily: mono, fontSize: 11.5, color: VERDE, background: "#EAF5EE", borderRadius: 6, padding: "1px 7px", whiteSpace: "nowrap" }}>{m.data}</span>}
               </div>
               <div style={{ fontSize: 14.5, fontWeight: 600, color: TINTA, lineHeight: 1.3 }}>{m.nome}</div>
-              {m.detalhe && <div style={{ fontSize: 12.5, color: CINZA }}>{m.detalhe}</div>}
+              {m.detalhe && <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: CINZA }}>{m.detalhe}</div>}
             </div>
           ))}
         </div>

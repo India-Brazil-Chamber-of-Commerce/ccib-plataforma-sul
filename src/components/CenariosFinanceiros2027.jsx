@@ -61,7 +61,7 @@ function Bloco({ icone: Icone, titulo, subtitulo, children, style }) {
         {Icone && <Icone size={15} color={CINZA} />}
         <h5 style={{ fontFamily: serif, fontWeight: 600, fontSize: 15, color: NAVY, margin: 0 }}>{titulo}</h5>
       </div>
-      {subtitulo && <p style={{ fontSize: 12, color: CINZA, margin: "3px 0 0" }}>{subtitulo}</p>}
+      {subtitulo && <p style={{ textAlign: "justify", hyphens: "auto", fontSize: 12, color: CINZA, margin: "3px 0 0" }}>{subtitulo}</p>}
       <div style={{ marginTop: 12 }}>{children}</div>
     </div>
   );
@@ -229,14 +229,14 @@ export default function CenariosFinanceiros2027({ Cartao }) {
           {C.mensagens.map((m) => (
             <div key={m.cenario} style={{ borderLeft: `3px solid ${COR_CENARIO[m.cenario]}`, background: "#F7F8FB", borderRadius: "0 10px 10px 0", padding: "10px 12px" }}>
               <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: CLARO, marginBottom: 4 }}>{C.cenarios.find((c) => c.id === m.cenario).nome}</div>
-              <div style={{ fontSize: 13, color: TINTA, lineHeight: 1.5 }}>{m.texto.replace("{encaminhados}", mil(ENCAMINHADOS))}</div>
+              <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 13, color: TINTA, lineHeight: 1.5 }}>{m.texto.replace("{encaminhados}", mil(ENCAMINHADOS))}</div>
             </div>
           ))}
           <div style={{ borderLeft: `3px solid ${PILOTO}`, background: "#FDEEE6", borderRadius: "0 10px 10px 0", padding: "10px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: PILOTO, marginBottom: 4, fontWeight: 600 }}>
               <Sparkles size={11} /> Potencial adicional
             </div>
-            <div style={{ fontSize: 13, color: TINTA, lineHeight: 1.5 }}>{C.potencialAdicional}</div>
+            <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 13, color: TINTA, lineHeight: 1.5 }}>{C.potencialAdicional}</div>
           </div>
         </div>
       </Bloco>

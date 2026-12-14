@@ -115,7 +115,7 @@ export default function Comparativo2025({ Cartao, saidas2026 = [] }) {
               <span style={{ fontFamily: mono, fontSize: 11, color: l.cor, fontWeight: 600 }}>{String(i + 1).padStart(2, "0")}</span>
               <span style={{ fontWeight: 600, fontSize: 13.5, color: NAVY }}>{l.titulo}</span>
             </div>
-            <div style={{ fontSize: 12.5, color: TINTA, lineHeight: 1.55, marginTop: 4 }}>{l.texto}</div>
+            <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: TINTA, lineHeight: 1.55, marginTop: 4 }}>{l.texto}</div>
           </div>
         ))}
       </div>

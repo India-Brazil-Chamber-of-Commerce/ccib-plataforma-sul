@@ -45,7 +45,7 @@ function Bloco({ icone: Icone, titulo, subtitulo, children, style }) {
         {Icone && <Icone size={15} color={CINZA} />}
         <h5 style={{ fontFamily: serif, fontWeight: 600, fontSize: 15, color: NAVY, margin: 0 }}>{titulo}</h5>
       </div>
-      {subtitulo && <p style={{ fontSize: 12, color: CINZA, margin: "3px 0 0" }}>{subtitulo}</p>}
+      {subtitulo && <p style={{ textAlign: "justify", hyphens: "auto", fontSize: 12, color: CINZA, margin: "3px 0 0" }}>{subtitulo}</p>}
       <div style={{ marginTop: 12 }}>{children}</div>
     </div>
   );
@@ -310,7 +310,7 @@ function Resultado({ saldo }) {
           <span style={{ fontFamily: mono, fontSize: 11.5, color: TINTA, textAlign: "right", fontWeight: l.rotulo === "Saldo" ? 600 : 400 }}>{mil(l.valor).replace("R$ ", "")}</span>
         </div>
       ))}
-      <div style={{ fontSize: 12.5, color: TINTA, lineHeight: 1.45, background: "#EAF5EE", borderRadius: 10, padding: "9px 12px", marginTop: 2 }}>
+      <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: TINTA, lineHeight: 1.45, background: "#EAF5EE", borderRadius: 10, padding: "9px 12px", marginTop: 2 }}>
         A Regional fechou 2026 com <b>{brl(saldo, 2)}</b> de saldo positivo: as despesas consumiram {pct(F.totalDespesas / F.totalRepasse)} do repasse.
       </div>
     </div>
@@ -369,7 +369,7 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
           ["Despesas da Regional", "Custos pagos pela Regional: contabilidade, eventos e missões."],
           ["Saldo da Regional", "Repasse à Regional menos as despesas da Regional."],
         ].map(([t, d]) => (
-          <div key={t} style={{ fontSize: 11.5, color: CINZA, lineHeight: 1.4 }}>
+          <div key={t} style={{ textAlign: "justify", hyphens: "auto", fontSize: 11.5, color: CINZA, lineHeight: 1.4 }}>
             <b style={{ color: NAVY, fontSize: 12 }}>{t}</b><br />{d}
           </div>
         ))}
@@ -387,7 +387,7 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
           return (
             <div key={d.titulo} style={{ borderRadius: 12, padding: "12px 14px", background: "#FFFFFF", border: "1px solid #E9ECF2", borderLeft: `4px solid ${d.cor}` }}>
               <div style={{ display: "flex", alignItems: "center", gap: 7, fontWeight: 600, fontSize: 13.5, color: NAVY }}><Icone size={15} color={d.cor} /> {d.titulo}</div>
-              <div style={{ fontSize: 12.5, color: TINTA, lineHeight: 1.45, marginTop: 4 }}>{d.texto}</div>
+              <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: TINTA, lineHeight: 1.45, marginTop: 4 }}>{d.texto}</div>
             </div>
           );
         })}

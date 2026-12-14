@@ -78,7 +78,7 @@ function Mapa({ uf, pontos, legenda, itensLegenda }) {
         })}
       </svg>
       <Legenda itens={itensLegenda} />
-      <p style={{ fontSize: 12, color: CINZA, margin: "6px 2px 0" }}>{legenda}</p>
+      <p style={{ textAlign: "justify", hyphens: "auto", fontSize: 12, color: CINZA, margin: "6px 2px 0" }}>{legenda}</p>
     </figure>
   );
 }
@@ -161,7 +161,7 @@ export function Balanco2026({ Cartao }) {
                   <div>
                     <span style={{ fontWeight: 600, fontSize: 13.5, color: TINTA }}>{o.nome}</span>
                     <span style={{ fontSize: 11.5, fontWeight: 600, color: CLARO, marginLeft: 6, whiteSpace: "nowrap" }}>{ST[o.st].curto || ST[o.st].rotulo}</span>
-                    {o.obs && <div style={{ fontSize: 12.5, color: CINZA, marginTop: 2, lineHeight: 1.45 }}>{o.obs}</div>}
+                    {o.obs && <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: CINZA, marginTop: 2, lineHeight: 1.45 }}>{o.obs}</div>}
                   </div>
                 </li>
               )),
@@ -190,7 +190,7 @@ function ItemPiloto({ o }) {
           <span style={{ ...etiqueta, color: "#FFFFFF", background: PILOTO.cor }}>{PILOTO.rotulo}</span>
         </div>
         <div style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.3, color: TINTA }}>{o.nome}</div>
-        {o.obs && <div style={{ fontSize: 13, color: TINTA, opacity: 0.85, marginTop: 4, lineHeight: 1.5 }}>{o.obs}</div>}
+        {o.obs && <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 13, color: TINTA, opacity: 0.85, marginTop: 4, lineHeight: 1.5 }}>{o.obs}</div>}
         {o.apoio && (
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 9 }}>
             <span style={{ fontSize: 11.5, fontWeight: 600, color: CINZA }}>Apoio necessário:</span>
@@ -238,7 +238,7 @@ export function Objetivos2027({ Cartao }) {
                   <div>
                     <span style={{ display: "inline-block", fontSize: 11, fontWeight: 600, borderRadius: 20, padding: "1px 9px", marginBottom: 3, color: o.rel === "novo" ? CINZA : "#FFFFFF", background: o.rel === "novo" ? "transparent" : REL[o.rel].cor, border: o.rel === "novo" ? `1.5px dashed ${REL.novo.cor}` : "none" }}>{REL[o.rel].rotulo}</span>
                     <div style={{ fontWeight: 600, fontSize: 13.5, color: TINTA }}>{o.nome}</div>
-                    {o.obs && <div style={{ fontSize: 12.5, color: CINZA, marginTop: 2, lineHeight: 1.45 }}>{o.obs}</div>}
+                    {o.obs && <div style={{ textAlign: "justify", hyphens: "auto", fontSize: 12.5, color: CINZA, marginTop: 2, lineHeight: 1.45 }}>{o.obs}</div>}
                   </div>
                 </li>
               )),
