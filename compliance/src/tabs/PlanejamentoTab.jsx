@@ -3,7 +3,7 @@ import {
   CircleCheck, CircleDot, Sparkles, BookOpen, MonitorSmartphone, SearchCheck, CalendarHeart, Globe2,
   Newspaper, Megaphone, FileCheck2, GraduationCap, ShieldCheck, Award, Handshake, BadgeCheck, ArrowDown,
   Users, FileText, CalendarDays, Rocket, Scale, Gift, Landmark, FolderKanban, MessageCircleQuestion,
-  ShieldAlert, Mic, Building2, Brain, Lock, Zap, Lightbulb, Target, Eye, ChevronRight,
+  ShieldAlert, Mic, Building2, Brain, Lock, Zap, Lightbulb, Target, Eye, ChevronRight, Star,
 } from "lucide-react";
 import "./planejamento.css";
 
@@ -55,6 +55,7 @@ const ENTREGAS = [
       "Eventos com ficha completa, resumo dos painéis e certificados",
       "Dados compartilhados com toda a equipe e protegidos por senha",
     ],
+    selo: { nome: "Regional Nordeste", contexto: "no registro das reuniões com agentes públicos" },
     visual: {
       tipo: "modulos",
       itens: [
@@ -95,7 +96,7 @@ const ENTREGAS = [
       "Due diligence de empresas indianas: cumprida e muito bem feita",
       "Plataforma Journey, da SG Compliance, 100% atualizada",
     ],
-    destaque: { valor: "Parabéns!", texto: "à equipe da Índia pela due diligence das empresas indianas" },
+    selo: { nome: "Equipe Índia" },
     visual: { tipo: "fluxo", passos: [["Regionais", Building2], ["Matriz", Landmark], ["Índia", Globe2]] },
   },
   {
@@ -434,6 +435,12 @@ export default function PlanejamentoTab({ db }) {
                 <ul>{e.detalhes.map((d) => <li key={d}><BadgeCheck size={16} />{d}</li>)}</ul>
                 {e.chips && <div className="pl-chips">{e.chips.map((c) => <span key={c}>{c}</span>)}</div>}
                 {e.destaque && <div className="pl-historia-destaque"><strong>{e.destaque.valor}</strong><span>{e.destaque.texto}</span></div>}
+                {e.selo && (
+                  <div className="pl-selo">
+                    <span className="pl-selo-ic"><Star size={16} /></span>
+                    <span className="pl-selo-texto"><em>Destaque:</em> <strong>{e.selo.nome}</strong>{e.selo.contexto && <small>{e.selo.contexto}</small>}</span>
+                  </div>
+                )}
               </div>
               <VisualEntrega visual={e.visual} titulo={e.titulo} />
             </Revela>

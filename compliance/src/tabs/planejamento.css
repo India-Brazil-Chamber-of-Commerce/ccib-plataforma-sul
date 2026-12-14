@@ -225,6 +225,15 @@
   .pl-imgs{ flex-direction:row; }
 }
 
+/* Selo de destaque (equipe ou regional) */
+.pl-selo{ display:inline-flex; align-items:center; gap:10px; margin-top:18px; padding:10px 16px 10px 10px; border-radius:40px; background:linear-gradient(135deg, #FBF2E1, #F3E3BF); border:1px solid var(--gold-300); }
+.pl-selo-ic{ width:30px; height:30px; border-radius:50%; background:var(--gold-500); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.pl-selo-ic svg{ fill:#fff; }
+.pl-selo-texto{ font-size:14.5px; color:var(--navy-900); line-height:1.3; }
+.pl-selo-texto em{ font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); }
+.pl-selo-texto strong{ font-family:'Fraunces',serif; font-size:17px; }
+.pl-selo-texto small{ display:block; font-size:12.5px; color:var(--ink-600); margin-top:2px; }
+
 /* Textos justificados em toda a página (títulos e elementos centralizados ficam como estão) */
 .pl p, .pl li, .pl-meta span, .pl-numero span{ text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto; }
 .pl li{ text-align:justify; }
