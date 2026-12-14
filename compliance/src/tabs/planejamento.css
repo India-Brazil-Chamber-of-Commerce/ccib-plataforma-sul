@@ -43,6 +43,19 @@
 .pl-escuro{ }
 .pl-sec + .pl-sec{ border-top:1px solid var(--line); }
 
+/* Por que compliance */
+.pl-porques{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
+.pl-porque{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+.pl-porque-ic{ width:50px; height:50px; border-radius:14px; background:linear-gradient(145deg, #FBF2E1, #F3E3BF); color:var(--navy-900); display:flex; align-items:center; justify-content:center; }
+.pl-porque h3{ font-family:'Fraunces',serif; font-size:18.5px; line-height:1.25; color:var(--navy-900); margin:4px 0 0; }
+.pl-porque p{ font-size:14px; line-height:1.6; color:var(--ink-600); margin:0; }
+.pl-porque-frase{ background:linear-gradient(145deg, #FBF8EF, #F1EADB); border-color:var(--gold-300); justify-content:center; }
+.pl-porque-aspas{ font-family:'Fraunces',serif; font-size:64px; line-height:0.6; color:var(--gold-500); height:28px; }
+.pl-porque-frase p{ font-family:'Fraunces',serif; font-style:italic; font-size:20px; line-height:1.35; color:var(--navy-900); }
+.pl-porque-autor{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); }
+@media (max-width:1100px){ .pl-porques{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:600px){ .pl-porques{ grid-template-columns:minmax(0,1fr); } }
+
 /* Metas 2026 */
 .pl-placar{ display:grid; grid-template-columns:auto 1fr; gap:10px 28px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 26px; margin-bottom:22px; box-shadow:var(--shadow); }
 .pl-placar > div:first-child{ display:flex; align-items:baseline; gap:10px; }
