@@ -42,7 +42,6 @@ export const CENARIOS_2027 = [
 export const POSSIVEIS_ASSOCIADOS = [
   { nome: "Zoho", empresaPlataforma: "Zoho", valor: "R$ 13.750" },
   { nome: "Nanofeed", empresaPlataforma: "Nano Feed", valor: "R$ 23.000" },
-  { nome: "Metal Carbon Hub", empresaPlataforma: "Metal Carbon Hub", detalhe: "Associação Standard", valor: "R$ 23.000" },
 ];
 
 export const EVENTOS_ORGANIZADOS_2026 = [
@@ -237,7 +236,6 @@ export const IMPACTO_FATURAMENTO = {
   ],
   entradas: [
     { nome: "Nanofeed", valor: 23000, status: "negociando" },
-    { nome: "Metal Carbon Hub", valor: 23000, status: "negociando" },
     { nome: "Zoho", valor: 13750, status: "negociando" },
   ],
 };
@@ -247,7 +245,8 @@ export const IMPACTO_FATURAMENTO = {
 export const CENARIOS_FINANCEIROS_2027 = {
   cambio: 5.45, // R$ por dólar
   // Totais consolidados informados pela Bianca (confirmados em 14/12/2026); a parcela de missões em R$ é total menos subtotal.
-  totais: [372778, 468429, 567224],
+  // 14/12/2026: Metal Carbon Hub retirada a pedido da Bianca (Neutro -R$ 11.500; Otimista -R$ 23.000).
+  totais: [372778, 456929, 544224],
   precoMissaoUsd: 1300, // por pessoa
   cenarios: [
     { id: "realista", nome: "Realista", saidas: 0.2 },
@@ -259,7 +258,6 @@ export const CENARIOS_FINANCEIROS_2027 = {
     { nome: "Base de associações 2026, descontando saídas (20% / 12% / 5%)", grupo: "assoc", valores: [228513, 251364, 271359] },
     { nome: "Renovação Potencial", grupo: "assoc", valores: [26315, 26315, 26315] },
     { nome: "Zoho + Nano Feed", grupo: "assoc", valores: [36750, 36750, 36750] },
-    { nome: "Metal Carbon Hub", grupo: "assoc", valores: [0, 11500, 23000] },
     { nome: "Demais negociações", grupo: "assoc", valores: [11500, 23000, 34500] },
     { nome: "Novas associações fora do pipeline", grupo: "assoc", valores: [0, 11500, 23000] },
     { nome: "Patrocínios e serviços", grupo: "serv", valores: [20000, 37000, 60000] },
