@@ -26,7 +26,7 @@ const METAS_2026 = [
   { meta: "Continuidade da atualização da planilha de interação com agentes públicos", status: "cumprida", nota: "E melhorada: agora o registro é feito na Plataforma de Compliance." },
   { meta: "Melhoria da reputação digital da CCIB", status: "cumprida", nota: "Cumprida com sucesso: uma das grandes entregas do compliance em 2026." },
   { meta: "100% de atualização da plataforma Journey, da SG Compliance", status: "cumprida", nota: "Plataforma 100% atualizada." },
-  { meta: "Due diligence de empresas indianas", status: "cumprida", nota: "Cumprida e muito bem feita. Parabéns à equipe da Índia!" },
+  { meta: "Due diligence de empresas indianas", status: "cumprida", nota: "Cumprida e muito bem feita." },
   { meta: "Maior engajamento da equipe com a plataforma do Pacto Global da ONU", status: "parcial", nota: "Ainda pode melhorar, mas com boas expectativas para 2027." },
 ];
 
