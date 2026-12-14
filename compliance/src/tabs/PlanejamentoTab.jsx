@@ -3,7 +3,7 @@ import {
   CircleCheck, CircleDot, Sparkles, BookOpen, MonitorSmartphone, SearchCheck, CalendarHeart, Globe2,
   Newspaper, Megaphone, FileCheck2, GraduationCap, ShieldCheck, Award, Handshake, BadgeCheck, ArrowDown,
   Users, FileText, CalendarDays, Rocket, Scale, Gift, Landmark, FolderKanban, MessageCircleQuestion,
-  ShieldAlert, Mic, Building2,
+  ShieldAlert, Mic, Building2, Brain,
 } from "lucide-react";
 import "./planejamento.css";
 
@@ -12,6 +12,7 @@ import "./planejamento.css";
 
 const SECOES = [
   { id: "pl-abertura", titulo: "Abertura" },
+  { id: "pl-porque", titulo: "Por que compliance" },
   { id: "pl-metas", titulo: "Metas 2026" },
   { id: "pl-entregas", titulo: "Entregas 2026" },
   { id: "pl-numeros", titulo: "2026 em números" },
@@ -164,6 +165,17 @@ function VisualEntrega({ visual, titulo }) {
   return null;
 }
 
+// Por que a Câmara precisa de um programa de compliance
+const PORQUES = [
+  { icone: ShieldCheck, titulo: "Protege a reputação e a continuidade", texto: "Compliance não é custo nem formalidade: é o que protege a imagem da Câmara e a perenidade das suas atividades." },
+  { icone: Handshake, titulo: "Gera confiança na ponte Índia Brasil", texto: "Associados, parceiros, autoridades e empresas dos dois países precisam saber que a Câmara age com integridade. Confiança é a base dos negócios que promovemos." },
+  { icone: Scale, titulo: "Previne riscos legais", texto: "A Lei Anticorrupção (Lei 12.846/2013) considera a existência e a efetividade de um programa de integridade. A LGPD exige cuidado com os dados pessoais que tratamos." },
+  { icone: Landmark, titulo: "Dá segurança no contato com o poder público", texto: "Missões, eventos e delegações envolvem agentes públicos. Regras claras e registros protegem a equipe e a instituição." },
+  { icone: SearchCheck, titulo: "Cuida de quem caminha com a gente", texto: "Associados, fornecedores e parceiros também representam riscos. A due diligence ajuda a escolher bem e a fortalecer uma cadeia ética." },
+  { icone: Users, titulo: "Fortalece a cultura e dá voz à equipe", texto: "Valores claros, treinamentos e canais seguros de dúvidas e denúncias fazem cada colaborador saber como agir nas escolhas difíceis." },
+  { icone: Brain, titulo: "Prepara para a IA e as novas tecnologias", texto: "Novas ferramentas trazem ganhos e riscos, como exposição de dados e informações incorretas. Governança permite usá-las com segurança." },
+];
+
 const PASSOS_2027 = [
   { icone: Rocket, titulo: "Lançamento e publicação do Código de Ética", texto: "Evento de lançamento e publicação do Código de Ética com características indianas." },
   { icone: FileCheck2, titulo: "Revisão das políticas internas", texto: "Revisar e atualizar as políticas do programa de integridade." },
@@ -279,9 +291,28 @@ export default function PlanejamentoTab({ db }) {
         </Revela>
       </div>
 
+      {/* Por que compliance */}
+      <div id="pl-porque" className="pl-sec">
+        <SecaoTitulo kicker="01 · Propósito" titulo="Por que é importante ter um compliance?" sub="Mais do que cumprir regras: é o que sustenta a confiança na Câmara e nas relações entre a Índia e o Brasil." />
+        <div className="pl-porques">
+          {PORQUES.map((p, i) => (
+            <Revela key={p.titulo} atraso={(i % 3) * 90} className="pl-porque">
+              <span className="pl-porque-ic"><p.icone size={24} /></span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </Revela>
+          ))}
+          <Revela atraso={180} className="pl-porque pl-porque-frase">
+            <span className="pl-porque-aspas">“</span>
+            <p>A cultura se revela nas decisões sobre escolhas difíceis.</p>
+            <span className="pl-porque-autor">SG Compliance · Jornada do Compliance 2026</span>
+          </Revela>
+        </div>
+      </div>
+
       {/* Metas 2026 */}
       <div id="pl-metas" className="pl-sec">
-        <SecaoTitulo kicker="01 · Metas 2026" titulo="O que prometemos e o que entregamos" />
+        <SecaoTitulo kicker="02 · Metas 2026" titulo="O que prometemos e o que entregamos" />
         <Revela className="pl-placar">
           <div><strong><Contador valor={cumpridas} /></strong><span>de {METAS_2026.length} metas cumpridas</span></div>
           <div className="pl-placar-barra">
@@ -306,7 +337,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* Entregas */}
       <div id="pl-entregas" className="pl-sec pl-creme">
-        <SecaoTitulo kicker="02 · Retrospectiva" titulo="Principais entregas de 2026" sub="Um ano importante em termos de cultura para a instituição." />
+        <SecaoTitulo kicker="03 · Retrospectiva" titulo="Principais entregas de 2026" sub="Um ano importante em termos de cultura para a instituição." />
         <div className="pl-historias">
           {ENTREGAS.map((e, i) => (
             <Revela key={e.titulo} className={`pl-historia${i % 2 ? " invertida" : ""}`}>
@@ -335,7 +366,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* Números */}
       <div id="pl-numeros" className="pl-sec pl-escuro">
-        <SecaoTitulo kicker="03 · Transparência" titulo="2026 em números" sub="Números calculados a partir dos registros desta plataforma, sempre atualizados." />
+        <SecaoTitulo kicker="04 · Transparência" titulo="2026 em números" sub="Números calculados a partir dos registros desta plataforma, sempre atualizados." />
         <div className="pl-numeros">
           {numeros.map((n, i) => (
             <Revela key={n.rotulo} atraso={i * 80} className="pl-numero">
@@ -349,7 +380,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* 2027 */}
       <div id="pl-2027" className="pl-sec">
-        <SecaoTitulo kicker="04 · 2027" titulo="Próximos passos: consolidação e aprimoramento" sub="Os pontos a serem trabalhados ao longo de 2027." />
+        <SecaoTitulo kicker="05 · 2027" titulo="Próximos passos: consolidação e aprimoramento" sub="Os pontos a serem trabalhados ao longo de 2027." />
         <div className="pl-passos">
           {PASSOS_2027.map((p, i) => (
             <Revela key={p.titulo} atraso={(i % 2) * 90} className="pl-passo">
