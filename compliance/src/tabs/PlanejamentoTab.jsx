@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   CircleCheck, CircleDot, Sparkles, BookOpen, MonitorSmartphone, SearchCheck, CalendarHeart, Globe2,
   Newspaper, Megaphone, FileCheck2, GraduationCap, ShieldCheck, Award, Handshake, BadgeCheck, ArrowDown,
-  Users, FileText, CalendarDays, Rocket,
+  Users, FileText, CalendarDays, Rocket, Scale, Gift, Landmark, FolderKanban, MessageCircleQuestion,
+  ShieldAlert, Mic, Building2,
 } from "lucide-react";
 import "./planejamento.css";
 
@@ -27,28 +28,141 @@ const METAS_2026 = [
   { meta: "Maior engajamento da equipe com a plataforma do Pacto Global da ONU", status: "parcial", nota: "Ainda pode melhorar, mas com boas expectativas para 2027." },
 ];
 
+// Entregas de 2026 em formato de "história": texto de um lado, imagem ou quadro visual do outro
 const ENTREGAS = [
   {
-    icone: BookOpen, titulo: "Código de Ética com características indianas", imagem: "/projetos/codigo-de-etica-capa.png",
-    texto: "Integridade que conecta. Dharma que transforma. Finalizado em 2026, com publicação contratada com a editora Literíssima.",
+    icone: BookOpen, rotulo: "Ética e cultura", titulo: "Código de Ética com características indianas",
+    lead: "Um código com a identidade da Câmara: valores de integridade unidos à tradição indiana do Dharma.",
+    detalhes: [
+      "Ideias organizadas, texto escrito e revisado ao longo do ano",
+      "Orçamentos com diferentes editoras e escolha da Literíssima para a publicação",
+      "Plano de recursos para financiar a publicação e os eventos de lançamento",
+      "Próximos passos: captação de recursos, lançamento e publicação",
+    ],
+    chips: ["Ética", "Respeito", "Transparência", "Confiança", "Cooperação", "Responsabilidade", "Excelência", "Sustentabilidade"],
+    destaque: { valor: "6 de 8", texto: "etapas do projeto concluídas" },
+    visual: { tipo: "capa", src: "/projetos/codigo-de-etica-capa.png", legenda: "Integridade que conecta. Dharma que transforma." },
   },
   {
-    icone: MonitorSmartphone, titulo: "Plataforma de Compliance",
-    texto: "Desenvolvida em 2026 com apoio do Claude (IA), traduz o pilar da transparência e aproxima a equipe do programa.",
-    lista: ["Registro de reuniões com agentes públicos e de brindes recebidos", "Eventos e treinamentos realizados, à vista de todos", "Políticas internas em tempo real, para consultar e baixar"],
+    icone: MonitorSmartphone, rotulo: "Transparência", titulo: "Plataforma de Compliance",
+    lead: "Desenvolvida em 2026 com apoio do Claude (IA), traduz o pilar da transparência e abre espaço para a equipe participar do programa.",
+    detalhes: [
+      "Políticas internas vigentes, em tempo real, para consultar e baixar",
+      "Registro de reuniões com agentes públicos, substituindo a antiga planilha",
+      "Registro de brindes e hospitalidades e declaração de conflitos de interesse",
+      "Eventos com ficha completa, resumo dos painéis e certificados",
+      "Dados compartilhados com toda a equipe e protegidos por senha",
+    ],
+    visual: {
+      tipo: "modulos",
+      itens: [
+        [FileText, "Políticas"], [GraduationCap, "Treinamentos"], [Scale, "Conflitos"], [Gift, "Brindes"],
+        [Landmark, "Agentes públicos"], [Globe2, "Pacto Global"], [CalendarDays, "Eventos"], [FolderKanban, "Projetos"],
+        [MessageCircleQuestion, "Canal de dúvidas"], [ShieldAlert, "Canal de denúncias"],
+      ],
+    },
   },
   {
-    icone: SearchCheck, titulo: "Due diligence mais estruturada",
-    texto: "Processo mais estabelecido nas regionais e na matriz, incluindo a due diligence de empresas indianas.",
+    icone: CalendarHeart, rotulo: "Eventos", titulo: "Jornada do Compliance 2026",
+    lead: "A 2ª edição (antiga Compliance Week) discutiu a Ética na Era da Inteligência Artificial.",
+    detalhes: [
+      "28 de outubro de 2026, das 08:30 às 10:00, on-line",
+      "Abertura com Dr. Siqueira Castro: ética, governança e a tradição do Dharma",
+      "SG Compliance: cultura de integridade e diretrizes éticas para o uso de IA",
+      "Andersen Ballão Advogados: Shadow AI e como governar o uso de IA na prática",
+      "Valeu como treinamento anual de integridade de toda a equipe, com certificados",
+    ],
+    destaque: { valor: "1h30", texto: "de conteúdo para toda a equipe" },
+    visual: { tipo: "convite", src: "/eventos/jornada-do-compliance-2026.png" },
   },
   {
-    icone: CalendarHeart, titulo: "Mais eventos", imagens: ["/eventos/jornada-do-compliance-2026.png", "/eventos/webinar-crise-nao-marca-hora-martha-becker.webp"],
-    texto: "2ª edição da Jornada do Compliance (Ética na Era da Inteligência Artificial) e webinar com Martha Becker sobre o livro Crise Não Marca Hora.",
+    icone: Mic, rotulo: "Eventos", titulo: "Webinar Crise Não Marca Hora",
+    lead: "Como preparar sua empresa para momentos decisivos, com Martha Becker, autora do livro Crise Não Marca Hora e especialista em gestão de crises.",
+    detalhes: [
+      "1º de setembro de 2026, às 9h, pelo Teams",
+      "Evento aberto ao público",
+      "Estratégia, comunicação e os desafios de proteger marcas e negócios em tempos de incerteza",
+    ],
+    visual: { tipo: "convite", src: "/eventos/webinar-crise-nao-marca-hora-martha-becker.webp" },
   },
-  { icone: Globe2, titulo: "Pacto Global da ONU", texto: "Continuidade do compromisso, com engajamento da equipe nas plataformas de Agronegócio, Anticorrupção, Direitos Humanos e Meio Ambiente." },
-  { icone: Newspaper, titulo: "Newsletter", texto: "Participação periódica do compliance na newsletter da Câmara." },
-  { icone: Sparkles, titulo: "Reputação digital", texto: "Melhoria da reputação digital da CCIB, uma das entregas mais marcantes do ano." },
+  {
+    icone: SearchCheck, rotulo: "Terceiros", titulo: "Due diligence mais estruturada",
+    lead: "O processo ficou mais estabelecido, tanto nas regionais quanto na matriz.",
+    detalhes: [
+      "Política de Due Diligence de Integridade como referência",
+      "Due diligence de empresas indianas: cumprida e muito bem feita",
+      "Plataforma Journey, da SG Compliance, 100% atualizada",
+    ],
+    destaque: { valor: "Parabéns!", texto: "à equipe da Índia pela due diligence das empresas indianas" },
+    visual: { tipo: "fluxo", passos: [["Regionais", Building2], ["Matriz", Landmark], ["Índia", Globe2]] },
+  },
+  {
+    icone: Globe2, rotulo: "Sustentabilidade", titulo: "Pacto Global da ONU",
+    lead: "Continuidade do compromisso com os Dez Princípios, com a equipe organizada em quatro plataformas de atuação.",
+    detalhes: ["Engajamento parcial em 2026, com boas expectativas para 2027"],
+    visual: {
+      tipo: "pacto",
+      plataformas: [
+        ["🌾", "Agronegócio", "Gustavo, Luana, Isabella"],
+        ["⚖️", "Anticorrupção", "Bianca, Bernardo, Leonardo"],
+        ["🤝", "Direitos Humanos", "Gabriel, Gabriela, Pedro"],
+        ["🌍", "Meio Ambiente", "Endryo, Fernanda"],
+      ],
+    },
+  },
 ];
+
+// Entregas menores, em cartões lado a lado
+const ENTREGAS_EXTRAS = [
+  { icone: GraduationCap, titulo: "Treinamentos e integração", texto: "Treinamento anual de integridade concluído com a Jornada do Compliance e integração de compliance para novos colaboradores." },
+  { icone: Newspaper, titulo: "Newsletter", texto: "Participação periódica do compliance na newsletter da Câmara, levando o tema para o dia a dia da equipe." },
+  { icone: Sparkles, titulo: "Reputação digital", texto: "Melhoria da reputação digital da CCIB: meta cumprida com sucesso e uma das entregas mais marcantes do ano." },
+];
+
+function VisualEntrega({ visual, titulo }) {
+  if (visual.tipo === "capa") {
+    return (
+      <div className="pl-vis pl-vis-capa">
+        <img src={visual.src} alt={titulo} />
+        <span>{visual.legenda}</span>
+      </div>
+    );
+  }
+  if (visual.tipo === "convite") {
+    return <div className="pl-vis pl-vis-convite"><img src={visual.src} alt={titulo} /></div>;
+  }
+  if (visual.tipo === "modulos") {
+    return (
+      <div className="pl-vis pl-vis-modulos">
+        {visual.itens.map(([I, nome]) => (
+          <div key={nome}><I size={20} /><span>{nome}</span></div>
+        ))}
+      </div>
+    );
+  }
+  if (visual.tipo === "fluxo") {
+    return (
+      <div className="pl-vis pl-vis-fluxo">
+        {visual.passos.map(([nome, I], i) => (
+          <React.Fragment key={nome}>
+            <div><I size={26} /><span>{nome}</span></div>
+            {i < visual.passos.length - 1 && <i />}
+          </React.Fragment>
+        ))}
+      </div>
+    );
+  }
+  if (visual.tipo === "pacto") {
+    return (
+      <div className="pl-vis pl-vis-pacto">
+        {visual.plataformas.map(([ic, nome, pessoas]) => (
+          <div key={nome}><span className="pl-pacto-ic">{ic}</span><strong>{nome}</strong><span>{pessoas}</span></div>
+        ))}
+      </div>
+    );
+  }
+  return null;
+}
 
 const PASSOS_2027 = [
   { icone: Rocket, titulo: "Lançamento e publicação do Código de Ética", texto: "Evento de lançamento e publicação do Código de Ética com características indianas." },
@@ -193,17 +307,27 @@ export default function PlanejamentoTab({ db }) {
       {/* Entregas */}
       <div id="pl-entregas" className="pl-sec pl-creme">
         <SecaoTitulo kicker="02 · Retrospectiva" titulo="Principais entregas de 2026" sub="Um ano importante em termos de cultura para a instituição." />
-        <div className="pl-entregas">
+        <div className="pl-historias">
           {ENTREGAS.map((e, i) => (
-            <Revela key={e.titulo} atraso={(i % 2) * 90} className={`pl-entrega${e.imagem || e.imagens ? " com-img" : ""}${i === 1 ? " destaque" : ""}`}>
-              <div className="pl-entrega-texto">
-                <span className="pl-entrega-ic"><e.icone size={22} /></span>
+            <Revela key={e.titulo} className={`pl-historia${i % 2 ? " invertida" : ""}`}>
+              <div className="pl-historia-texto">
+                <span className="pl-historia-rotulo"><e.icone size={15} /> {e.rotulo}</span>
                 <h3>{e.titulo}</h3>
-                <p>{e.texto}</p>
-                {e.lista && <ul>{e.lista.map((l) => <li key={l}><BadgeCheck size={15} />{l}</li>)}</ul>}
+                <p className="pl-historia-lead">{e.lead}</p>
+                <ul>{e.detalhes.map((d) => <li key={d}><BadgeCheck size={16} />{d}</li>)}</ul>
+                {e.chips && <div className="pl-chips">{e.chips.map((c) => <span key={c}>{c}</span>)}</div>}
+                {e.destaque && <div className="pl-historia-destaque"><strong>{e.destaque.valor}</strong><span>{e.destaque.texto}</span></div>}
               </div>
-              {e.imagem && <img className="pl-capa" src={e.imagem} alt={e.titulo} />}
-              {e.imagens && <div className="pl-imgs">{e.imagens.map((src) => <img key={src} src={src} alt="" />)}</div>}
+              <VisualEntrega visual={e.visual} titulo={e.titulo} />
+            </Revela>
+          ))}
+        </div>
+        <div className="pl-extras">
+          {ENTREGAS_EXTRAS.map((e, i) => (
+            <Revela key={e.titulo} atraso={i * 90} className="pl-extra">
+              <span className="pl-entrega-ic"><e.icone size={22} /></span>
+              <h3>{e.titulo}</h3>
+              <p>{e.texto}</p>
             </Revela>
           ))}
         </div>
