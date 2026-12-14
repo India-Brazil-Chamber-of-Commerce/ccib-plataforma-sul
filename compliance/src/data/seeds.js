@@ -379,6 +379,20 @@ export const AJUSTES_DADOS = [
       };
     },
   },
+  {
+    id: "2026-12-14-onboarding-luana",
+    // Onboarding individual da Luana (data e duração a confirmar)
+    aplicar: (d) => {
+      const lista = d.treinamentos || [];
+      if (lista.some((t) => temNome(t.participantes, "luana"))) return {};
+      return {
+        treinamentos: [
+          ...lista,
+          { id: "t-onboarding-luana", data: "", treinamento: "Onboarding CCIB", participantes: "Luana", duracao: "", observacoes: "Data e duração a confirmar" },
+        ],
+      };
+    },
+  },
 ];
 
 export function aplicarAjustesDados(dados) {
