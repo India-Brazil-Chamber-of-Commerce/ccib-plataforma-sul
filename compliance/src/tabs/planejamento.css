@@ -163,7 +163,8 @@
 }
 
 /* Números */
-.pl-numeros{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
+.pl-numeros{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:14px; }
+@media (max-width:1250px){ .pl-numeros{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
 .pl-numero{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 24px 22px; display:flex; flex-direction:column; gap:8px; color:var(--ink-600); box-shadow:var(--shadow); position:relative; overflow:hidden; }
 .pl-numero::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:linear-gradient(90deg, var(--gold-500), var(--gold-300)); }
 .pl-numero svg{ color:var(--gold-500); }
@@ -235,7 +236,10 @@
 .pl-selo-texto small{ display:block; font-size:12.5px; color:var(--ink-600); margin-top:2px; }
 
 /* Textos justificados em toda a página (títulos e elementos centralizados ficam como estão) */
-.pl p, .pl li, .pl-meta span, .pl-numero span{ text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto; }
+.pl p, .pl li, .pl-meta span{ text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto; }
 .pl li{ text-align:justify; }
 .pl-fim blockquote, .pl-vis-capa span, .pl-valor strong, .pl-porque-frase p{ text-align:center; hyphens:manual; }
 .pl-porque-frase p{ text-align:left; }
+
+/* Legendas curtas dos números: alinhadas à esquerda, sem hifenização */
+.pl-numero span{ text-align:left; hyphens:manual; -webkit-hyphens:manual; }
