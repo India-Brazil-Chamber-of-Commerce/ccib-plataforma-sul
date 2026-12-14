@@ -220,10 +220,10 @@ const PASSOS_2027 = [
     resultado: "Decisões mais seguras sobre associados, fornecedores e parceiros.",
   },
   {
-    icone: ShieldCheck, tema: "Certificação", titulo: "Implantação da ISO na CCIB",
-    resumo: "Iniciar a implantação de uma norma ISO no programa de compliance da Câmara.",
+    icone: ShieldCheck, tema: "Certificação", titulo: "Implantação da ISO 37301 na CCIB",
+    resumo: "Iniciar a implantação da ISO 37301, a norma internacional de sistemas de gestão de compliance.",
     porque: "Uma norma internacional dá método ao programa e reconhecimento externo.",
-    como: ["Definir a norma (por exemplo, ISO 37001 antissuborno ou ISO 37301 compliance)", "Fazer o diagnóstico do programa atual", "Montar o plano de implantação"],
+    como: ["Fazer o diagnóstico do programa atual frente aos requisitos da ISO 37301", "Identificar as lacunas e priorizar os ajustes", "Montar o plano de implantação"],
     resultado: "Programa de compliance alinhado a padrões internacionais.",
   },
   {
