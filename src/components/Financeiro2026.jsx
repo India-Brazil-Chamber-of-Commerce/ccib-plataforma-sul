@@ -347,7 +347,7 @@ export default function Financeiro2026({ Cartao, metaRealista }) {
   const rs = F.estados.find((e) => e.uf === "RS");
   const destaques = [
     { icone: Briefcase, cor: VERDE, titulo: `Serviços quase triplicaram`, texto: `De ${mil(c25.servicos)} em 2025 para ${mil(c26.servicos)} em 2026 (${"+" + pct(variacao(c25.servicos, c26.servicos))}), com missões, patrocínio e serviços avulsos.` },
-    { icone: MapPin, cor: AZUL, titulo: "RS foi o estado que mais cresceu", texto: `Rio Grande do Sul subiu ${pct(variacao(rs.v2025, rs.v2026), 1)}, único estado da Região Sul com alta no ano.` },
+    { icone: MapPin, cor: AZUL, titulo: "RS foi o estado que mais cresceu", texto: `Rio Grande do Sul subiu ${pct(variacao(rs.v2025, rs.v2026), 1)}.` },
     { icone: TrendingUp, cor: LARANJA, titulo: "Fechamento forte", texto: `Novembro foi o maior mês do ano, com ${mil(maiorMes.faturamento)} faturados.` },
     { icone: Wallet, cor: POSITIVO, titulo: "Saldo positivo", texto: `Com ${mil(F.totalRepasse)} de repasse à Regional e ${mil(F.totalDespesas)} de despesas, a Regional fechou o ano com ${mil(saldo)} de saldo.` },
     { icone: Award, cor: ROXO, titulo: "Patrocínio do Alexander Advogados", texto: `Um dos pontos altos do ano: patrocínio de ${mil(F.patrocinios[0].valor)} no FNI SC, em Florianópolis.` },
