@@ -3,7 +3,7 @@ import {
   CircleCheck, CircleDot, Sparkles, BookOpen, MonitorSmartphone, SearchCheck, CalendarHeart, Globe2,
   Newspaper, Megaphone, FileCheck2, GraduationCap, ShieldCheck, Award, Handshake, BadgeCheck, ArrowDown,
   Users, FileText, CalendarDays, Rocket, Scale, Gift, Landmark, FolderKanban, MessageCircleQuestion,
-  ShieldAlert, Mic, Building2, Brain, Lock, Zap, Lightbulb, Target, Eye, ChevronRight, Star,
+  ShieldAlert, Mic, Building2, Brain, Lock, Zap, Lightbulb, Target, Eye, ChevronRight, Star, UserPlus,
 } from "lucide-react";
 import "./planejamento.css";
 
@@ -325,7 +325,9 @@ export default function PlanejamentoTab({ db }) {
 
   const numeros = [
     { icone: CalendarDays, valor: (db.eventos || []).filter((e) => ano(e) && e.status !== "Cancelado").length, rotulo: "eventos de compliance em 2026" },
-    { icone: GraduationCap, valor: (db.treinamentos || []).filter((t) => (t.treinamento || t.data)).length, rotulo: "treinamentos registrados" },
+    // Números de treinamentos informados pela área de compliance (não dependem da planilha)
+    { icone: UserPlus, valor: 4, rotulo: "treinamentos de onboarding" },
+    { icone: GraduationCap, valor: 2, rotulo: "treinamentos coletivos" },
     { icone: FileText, valor: (db.politicas || []).filter((p) => p.status === "Vigente").length, rotulo: "políticas vigentes disponíveis" },
     { icone: Users, valor: 4, rotulo: "plataformas do Pacto Global com a equipe" },
   ];
@@ -459,7 +461,7 @@ export default function PlanejamentoTab({ db }) {
 
       {/* Números */}
       <div id="pl-numeros" className="pl-sec pl-escuro">
-        <SecaoTitulo kicker="05 · Transparência" titulo="2026 em números" sub="Números calculados a partir dos registros desta plataforma, sempre atualizados." />
+        <SecaoTitulo kicker="05 · Transparência" titulo="2026 em números" sub="Os números do programa de compliance da CCIB em 2026." />
         <div className="pl-numeros">
           {numeros.map((n, i) => (
             <Revela key={n.rotulo} atraso={i * 80} className="pl-numero">
