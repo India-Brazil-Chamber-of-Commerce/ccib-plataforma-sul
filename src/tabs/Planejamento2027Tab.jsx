@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
-  Video, Sparkles, TrendingUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
+  Video, Sparkles, TrendingUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal, ChevronDown,
 } from "lucide-react";
 import {
   POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
@@ -35,15 +35,36 @@ const TIPO_CAL = {
   participacao: { label: "Evento externo", cor: "#7A5AA6" },
 };
 
-function CabecalhoParte({ numero, rotulo, titulo }) {
+// Cabeçalho de cada ano: clicável, recolhe ou abre o conteúdo da parte (começa recolhido).
+function CabecalhoParte({ numero, rotulo, titulo, aberto, alternar }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 16, margin: "34px 0 16px", background: "linear-gradient(135deg, #EEF3FA 0%, #E3EBF5 100%)", borderRadius: 14, padding: "14px 20px", borderLeft: `4px solid ${SAFFRON}` }}>
+    <button
+      type="button"
+      onClick={alternar}
+      aria-expanded={aberto}
+      title={aberto ? "Recolher" : "Abrir"}
+      style={{ display: "flex", alignItems: "center", gap: 16, width: "100%", margin: "34px 0 16px", background: "linear-gradient(135deg, #EEF3FA 0%, #E3EBF5 100%)", borderRadius: 14, padding: "14px 20px", border: "none", borderLeft: `4px solid ${SAFFRON}`, cursor: "pointer", textAlign: "left", font: "inherit" }}
+    >
       <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 40, lineHeight: 0.9, color: "transparent", WebkitTextStroke: `1.5px ${LARANJA}` }}>{numero}</span>
       <div style={{ flex: 1 }}>
         <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: "0.1em", textTransform: "uppercase", color: LARANJA }}>{rotulo}</div>
         <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 23, color: NAVY, margin: "2px 0 0" }}>{titulo}</h3>
       </div>
-    </div>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: mono, fontSize: 11, color: NAVY_2 }}>
+        {aberto ? "Recolher" : "Abrir"}
+        <ChevronDown size={18} style={{ transition: "transform 0.2s", transform: aberto ? "rotate(180deg)" : "none" }} />
+      </span>
+    </button>
+  );
+}
+
+function Secao({ numero, rotulo, titulo, children }) {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <>
+      <CabecalhoParte numero={numero} rotulo={rotulo} titulo={titulo} aberto={aberto} alternar={() => setAberto((v) => !v)} />
+      {aberto && children}
+    </>
   );
 }
 
@@ -229,7 +250,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       </div>
 
       {/* Parte 1 */}
-      <CabecalhoParte numero="01" rotulo="Balanço" titulo="O que fizemos em 2026" />
+      <Secao numero="01" rotulo="Balanço" titulo="O que fizemos em 2026">
 
       <MetasAno metas={metas} />
 
@@ -303,8 +324,9 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
 
       {/* Parte 2 */}
       <Balanco2026 Cartao={Cartao} />
+      </Secao>
 
-      <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Objetivos 2027" />
+      <Secao numero="02" rotulo="Para onde vamos" titulo="Objetivos 2027">
 
       <Objetivos2027 Cartao={Cartao} />
 
@@ -367,6 +389,7 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
           </div>
         </Cartao>
       </div>
+      </Secao>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center", marginTop: 26, fontFamily: mono, fontSize: 10.5, color: "#A3ABBB" }}>
         <MapPin size={12} /> Câmara de Comércio Índia Brasil (CCIB) · Regional Sul · PR, SC e RS

@@ -9,7 +9,7 @@ import {
   Chip, TituloSecao, Kpi, Resultado, Barra, EvolucaoMissoes, LogoMissao, SaldoFinal, COR_RECEITA, COR_CUSTO,
 } from "./MissoesTab";
 
-// Aba "Eventos e Projetos Regional Sul": organização dos eventos próprios da Regional (ex.: Fazendo Negócios
+// Aba "Eventos Regional Sul": organização dos eventos próprios da Regional (ex.: Fazendo Negócios
 // com a Índia). Usa a mesma lista de projetos (chave ccib-sul-projetos); as missões ficam na aba Missões.
 
 const mono = "'IBM Plex Mono', monospace";
@@ -739,7 +739,7 @@ export default function EventosRegionalTab() {
     <div>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 22, flexWrap: "wrap" }}>
         <div style={{ flex: 1, minWidth: 200 }}>
-          <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: 24, margin: 0, color: "#0B2545" }}>Eventos e Projetos Regional Sul</h2>
+          <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: 24, margin: 0, color: "#0B2545" }}>Eventos Regional Sul</h2>
           <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: "0.08em", textTransform: "uppercase", color: "#8992A6", marginTop: 4 }}>
             {eventos.length} evento{eventos.length === 1 ? "" : "s"} · patrocínios, inscrições, custos e checklist
           </div>
