@@ -278,7 +278,7 @@ function NumerosEstrategicos({ n, irPara }) {
         cor="#B8752E"
         detalhe={ev ? `${ev.nome} · ${formatDate(ev.data)}` : "Nenhum evento futuro cadastrado."}
         onClick={() => irPara("eventos")}
-        title="Abrir a aba Eventos"
+        title="Abrir a aba Eventos e Projetos"
       />
       <Kpi
         rotulo="Contatos cadastrados"
