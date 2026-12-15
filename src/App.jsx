@@ -712,7 +712,7 @@ export default function App() {
     { id: "contatos", label: "Contatos", icon: Contact },
     { id: "reunioes", label: "Reuniões", icon: Users },
     { id: "atas", label: "Atas de reuniões", icon: ClipboardList },
-    { id: "eventos", label: "Eventos e Projetos", icon: CalendarDays },
+    { id: "eventos", label: "Eventos", icon: CalendarDays },
     { id: "projetos", label: "Eventos Regional Sul", icon: CalendarCheck },
     { id: "missoes", label: "Missões", icon: Plane },
     { id: "comercio", label: "Comércio Sul e Índia", icon: Ship },
