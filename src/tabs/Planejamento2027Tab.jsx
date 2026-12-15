@@ -1,7 +1,7 @@
 import React from "react";
 import {
   CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
-  Video, Sparkles, TrendingUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
+  Video, Sparkles, TrendingUp, ChevronDown, ChevronUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
 } from "lucide-react";
 import {
   POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
@@ -35,17 +35,22 @@ const TIPO_CAL = {
   participacao: { label: "Evento externo", cor: "#7A5AA6" },
 };
 
-function CabecalhoParte({ numero, rotulo, titulo }) {
+function CabecalhoParte({ numero, rotulo, titulo, aberto, onAlternar }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 16, margin: "34px 0 16px", background: "linear-gradient(135deg, #EEF3FA 0%, #E3EBF5 100%)", borderRadius: 14, padding: "14px 20px", borderLeft: `4px solid ${SAFFRON}` }}>
+    <button type="button" onClick={onAlternar} aria-expanded={aberto}
+      style={{ display: "flex", alignItems: "center", gap: 16, width: "100%", textAlign: "left", cursor: "pointer", font: "inherit", margin: "34px 0 16px", background: "linear-gradient(135deg, #EEF3FA 0%, #E3EBF5 100%)", border: "none", borderRadius: 14, padding: "14px 20px", borderLeft: `4px solid ${SAFFRON}` }}>
       <span style={{ fontFamily: serif, fontWeight: 600, fontSize: 40, lineHeight: 0.9, color: "transparent", WebkitTextStroke: `1.5px ${LARANJA}` }}>{numero}</span>
       <div style={{ flex: 1 }}>
         <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: "0.1em", textTransform: "uppercase", color: LARANJA }}>{rotulo}</div>
         <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 23, color: NAVY, margin: "2px 0 0" }}>{titulo}</h3>
       </div>
-    </div>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, fontWeight: 600, color: NAVY, background: "#FFFFFF", border: "1px solid #D5E0EE", borderRadius: 20, padding: "5px 12px", whiteSpace: "nowrap" }}>
+        {aberto ? <>Recolher <ChevronUp size={15} /></> : <>Abrir <ChevronDown size={15} /></>}
+      </span>
+    </button>
   );
 }
+
 
 function Cartao({ icone: Icone, titulo, subtitulo, cor = NAVY, children, style }) {
   return (
@@ -163,6 +168,8 @@ function MetasAno({ metas }) {
 }
 
 export default function Planejamento2027Tab({ members = [], meetings = [] }) {
+  const [aberto2026, setAberto2026] = React.useState(false);
+  const [aberto2027, setAberto2027] = React.useState(false);
   // Mesmo número do Indicador comercial: reuniões com empresas e instituições já realizadas no ano
   const hojeStr = hojeIso();
   const reunioes2026 = listaComercial(meetings).filter((r) => r.tipo === "reuniao" && r.data <= hojeStr).length;
@@ -229,7 +236,8 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       </div>
 
       {/* Parte 1 */}
-      <CabecalhoParte numero="01" rotulo="Balanço" titulo="O que fizemos em 2026" />
+      <CabecalhoParte numero="01" rotulo="Balanço" titulo="O que fizemos em 2026" aberto={aberto2026} onAlternar={() => setAberto2026((v) => !v)} />
+      {aberto2026 && (<>
 
       <MetasAno metas={metas} />
 
@@ -301,10 +309,12 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
         </div>
       </Cartao>
 
-      {/* Parte 2 */}
       <Balanco2026 Cartao={Cartao} />
+      </>)}
 
-      <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Objetivos 2027" />
+      {/* Parte 2 */}
+      <CabecalhoParte numero="02" rotulo="Para onde vamos" titulo="Objetivos 2027" aberto={aberto2027} onAlternar={() => setAberto2027((v) => !v)} />
+      {aberto2027 && (<>
 
       <Objetivos2027 Cartao={Cartao} />
 
@@ -367,6 +377,8 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
           </div>
         </Cartao>
       </div>
+
+      </>)}
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center", marginTop: 26, fontFamily: mono, fontSize: 10.5, color: "#A3ABBB" }}>
         <MapPin size={12} /> Câmara de Comércio Índia Brasil (CCIB) · Regional Sul · PR, SC e RS
