@@ -95,6 +95,7 @@ export const CALENDARIO_2027 = [
   { mes: 2, nome: "Missão Maxiplast (Índia)", tipo: "missao", dias: "18 a 26" },
   { mes: 2, nome: "Carnaval", tipo: "data", dias: "6 a 9" },
   { mes: 3, nome: "Missão LIDE à Índia", tipo: "missao", dias: "6 a 14" },
+  { mes: 4, nome: "Expogrande (Campo Grande/MS)", tipo: "participacao", dias: "1º a 11" },
   { mes: 4, nome: "Brazil Superfoods Summit 2027 (Cuiabá/MT)", tipo: "participacao", dias: "7 e 8" },
   { mes: 4, nome: "Missão SC à Índia, com a inauguração da planta da Nidec", tipo: "missao", dias: "25/04 a 02/05" },
   { mes: 5, nome: "Feira Hospitalar", tipo: "participacao", dias: "18 a 21" },
