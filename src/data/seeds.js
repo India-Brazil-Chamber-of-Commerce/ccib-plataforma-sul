@@ -80,7 +80,7 @@ export const SEED_CONTACTS = [
   { id: "seed-cs-66", nome: "Carlos Eduardo Hammerschmidt", empresa: "Grupo Potencial", cargo: "Vice-Presidente de Relações Comerciais e Institucionais", email: "vp.comercial@grupopotencial.com.br", telefone: "+55 (41) 98807-8930", setor: "", tipo: "Empresa", pais: "Brasil", estado: "PR", observacoes: "", createdAt: Date.now() },
   // Cartões de visita enviados pela Bianca em 17/12/2026 (3 levas, 26 contatos). Ids seed-cs-67 a seed-cs-92: seed-c-13 a seed-c-38 já estavam em uso.
   { id: "seed-cs-67", nome: "Elisobete Copeleti", empresa: "Capeleti", cargo: "CEO", email: "", telefone: "+55 42 9993-0031", setor: "", pais: "Brasil", createdAt: Date.now() },
-  { id: "seed-cs-68", nome: "Celso Saito", empresa: "H)mix", cargo: "Diretor", email: "celso@hmix.com.br", telefone: "+55 41 98882-4503", setor: "", pais: "Brasil", createdAt: Date.now() },
+  { id: "seed-cs-68", nome: "Celso Saito", empresa: "Hi-Mix", cargo: "Diretor", email: "celso@hmix.com.br", telefone: "+55 41 98882-4503", setor: "", pais: "Brasil", createdAt: Date.now() },
   { id: "seed-cs-69", nome: "Marcelo Farias", empresa: "Carob House / Forno Alfarroba", cargo: "Executivo de Contas", email: "marcelo.farias@maltzsupri.com.br", telefone: "+55 41 9 9792-0110", setor: "", pais: "Brasil", createdAt: Date.now() },
   { id: "seed-cs-70", nome: "Dr. Vishal Shankhavara", empresa: "NIRA Life Sciences Pvt Ltd", cargo: "Director", email: "info@niralifesciences.com", telefone: "+91 98247 81287", setor: "", pais: "Índia", createdAt: Date.now() },
   { id: "seed-cs-71", nome: "Rita Silva", empresa: "Rita Silva Advocacia", cargo: "Attorney and Counselor at Law", email: "contato@ritasilvaadv.com", telefone: "+55 19 9664-0271", setor: "", pais: "Brasil", createdAt: Date.now() },
@@ -111,6 +111,7 @@ export const SEED_CONTACTS = [
 // São apagados também dos dados já salvos (banco compartilhado e navegadores).
 // Correções em contatos já salvos: o campo só muda se ainda estiver com o valor antigo ("de", texto ou lista de textos)
 export const CORRIGIR_CONTATOS = {
+  "seed-cs-68": { empresa: { de: "H)mix", para: "Hi-Mix" } },
   "seed-cs-66": { telefone: { de: "", para: "+55 (41) 98807-8930" }, observacoes: { de: "Telefones do cartão ilegíveis na foto, a confirmar.", para: "" } },
   "seed-cs-61": { nome: { de: "Ashish Kumar Sinha", para: "Aditya Kumar Sinha" }, cargo: { de: "Diretor e Chefe do Centro (C-DAC Patna)", para: "Director & Centre Head (C-DAC Patna)" }, email: { de: "director.patna@cdac.in", para: "saditya@cdac.in" }, observacoes: { de: "Cartão em hindi. Site: www.cdac.in. Nome transcrito do hindi e telefone ilegível, a confirmar.", para: "Outro e-mail: director.patna@cdac.in. Site: www.cdac.in. Telefone ilegível no cartão." } },
   "seed-cs-50": { empresa: { de: "", para: "Happy Comex" }, setor: { de: "", para: "Comércio Exterior" }, observacoes: { de: "Contato de cartão de visita; o cartão não traz o nome da empresa (perfil em rede social: @hasby.comex, leitura a confirmar).", para: "" } },
