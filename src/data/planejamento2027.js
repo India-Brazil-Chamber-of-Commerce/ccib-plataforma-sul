@@ -90,6 +90,8 @@ export const CALENDARIO_2027 = [
   { mes: 1, nome: "Ida a Santa Catarina (Florianópolis)", tipo: "agenda", dias: "11 a 15" },
   { mes: 1, nome: "Chegada do Anmol (São Paulo)", tipo: "agenda", dias: "17" },
   { mes: 1, nome: "Dia da República da Índia", tipo: "data", dias: "26" },
+  { mes: 1, nome: "Chegada do Anmol (Curitiba)", tipo: "agenda", dias: "26" },
+  { mes: 2, nome: "Bharat Mobility Global Expo", tipo: "participacao", dias: "4 a 9" },
   { mes: 2, nome: "Webinar ApexBrasil Índia e FIEP", tipo: "webinar", dias: "" },
   { mes: 3, nome: "Smart Cities Curitiba", tipo: "participacao", dias: "17 a 19" },
   { mes: 3, nome: "India Tech", tipo: "missao", dias: "20 a 27" },
