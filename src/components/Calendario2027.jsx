@@ -1,5 +1,5 @@
 import React from "react";
-import { Plane, Sparkles, Video, Mic2, Plus, CalendarDays } from "lucide-react";
+import { Plane, Sparkles, Video, Mic2, Plus, CalendarDays, MapPin, Flag } from "lucide-react";
 import { CALENDARIO_2027 } from "../data/planejamento2027";
 
 // Calendário 2027 da Regional Sul, mês a mês (usado no Planejamento 2027 e na Visão Geral).
@@ -16,7 +16,13 @@ export const TIPO_CAL = {
   evento: { label: "Evento da Câmara", plural: "eventos da Câmara", cor: "#B8752E", icone: Sparkles },
   webinar: { label: "Webinar", plural: "webinars", cor: "#13315C", icone: Video },
   participacao: { label: "Evento externo", plural: "eventos externos", cor: "#7A5AA6", icone: Mic2 },
+  agenda: { label: "Agenda da Regional", plural: "agendas da Regional", cor: "#2F6FB0", icone: MapPin },
+  data: { label: "Data comemorativa", plural: "datas comemorativas", cor: "#D9731A", icone: Flag },
 };
+
+// Ordena os itens do mês pelo primeiro dia informado (sem dia vão para o fim)
+const primeiroDia = (c) => { const m = /\d+/.exec(c.dias || ""); return m ? Number(m[0]) : 99; };
+const doMes = (m) => CALENDARIO_2027.filter((c) => c.mes === m).sort((a, b) => primeiroDia(a) - primeiroDia(b));
 
 const TRIMESTRES = ["1º trimestre", "2º trimestre", "3º trimestre", "4º trimestre"];
 
@@ -63,7 +69,7 @@ export function Calendario2027Destaque() {
             <div style={{ display: "grid", gap: 10 }}>
               {[0, 1, 2].map((k) => {
                 const m = t * 3 + k + 1;
-                const itens = CALENDARIO_2027.filter((c) => c.mes === m);
+                const itens = doMes(m);
                 const emDestaque = m === destaque;
                 return (
                   <div key={m} style={{
@@ -131,7 +137,7 @@ export default function Calendario2027() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 8 }}>
         {MESES_2027.map((mes, i) => {
-          const itens = CALENDARIO_2027.filter((c) => c.mes === i + 1);
+          const itens = doMes(i + 1);
           return (
             <div key={mes} style={{ borderRadius: 10, border: `1px solid ${itens.length ? "#D6DAE2" : "#EEF1F5"}`, background: itens.length ? "#FFFFFF" : "#FAFBFC", padding: "10px 10px 12px", minHeight: 96 }}>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 8 }}>
