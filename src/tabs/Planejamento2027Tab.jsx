@@ -1,7 +1,7 @@
 import React from "react";
 import {
   CalendarDays, Plane, Mic2, Wallet, Building2, Handshake, ShieldCheck, Landmark, PiggyBank, Lightbulb,
-  Video, Sparkles, TrendingUp, ChevronDown, ChevronUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal,
+  Video, Sparkles, TrendingUp, ChevronDown, ChevronUp, ArrowRight, Users, MapPin, Flag, Megaphone, Trophy, CheckCircle2, Clock, XCircle, HelpCircle, Goal, NotebookPen,
 } from "lucide-react";
 import {
   POSSIVEIS_ASSOCIADOS, EVENTOS_ORGANIZADOS_2026,
@@ -14,6 +14,7 @@ import Financeiro2026 from "../components/Financeiro2026";
 import Comparativo2025 from "../components/Comparativo2025";
 import { Balanco2026, Objetivos2027 } from "../components/ObjetivosInstitucionais";
 import CenariosFinanceiros2027 from "../components/CenariosFinanceiros2027";
+import AtaReuniaoFernando from "../components/AtaReuniaoFernando";
 
 const NAVY = "#0B2545";
 const NAVY_2 = "#13315C";
@@ -170,6 +171,7 @@ function MetasAno({ metas }) {
 export default function Planejamento2027Tab({ members = [], meetings = [] }) {
   const [aberto2026, setAberto2026] = React.useState(false);
   const [aberto2027, setAberto2027] = React.useState(false);
+  const [abertoAta, setAbertoAta] = React.useState(false);
   // Mesmo número do Indicador comercial: reuniões com empresas e instituições já realizadas no ano
   const hojeStr = hojeIso();
   const reunioes2026 = listaComercial(meetings).filter((r) => r.tipo === "reuniao" && r.data <= hojeStr).length;
@@ -379,6 +381,10 @@ export default function Planejamento2027Tab({ members = [], meetings = [] }) {
       </div>
 
       </>)}
+
+      {/* Parte 3 */}
+      <CabecalhoParte numero="03" rotulo="Registro" titulo="Ata: reunião com o Fernando" aberto={abertoAta} onAlternar={() => setAbertoAta((v) => !v)} />
+      {abertoAta && <AtaReuniaoFernando Cartao={Cartao} icone={NotebookPen} />}
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center", marginTop: 26, fontFamily: mono, fontSize: 10.5, color: "#A3ABBB" }}>
         <MapPin size={12} /> Câmara de Comércio Índia Brasil (CCIB) · Regional Sul · PR, SC e RS

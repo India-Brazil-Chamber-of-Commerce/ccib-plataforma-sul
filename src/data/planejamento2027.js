@@ -280,3 +280,67 @@ export const CENARIOS_FINANCEIROS_2027 = {
   ],
   potencialAdicional: "Piloto Intelltech (modelo por performance), ainda sem valor.",
 };
+
+// Ata da reunião com o Fernando (anotações manuscritas enviadas pela Bianca em 17/12/2026).
+// tipo: "acao" (fazer), "acompanhar" (monitorar) ou "avaliar" (estudar). obj2027: já previsto nos Objetivos 2027 ou no Calendário 2027.
+export const ATA_REUNIAO_FERNANDO = {
+  titulo: "Reunião com o Fernando",
+  registro: "17/12/2026",
+  fonte: "Anotações manuscritas da Bianca Guimarães",
+  temas: [
+    {
+      id: "associados", titulo: "Associados e receita", cor: "#2F6FB0",
+      itens: [
+        { titulo: "Segurar a Potencial", tipo: "acao", detalhe: "Prioridade na renovação do Grupo Potencial." },
+        { titulo: "Número ideal de associados", tipo: "avaliar", detalhe: "Definir qual é o número ideal de associados e quanto da receita a associação precisa representar." },
+        { titulo: "Percentual de repasses", tipo: "acompanhar", detalhe: "Acompanhar a apresentação da transição no percentual de repasses.", aConfirmar: "Uma palavra da anotação não ficou legível (quem vai apresentar a transição)." },
+      ],
+    },
+    {
+      id: "empresas", titulo: "Empresas e projetos prioritários", cor: "#0E7C3A",
+      itens: [
+        { titulo: "Intelltech: grande foco de 2027", tipo: "acao", detalhe: "Projeto piloto do novo modelo de negócio baseado em performance.", obj2027: true },
+        { titulo: "Intelbras", tipo: "acao", detalhe: "Convidar para alguma feira na Índia, com foco em energia verde." },
+        { titulo: "United Carbon Solutions (UCS)", tipo: "acao", detalhe: "Avisar a empresa." },
+        { titulo: "K-Hospitality", tipo: "avaliar", detalhe: "Entender melhor a empresa." },
+      ],
+    },
+    {
+      id: "eventos", titulo: "Eventos 2027", cor: "#B8752E",
+      itens: [
+        { titulo: "Evento em Foz do Iguaçu", tipo: "avaliar", detalhe: "Ligado ao COSUD. Pensar nos setores de turismo, educação e portos." },
+        { titulo: "Evento em Chapecó", tipo: "acao", detalhe: "Com Andersen Ballão.", obj2027: true },
+        { titulo: "Evento no Vale do Itajaí", tipo: "acao", detalhe: "", obj2027: true },
+        { titulo: "FNI MG: Minerais Críticos", tipo: "avaliar", detalhe: "Fazendo Negócios com a Índia em Minas Gerais, com o tema minerais críticos." },
+        { titulo: "Carnaval", tipo: "acao", detalhe: "Ver e começar a vender." },
+      ],
+    },
+    {
+      id: "missoes", titulo: "Missões e feiras", cor: "#7A5CC2",
+      itens: [
+        { titulo: "Missão SC", tipo: "acao", detalhe: "Missão do Governo de Santa Catarina.", obj2027: true },
+        { titulo: "India Tech", tipo: "avaliar", detalhe: "Ver.", obj2027: true },
+        { titulo: "Feira Bharat Mobility (fevereiro)", tipo: "avaliar", detalhe: "Ver onde vai ser. SSA: ver associação. Protork: tentar novamente." },
+        { titulo: "Hospitalar / FCE Pharma", tipo: "avaliar", detalhe: "" },
+        { titulo: "Hospitalar e Pharmexcil", tipo: "avaliar", detalhe: "Organização de pavilhões." },
+        { titulo: "Visita ao Hospital Português", tipo: "acao", detalhe: "Nelson e uma pessoa da Regional Sul." },
+      ],
+    },
+    {
+      id: "inteligencia", titulo: "Inteligência e capacitação", cor: "#0B2545",
+      itens: [
+        { titulo: "80 anos de relações bilaterais", tipo: "acompanhar", detalhe: "Lembrar da data." },
+        { titulo: "Relatório MDIC", tipo: "acao", detalhe: "" },
+        { titulo: "Empresas que exportam para a Índia", tipo: "acompanhar", detalhe: "Saber quantas empresas exportam hoje para a Índia e acompanhar esse indicador. Tema de conteúdo: como exportar para a Índia." },
+        { titulo: "Sebrae", tipo: "avaliar", detalhe: "Palestras via Sebrae." },
+        { titulo: "PEIEX", tipo: "avaliar", detalhe: "Certificação da ApexBrasil.", aConfirmar: "Escrito como \"PIEX\" na anotação." },
+      ],
+    },
+    {
+      id: "agenda", titulo: "Agenda", cor: "#566175",
+      itens: [
+        { titulo: "Adriana, da Moore", tipo: "acao", detalhe: "Agendar reunião com a contadora." },
+      ],
+    },
+  ],
+};
