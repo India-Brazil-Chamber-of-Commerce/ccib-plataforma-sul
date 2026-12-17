@@ -3,6 +3,7 @@ import { STATUS_EVENTO, STATUS_MEETING } from "../constants";
 import { formatDate } from "../lib/format";
 import { ChakraIcon } from "../components/ui";
 import mapaRegiaoSul from "../assets/mapa-regiao-sul.webp";
+import Calendario2027 from "../components/Calendario2027";
 
 const MAPA_UFS = [
   { uf: "PR", nome: "Paraná", cor: "#E8964F" },
@@ -393,6 +394,11 @@ export default function VisaoGeralTab({ ativos, byEstado, members, meetings, eve
             <AgendaItem key={m.id} nome={m.nome} local={m.local} data={m.data} horario={m.horario} status={STATUS_MEETING[m.status]} />
           ))}
         </div>
+      </div>
+
+      <div style={{ ...card, marginBottom: 28 }}>
+        <CardTitle kicker="Planejamento da Regional mês a mês">Calendário 2027</CardTitle>
+        <Calendario2027 />
       </div>
 
       <MapaAssociados members={members} />
