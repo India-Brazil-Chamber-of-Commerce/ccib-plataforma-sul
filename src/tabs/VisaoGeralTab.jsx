@@ -3,7 +3,7 @@ import { STATUS_EVENTO, STATUS_MEETING } from "../constants";
 import { formatDate } from "../lib/format";
 import { ChakraIcon } from "../components/ui";
 import mapaRegiaoSul from "../assets/mapa-regiao-sul.webp";
-import Calendario2027 from "../components/Calendario2027";
+import { Calendario2027Destaque } from "../components/Calendario2027";
 
 const MAPA_UFS = [
   { uf: "PR", nome: "Paraná", cor: "#E8964F" },
@@ -374,6 +374,12 @@ export default function VisaoGeralTab({ ativos, byEstado, members, meetings, eve
   const numeros = calcularNumeros({ meetings, events, contacts, members });
   return (
     <div>
+      <div style={{ ...card, marginBottom: 28, position: "relative", overflow: "hidden" }}>
+        <span style={{ position: "absolute", left: 0, right: 0, top: 0, height: 4, background: "linear-gradient(to right, #FF9933 0 33%, #FFFFFF 33% 66%, #0E7C3A 66%)" }} />
+        <CardTitle kicker="O ano da Regional Sul, mês a mês">Calendário 2027</CardTitle>
+        <Calendario2027Destaque />
+      </div>
+
       <NumerosEstrategicos n={numeros} irPara={irPara} />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 24, marginBottom: 28 }}>
@@ -394,11 +400,6 @@ export default function VisaoGeralTab({ ativos, byEstado, members, meetings, eve
             <AgendaItem key={m.id} nome={m.nome} local={m.local} data={m.data} horario={m.horario} status={STATUS_MEETING[m.status]} />
           ))}
         </div>
-      </div>
-
-      <div style={{ ...card, marginBottom: 28 }}>
-        <CardTitle kicker="Planejamento da Regional mês a mês">Calendário 2027</CardTitle>
-        <Calendario2027 />
       </div>
 
       <MapaAssociados members={members} />
