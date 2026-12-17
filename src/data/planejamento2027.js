@@ -293,7 +293,7 @@ export const ATA_REUNIAO_FERNANDO = {
       itens: [
         { titulo: "Segurar a Potencial", tipo: "acao", detalhe: "Prioridade na renovação do Grupo Potencial." },
         { titulo: "Número ideal de associados", tipo: "avaliar", detalhe: "Definir qual é o número ideal de associados e quanto da receita a associação precisa representar." },
-        { titulo: "Percentual de repasses", tipo: "acompanhar", detalhe: "Acompanhar a apresentação da transição no percentual de repasses.", aConfirmar: "Uma palavra da anotação não ficou legível (quem vai apresentar a transição)." },
+        { titulo: "Percentual de repasses", tipo: "acompanhar", detalhe: "Acompanhar se o Leo vai apresentar a transição no percentual de repasses." },
       ],
     },
     {
@@ -333,7 +333,7 @@ export const ATA_REUNIAO_FERNANDO = {
         { titulo: "Relatório MDIC", tipo: "acao", detalhe: "" },
         { titulo: "Empresas que exportam para a Índia", tipo: "acompanhar", detalhe: "Saber quantas empresas exportam hoje para a Índia e acompanhar esse indicador. Tema de conteúdo: como exportar para a Índia." },
         { titulo: "Sebrae", tipo: "avaliar", detalhe: "Palestras via Sebrae." },
-        { titulo: "PEIEX", tipo: "avaliar", detalhe: "Certificação da ApexBrasil.", aConfirmar: "Escrito como \"PIEX\" na anotação." },
+        { titulo: "PEIEX", tipo: "avaliar", detalhe: "Certificação da ApexBrasil." },
       ],
     },
     {
