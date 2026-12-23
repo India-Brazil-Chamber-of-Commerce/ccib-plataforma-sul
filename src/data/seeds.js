@@ -446,6 +446,7 @@ export const NOMES_HUBSPOT_PROSPECCAO = [
   "Nano Feed",
   "2K Cosmetics",
   "Oneway",
+  "Maxiplast",
 ];
 
 export const ESTADOS_CONHECIDOS = {
@@ -810,6 +811,7 @@ export const NEGOCIOS_HUBSPOT = [
   { empresa: "Nano Feed", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 4.205", data: "2026-12-18" },
   { empresa: "2K Cosmetics", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 2.100", data: "2026-12-31", anterior: { etapa: ["Próximas Renovações"] } },
   { empresa: "Metal Carbon Hub", situacao: "perdido", etapa: "Negócio perdido", valor: "US$ 4.200", data: "2026-12-16", anterior: { situacao: ["negociacao"], etapa: ["Proposta Enviada / Em negociação (Renovações)"], data: ["2026-12-31"] } },
+  { empresa: "Maxiplast", situacao: "negociacao", etapa: "Proposta Enviada / Em negociação (Renovações)", valor: "US$ 4.205", data: "2027-01-29" },
 ];
 
 // Lembretes da aba Reuniões. Entram uma vez (por id); depois podem ser editados ou apagados na plataforma.
